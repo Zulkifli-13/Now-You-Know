@@ -562,12 +562,30 @@
 
         <div class="space-y-2">
           <label for="apiKeyInput" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Masukkan API Key dari Google AI Studio</label>
-          <input
-            type="password"
-            id="apiKeyInput"
-            placeholder="Tempel kode API key (AIza... / AQ...)"
-            class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-mono text-slate-800 bg-slate-50 border border-slate-200 focus:outline-none focus:border-royal-600 focus:bg-white transition"
-          />
+          <div class="relative flex items-center">
+            <input
+              type="password"
+              id="apiKeyInput"
+              placeholder="Tempel kode API key (AIza... / AQ...)"
+              class="w-full pl-3.5 pr-11 py-2.5 rounded-2xl text-xs font-mono text-slate-800 bg-slate-50 border border-slate-200 focus:outline-none focus:border-royal-600 focus:bg-white transition"
+            />
+            <button
+              type="button"
+              id="btnToggleApiKeyVisibility"
+              onclick="toggleApiKeyVisibility()"
+              class="absolute right-2 w-8 h-8 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 flex items-center justify-center transition"
+              title="Tampilkan / Sembunyikan API Key"
+              aria-label="Tampilkan atau sembunyikan API Key"
+            >
+              <svg id="eyeIconShow" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg id="eyeIconHide" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+              </svg>
+            </button>
+          </div>
           <div id="apiKeyInlineError" class="hidden px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold flex items-start gap-1.5 leading-snug">
             <span class="shrink-0">⚠️</span>
             <span id="apiKeyInlineErrorText">Pesan error API Key</span>
@@ -587,6 +605,49 @@
               <li>Pilih project yang tersedia (atau klik <em>Create API key in new project</em>).</li>
               <li>Salin (<strong>Copy</strong>) kode kunci yang muncul, lalu tempel di kolom atas dan klik <strong>Simpan API Key</strong>.</li>
             </ol>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="removeSavedApiKey()" class="py-2.5 px-3.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 transition">
+            Hapus
+          </button>
+          <button id="btnSaveApiKey" type="button" onclick="saveApiKeyFromModal()" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-royal-600 hover:bg-royal-700 shadow-sm transition">
+            Simpan API Key
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Panduan Install ke HP -->
+    <div id="installGuideModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-royal-100 text-royal-700 flex items-center justify-center text-lg">📲</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-800">Install KnowHow ke HP</h3>
+              <p class="text-[11px] text-slate-500">Akses cepat seperti aplikasi native</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleInstallGuideModal(false)" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1">✕</button>
+        </div>
+
+        <div id="nativeInstallPromptBox" class="hidden p-3.5 rounded-2xl bg-royal-50 border border-royal-200 space-y-2.5">
+          <p class="text-xs text-slate-700 leading-relaxed">Perangkat kamu mendukung instalasi langsung satu klik!</p>
+          <button type="button" onclick="executeNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold shadow-sm transition">
+            Pasang Sekarang
+          </button>
+        </div>
+
+        <div class="space-y-2 text-xs text-slate-700">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <p class="font-extrabold text-slate-800">🤖 Android (Chrome):</p>
+            <p class="text-[11px] text-slate-600">Ketuk menu titik tiga (<strong>⋮</strong>) &rarr; <strong>"Tambahkan ke Layar utama"</strong> / <strong>"Install app"</strong>.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <p class="font-extrabold text-slate-800">🍎 iPhone / iPad (Safari):</p>
+            <p class="text-[11px] text-slate-600">Ketuk tombol <strong>Share</strong> &rarr; <strong>"Tambahkan ke Layar Utama"</strong>.</p>
           </div>
         </div>
 
@@ -688,7 +749,15 @@
       if (!modal) return;
 
       if (show) {
-        if (input) input.value = getActiveApiKey();
+        if (input) {
+          input.value = getActiveApiKey();
+          input.type = 'password';
+        }
+        const eyeShow = document.getElementById('eyeIconShow');
+        const eyeHide = document.getElementById('eyeIconHide');
+        if (eyeShow) eyeShow.classList.remove('hidden');
+        if (eyeHide) eyeHide.classList.add('hidden');
+
         if (errBox && errText) {
           if (inlineErrorMsg) {
             errText.textContent = inlineErrorMsg;
@@ -701,6 +770,18 @@
       } else {
         modal.classList.add('hidden');
       }
+    }
+
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById('apiKeyInput');
+      const eyeShow = document.getElementById('eyeIconShow');
+      const eyeHide = document.getElementById('eyeIconHide');
+      if (!input) return;
+
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      if (eyeShow) eyeShow.classList.toggle('hidden', isHidden);
+      if (eyeHide) eyeHide.classList.toggle('hidden', !isHidden);
     }
 
     async function saveApiKeyFromModal() {
@@ -730,12 +811,19 @@
 
       try {
         const testRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(rawVal)}`);
-        if (!testRes.ok) throw new Error('API Key ditolak oleh server Google.');
+        if (!testRes.ok) {
+          let errReason = 'API Key ditolak oleh server Google. Periksa kembali kode API Key kamu.';
+          try {
+            const errJson = await testRes.json();
+            if (errJson?.error?.message) errReason = errJson.error.message;
+          } catch (_) {}
+          throw new Error(errReason);
+        }
 
         localStorage.setItem(API_KEY_STORAGE, rawVal);
         updateApiKeyBadge();
         toggleApiKeyModal(false);
-        showToast('✅ API Key aktif & berhasil disimpan!');
+        showToast('✅ API Key baru aktif & berhasil disimpan!');
       } catch (err) {
         if (errText && errBox) {
           errText.textContent = err.message || 'API Key tidak valid.';
