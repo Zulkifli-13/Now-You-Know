@@ -12,6 +12,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="KnowHow" />
 
+  <!-- Menghubungkan Manifest & Ikon Aplikasi PWA -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -97,8 +103,13 @@
           </div>
         </div>
 
-        <!-- Tombol Install PWA & Pengaturan API Key -->
+        <!-- Tombol Support QRIS, Install PWA & Pengaturan API Key -->
         <div class="flex items-center gap-1.5 shrink-0">
+          <button id="supportHeaderBtn" type="button" class="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 hover:bg-sky-200 border border-sky-200 flex items-center justify-center shadow-sm transition active:scale-95" title="Support Developer (QRIS)" aria-label="Support Developer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 7h-2.18A3 3 0 0 0 15 3a2.99 2.99 0 0 0-3 2.09A2.99 2.99 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h1v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2Zm-5-2a1 1 0 1 1 0 2h-2V6a1 1 0 0 1 1-1h1ZM8 6a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1H9a1 1 0 0 1-1-1Zm3 13H6v-7h5v7Zm7 0h-5v-7h5v7Z"/>
+            </svg>
+          </button>
           <button id="btnInstallPwa" type="button" onclick="triggerInstallApp()" class="w-9 h-9 rounded-xl bg-white text-brand-700 hover:bg-brand-50 border border-white flex items-center justify-center shadow-sm transition active:scale-95" title="Pasang Aplikasi ke Layar Utama HP" aria-label="Install Aplikasi">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 3a1 1 0 0 1 1 1v8.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 18a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/>
@@ -216,6 +227,52 @@
 
         <button type="button" onclick="toggleInstallGuideModal(false)" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
           Tutup
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Support Developer (QRIS) -->
+    <div id="supportModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg">🎁</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-800">Dukung KnowHow</h3>
+              <p class="text-[11px] text-brand-600 font-semibold">Support Developer via QRIS</p>
+            </div>
+          </div>
+          <button id="closeSupportTopBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1" aria-label="Tutup">✕</button>
+        </div>
+
+        <!-- Bingkai Kode QRIS -->
+        <div class="p-4 rounded-3xl bg-gradient-to-b from-slate-50 to-brand-50/70 border-2 border-brand-200/80 flex flex-col items-center justify-center text-center space-y-2.5 shadow-inner">
+          <span class="px-3 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold tracking-wider uppercase">
+            Scan QRIS
+          </span>
+          <div class="w-52 h-52 rounded-2xl bg-white p-2.5 border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden">
+            <img id="qrisImage" src="./qris.png" alt="QRIS Support KnowHow" class="w-full h-full object-contain rounded-xl" />
+            <div id="qrisFallbackNotice" class="hidden p-3 text-center space-y-1.5">
+              <span class="text-2xl block">🖼️</span>
+              <p class="text-[11px] font-bold text-slate-700">Gambar QRIS belum tersedia</p>
+              <p class="text-[10px] text-slate-500 leading-relaxed">
+                Simpan gambar QRIS sejajar dengan <code>index.html</code> bernama <code>qris.png</code> atau <code>qris.jpg</code>.
+              </p>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium">Mendukung semua E-Wallet & Mobile Banking</p>
+        </div>
+
+        <!-- Kotak Ucapan -->
+        <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-center space-y-1">
+          <p class="text-xs font-extrabold text-amber-900">Terima kasih atas dukunganmu! 🙏</p>
+          <p class="text-[11px] text-amber-800/90 leading-relaxed">
+            Dukunganmu membantu pengembangan fitur panduan peralatan dan pemeliharaan aplikasi KnowHow agar terus bermanfaat.
+          </p>
+        </div>
+
+        <button id="closeSupportModalBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition">
+          Terima Kasih
         </button>
       </div>
     </div>
@@ -718,11 +775,32 @@
     // =========================================================================
     let deferredInstallPrompt = null;
 
+    function isStandaloneAppMode() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+             window.matchMedia('(display-mode: fullscreen)').matches ||
+             window.navigator.standalone === true;
+    }
+
+    function updateInstallButtonVisibility() {
+      const btn = document.getElementById('btnInstallPwa');
+      if (!btn) return;
+      btn.classList.toggle('hidden', isStandaloneAppMode());
+    }
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
       const nativeBox = document.getElementById('nativeInstallPromptBox');
       if (nativeBox) nativeBox.classList.remove('hidden');
+      updateInstallButtonVisibility();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.classList.add('hidden');
+      toggleInstallGuideModal(false);
+      showToast('🎉 KnowHow berhasil diinstal ke layar utama!');
     });
 
     function toggleInstallGuideModal(show) {
@@ -741,9 +819,11 @@
     async function executeNativeInstall() {
       if (!deferredInstallPrompt) return;
       deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      toggleInstallGuideModal(false);
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        deferredInstallPrompt = null;
+        toggleInstallGuideModal(false);
+      }
     }
 
     function downloadGeneratedIcon(size) {
@@ -770,11 +850,146 @@
       link.download = `icon-${size}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
-      showToast(`⬇️ icon-${size}.png diunduh!`);
+      showToast(`⬇️ icon-${size}.png berhasil diunduh!`);
     }
 
     // =========================================================================
-    // 3. STATE APLIKASI & DATABASE DEMO INSTAN
+    // 3. DATABASE MODE DEMO (PRATINJAU TANPA API KEY)
+    // =========================================================================
+    const DEMO_GUIDES_DB = {
+      'Multimeter Digital DT830B': {
+        itemName: 'Multimeter Digital DT830B',
+        alternativeNames: 'AVO Meter Digital / Digital Multitester',
+        category: 'Elektronik',
+        confidenceNote: 'Mode Demo Terverifikasi',
+        purpose: 'Mengukur tegangan listrik DC/AC (Volt), arus listrik DC (Ampere), serta hambatan/resistansi komponen (Ohm) dan mengecek putus-nyambungnya kabel (kontinuitas).',
+        howItWorks: 'Membandingkan sinyal listrik yang masuk melalui kabel probe merah dan hitam terhadap referensi internal ADC, lalu menampilkannya sebagai angka digital di layar LCD.',
+        components: [
+          { name: 'Layar LCD 3.5 Digit', function: 'Menampilkan hasil pengukuran angka dan indikator baterai lemah.' },
+          { name: 'Sakelar Putar (Rotary Selector)', function: 'Memilih jenis dan batas ukur (DCV, ACV, DCA, Ω, Dioda/Buzzer).' },
+          { name: 'Soket COM (Hitam)', function: 'Lubang colokan wajib untuk kabel probe negatif (hitam) di semua pengukuran.' },
+          { name: 'Soket VΩmA (Merah)', function: 'Lubang colokan kabel probe positif (merah) untuk ukur tegangan, hambatan, dan arus kecil (<200mA).' },
+          { name: 'Soket 10ADC (Merah)', function: 'Lubang khusus pengukuran arus DC besar hingga 10 Ampere.' }
+        ],
+        steps: [
+          { phase: 'Persiapan', instruction: 'Tancapkan kabel probe hitam ke lubang COM, dan kabel probe merah ke lubang VΩmA.' },
+          { phase: 'Pengaturan', instruction: 'Putar sakelar selektor ke mode yang sesuai (contoh: DCV 20 untuk mengukur baterai 1.5V–12V, atau ACV 750 untuk stopkontak PLN).' },
+          { phase: 'Pengoperasian', instruction: 'Tempelkan ujung logam probe merah ke kutub positif (+) dan probe hitam ke kutub negatif (-) tanpa menyentuh bagian logam dengan jari.' },
+          { phase: 'Penyimpanan', instruction: 'Setelah selesai, kembalikan sakelar putar ke posisi OFF agar baterai kotak 9V di dalamnya tidak cepat habis.' }
+        ],
+        safetyWarnings: [
+          'JANGAN pernah mengukur tegangan listrik PLN (ACV) saat sakelar masih berada di posisi Ohm (Ω) atau Ampere (DCA) karena dapat merusak alat dan memicu percikan api.',
+          'Pegang selalu bagian plastik pelindung probe, jangan menyentuh ujung jarum logam saat mengukur tegangan tinggi.'
+        ],
+        tipsAndCare: [
+          'Jika layar menampilkan angka "1" di sebelah kiri, artinya nilai yang diukur melebihi batas skala; naikkan posisi selektor ke angka yang lebih besar.',
+          'Ganti baterai 9V jika ikon baterai muncul di layar agar hasil pembacaan tetap akurat.'
+        ],
+        videoRefs: [
+          { title: 'Cara Menggunakan Multimeter Digital untuk Pemula', duration: '06:15', query: 'cara menggunakan multimeter digital dt830b pemula' },
+          { title: 'Mengukur Tegangan Baterai & Stopkontak dengan AVO Meter', duration: '04:40', query: 'cara mengukur tegangan ac dc multimeter digital' }
+        ]
+      },
+      'Tensimeter Digital Lengan': {
+        itemName: 'Tensimeter Digital Lengan Atas',
+        alternativeNames: 'Automatic Blood Pressure Monitor',
+        category: 'Kesehatan',
+        confidenceNote: 'Mode Demo Terverifikasi',
+        purpose: 'Mengukur tekanan darah sistolik (atas), diastolik (bawah), serta denyut nadi per menit secara otomatis dan praktis di rumah.',
+        howItWorks: 'Memompa udara ke dalam manset untuk menahan sementara aliran darah arteri brakialis, lalu sensor tekanan membaca getaran dinding pembuluh darah saat udara dilepaskan perlahan.',
+        components: [
+          { name: 'Manset Lengan (Cuff)', function: 'Sabuk kain berisi kantong udara yang dipasang melingkar pada lengan atas.' },
+          { name: 'Tombol START / STOP', function: 'Menyalakan alat, memulai pemompaan otomatis, atau membatalkan pengukuran.' },
+          { name: 'Layar Digital (SYS / DIA / PULSE)', function: 'Menampilkan angka tekanan atas (SYS), bawah (DIA) dalam mmHg, dan detak jantung.' },
+          { name: 'Tombol M (Memory)', function: 'Melihat riwayat hasil pengukuran tekanan darah sebelumnya.' }
+        ],
+        steps: [
+          { phase: 'Persiapan', instruction: 'Duduk tenang selama 5 menit dengan punggung bersandar dan telapak kaki menapak rata di lantai.' },
+          { phase: 'Pemasangan', instruction: 'Pasang manset pada lengan kiri atas (1–2 cm di atas lipatan siku) dengan posisi selang udara sejajar jari tengah dan sejajar tinggi jantung.' },
+          { phase: 'Pengoperasian', instruction: 'Tekan tombol START/STOP, tetap diam dan jangan berbicara selama manset mengembang dan mengempis otomatis.' },
+          { phase: 'Penyimpanan', instruction: 'Catat angka SYS/DIA yang muncul, lepaskan manset secara perlahan, lalu simpan di tempat kering.' }
+        ],
+        safetyWarnings: [
+          'Hindari mengukur tekanan darah segera setelah minum kopi, merokok, atau berolahraga (tunggu minimal 30 menit).',
+          'Jangan menggulung lengan baju terlalu ketat di atas manset karena dapat menghambat aliran darah dan membuat hasil tidak akurat.'
+        ],
+        tipsAndCare: [
+          'Lakukan pengukuran di jam yang sama setiap pagi dan sore untuk pemantauan yang konsisten.',
+          'Keluarkan baterai AA jika alat tidak akan digunakan dalam waktu lebih dari 1 bulan.'
+        ],
+        videoRefs: [
+          { title: 'Cara Memakai Tensimeter Digital yang Benar & Akurat', duration: '03:50', query: 'cara menggunakan tensimeter digital lengan yang benar' },
+          { title: 'Cara Membaca Hasil Tekanan Darah SYS DIA Pulse', duration: '04:12', query: 'cara membaca hasil tensimeter digital' }
+        ]
+      },
+      'Mesin Bor Listrik 10mm': {
+        itemName: 'Mesin Bor Listrik 10mm (Electric Drill)',
+        alternativeNames: 'Bor Tangan Listrik / Rotary Drill',
+        category: 'Perkakas',
+        confidenceNote: 'Mode Demo Terverifikasi',
+        purpose: 'Melubangi permukaan kayu, besi tipis, plastik, maupun mengencangkan dan melepas sekrup dengan mata obeng.',
+        howItWorks: 'Motor listrik memutar poros kepala bor (chuck) dengan kecepatan variabel yang dikendalikan oleh tekanan jari pada pelatuk sakelar.',
+        components: [
+          { name: 'Kepala Bor (Chuck 10mm)', function: 'Penjepit mata bor agar tidak tergelincir saat berputar.' },
+          { name: 'Pelatuk Sakelar (Variable Speed Trigger)', function: 'Menyalakan bor dan mengatur kecepatan putaran berdasarkan tekanan jari.' },
+          { name: 'Tuas Forward / Reverse', function: 'Mengubah arah putaran searah jarum jam (mengebor) atau berlawanan arah (melepas sekrup).' },
+          { name: 'Tombol Lock-On', function: 'Mengunci putaran terus-menerus untuk pekerjaan pengeboran durasi lama.' }
+        ],
+        steps: [
+          { phase: 'Persiapan', instruction: 'Pastikan kabel steker belum tercolok ke listrik. Buka rahang chuck, masukkan mata bor hingga pangkal, lalu kencangkan kuat.' },
+          { phase: 'Pengaturan', instruction: 'Pastikan tuas arah putaran berada di posisi Forward (maju) dan tandai titik pengeboran pada benda kerja.' },
+          { phase: 'Pengoperasian', instruction: 'Pegang bor tegak lurus 90 derajat, tekan pelatuk perlahan di awal untuk membuat titik pusat, lalu tambah tekanan secara bertahap.' },
+          { phase: 'Penyimpanan', instruction: 'Cabut steker listrik terlebih dahulu sebelum melepas mata bor (hati-hati mata bor panas setelah dipakai).' }
+        ],
+        safetyWarnings: [
+          'SELALU cabut steker listrik saat mengganti mata bor agar mesin tidak menyala tidak sengaja.',
+          'Gunakan kacamata pelindung dan jangan memakai sarung tangan kain longgar yang berisiko terlilit putaran bor.'
+        ],
+        tipsAndCare: [
+          'Gunakan mata bor khusus sesuai material (mata bor kayu, besi HSS, atau tembok masonry).',
+          'Bersihkan lubang ventilasi udara mesin dari serbuk kayu setelah selesai digunakan.'
+        ],
+        videoRefs: [
+          { title: 'Tutorial Dasar Menggunakan Mesin Bor Listrik untuk Pemula', duration: '07:20', query: 'cara menggunakan mesin bor listrik pemula' },
+          { title: 'Cara Pasang & Lepas Mata Bor Tanpa Selip', duration: '03:15', query: 'cara pasang mata bor listrik yang benar' }
+        ]
+      },
+      'APAR Pemadam Api Ringan': {
+        itemName: 'APAR (Alat Pemadam Api Ringan)',
+        alternativeNames: 'Fire Extinguisher Dry Chemical Powder',
+        category: 'Kesehatan',
+        confidenceNote: 'Mode Demo Terverifikasi',
+        purpose: 'Memadamkan api kebakaran tahap awal secara cepat sebelum api membesar dan menyebar.',
+        howItWorks: 'Gas pendorong bertekanan tinggi mendorong media pemadam (serbuk kimia kering / CO2) keluar melalui selang untuk memutus reaksi kimia api dan oksigen.',
+        components: [
+          { name: 'Pin Pengaman (Safety Pin)', function: 'Kunci pengaman agar tuas tidak tertekan secara tidak sengaja.' },
+          { name: 'Manometer (Pressure Gauge)', function: 'Indikator tekanan tabung; jarum harus berada di area hijau.' },
+          { name: 'Tuas Pegangan (Handle & Lever)', function: 'Pegangan utama dan tuas penekan untuk menyemprotkan isi tabung.' },
+          { name: 'Selang & Corong (Hose & Nozzle)', function: 'Mengarahkan semprotan media pemadam ke titik sumber api.' }
+        ],
+        steps: [
+          { phase: 'Persiapan (Pull)', instruction: 'Tarik pin pengaman berbentuk cincin di bagian atas tabung hingga segel plastik terputus.' },
+          { phase: 'Pengoperasian (Aim)', instruction: 'Arahkan ujung selang/corong ke pangkal api (dasar api), bukan ke arah lidah api.' },
+          { phase: 'Pengoperasian (Squeeze)', instruction: 'Tekan tuas pegangan bagian atas secara penuh untuk menyemprotkan media pemadam.' },
+          { phase: 'Pengoperasian (Sweep)', instruction: 'Sapukan selang dari sisi ke sisi (kiri ke kanan) secara perlahan sambil menjaga jarak aman 2–3 meter.' }
+        ],
+        safetyWarnings: [
+          'Berdirilah searah dengan arah angin (membelakangi angin) agar asap dan serbuk tidak berbalik ke wajah.',
+          'Pastikan selalu ada jalur evakuasi di belakang punggung kamu sebelum mendekati titik api.'
+        ],
+        tipsAndCare: [
+          'Periksa jarum indikator manometer setiap bulan; pastikan jarum menunjuk zona hijau.',
+          'Bolak-balikkan tabung serbuk (powder) setiap 6 bulan sekali agar serbuk di dalamnya tidak menggumpal.'
+        ],
+        videoRefs: [
+          { title: 'Tutorial Cara Menggunakan APAR dengan Metode PASS', duration: '03:30', query: 'cara menggunakan apar metode pass' },
+          { title: 'Cara Merawat & Mengecek Tekanan APAR', duration: '05:00', query: 'cara mengecek dan merawat apar' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 4. STATE APLIKASI & SELECTOR
     // =========================================================================
     let selectedCategory = 'Otomatis';
     let selectedSkillLevel = 'Pemula (Sangat Sederhana)';
@@ -782,243 +997,6 @@
     let currentImageMimeType = 'image/jpeg';
     let activeGuideRecord = null;
     let loadingTimer = null;
-    let demoIndex = 0;
-
-    const DEMO_GUIDES = [
-      {
-        itemName: 'Multimeter Digital DT830B',
-        alternativeNames: 'AVO Meter Digital / Multitester Saku',
-        category: 'Elektronik',
-        confidenceNote: 'Panduan Referensi Demo',
-        youtubeQuery: 'cara menggunakan multimeter digital dt830b untuk pemula',
-        videoTutorials: [
-          { title: 'Cara Menggunakan Multimeter Digital untuk Pemula', query: 'cara menggunakan multimeter digital untuk pemula', duration: '06:15' },
-          { title: 'Mengukur Tegangan Baterai & Stopkontak dengan Multimeter', query: 'cara mengukur tegangan ac dc multimeter', duration: '04:40' }
-        ],
-        purpose: 'Alat ukur elektronik serbaguna untuk mengukur tegangan listrik searah (DC Voltage), tegangan listrik bolak-balik (AC Voltage), arus listrik (Ampere), serta hambatan/resistansi komponen (Ohm).',
-        howItWorks: 'Mengubah besaran listrik analog dari dua kabel probe (merah dan hitam) menjadi sinyal digital melalui konverter ADC internal dan menampilkannya dalam bentuk angka pada layar LCD.',
-        components: [
-          { name: 'Layar LCD Digital', function: 'Menampilkan angka hasil pengukuran besaran listrik.' },
-          { name: 'Sakelar Putar (Selector Switch)', function: 'Memilih mode pengukuran (DCV, ACV, DCA, Ohm) serta batas ukur maksimalnya.' },
-          { name: 'Soket COM (Hitam)', function: 'Lubang colokan wajib untuk kabel probe warna hitam (ground/negatif).' },
-          { name: 'Soket VΩmA (Merah)', function: 'Lubang colokan kabel probe merah untuk mengukur tegangan, hambatan, dan arus kecil.' }
-        ],
-        steps: [
-          {
-            phase: 'Persiapan',
-            visualType: 'mm_step1',
-            visualCaption: 'Pasang kabel hitam ke port COM dan kabel merah ke port VΩmA.',
-            instruction: 'Colokkan kabel probe hitam ke lubang COM, dan kabel probe merah ke lubang bertanda VΩmA.'
-          },
-          {
-            phase: 'Pengaturan Skala',
-            visualType: 'mm_step2',
-            visualCaption: 'Putar selektor ke 20V DC saat mengukur baterai.',
-            instruction: 'Putar sakelar selektor ke jenis pengukuran yang diinginkan. Contoh: pilih 20 pada area DCV (V⎓) jika ingin mengukur baterai 1.5V atau 9V.'
-          },
-          {
-            phase: 'Pengukuran',
-            visualType: 'mm_step3',
-            visualCaption: 'Tempelkan ujung logam probe ke kutub + dan - baterai.',
-            instruction: 'Tempelkan ujung logam probe merah ke kutub positif (+) dan probe hitam ke kutub negatif (-). Jangan menyentuh bagian logam ujung probe.'
-          },
-          {
-            phase: 'Selesai & Simpan',
-            visualType: 'mm_step4',
-            visualCaption: 'Baca hasil di layar lalu kembalikan selektor ke posisi OFF.',
-            instruction: 'Baca angka yang muncul stabil di layar LCD. Setelah selesai, putar kembali sakelar selektor ke posisi OFF agar baterai 9V di dalamnya tidak cepat habis.'
-          }
-        ],
-        safetyWarnings: [
-          'Dilarang keras mengukur tegangan listrik PLN (220V AC) saat selektor berada di posisi Ohm (Ω) atau Ampere, karena dapat merusak alat dan memicu percikan.',
-          'Selalu pilih batas ukur yang lebih tinggi dari perkiraan tegangan yang akan diukur.'
-        ],
-        tipsAndCare: [
-          'Segera ganti baterai kotak 9V jika ikon baterai muncul di pojok layar agar pembacaan tetap akurat.',
-          'Simpan di tempat kering dan gulung kabel probe secara longgar agar kawat tembaga di dalamnya tidak putus.'
-        ]
-      },
-      {
-        itemName: 'Tensimeter Digital Lengan Atas',
-        alternativeNames: 'Automatic Blood Pressure Monitor / Sphygmomanometer Digital',
-        category: 'Kesehatan',
-        confidenceNote: 'Panduan Referensi Demo',
-        youtubeQuery: 'cara menggunakan tensimeter digital lengan yang benar',
-        videoTutorials: [
-          { title: 'Cara Menggunakan Tensimeter Digital yang Akurat', query: 'cara menggunakan tensimeter digital yang akurat', duration: '04:10' },
-          { title: 'Arti Angka Sistolik Diastolik pada Tensimeter', query: 'cara membaca hasil tensimeter digital', duration: '03:50' }
-        ],
-        purpose: 'Perangkat medis untuk mengukur tekanan darah sistolik (SYS), diastolik (DIA), serta detak nadi per menit (PULSE) secara otomatis di rumah.',
-        howItWorks: 'Menggunakan metode osilometri: pompa mini mengisi udara ke manset hingga menekan arteri lengan atas, lalu sensor membaca getaran dinding pembuluh darah saat tekanan udara dilepaskan perlahan.',
-        components: [
-          { name: 'Manset (Arm Cuff)', function: 'Kantong udara yang melingkari lengan atas untuk menahan aliran darah sementara.' },
-          { name: 'Tombol START / STOP', function: 'Memulai proses pemompaan otomatis atau menghentikan pengukuran secara darurat.' },
-          { name: 'Layar Indikator SYS / DIA / PULSE', function: 'Menampilkan tekanan atas (sistolik), tekanan bawah (diastolik), dan denyut nadi.' },
-          { name: 'Tombol Memori (M)', function: 'Melihat riwayat hasil pengukuran tekanan darah sebelumnya.' }
-        ],
-        steps: [
-          {
-            phase: 'Persiapan Tubuh',
-            visualType: 'tm_step1',
-            visualCaption: 'Duduk tegak dan rileks selama 5 menit sebelum mengukur.',
-            instruction: 'Duduk tegak dengan punggung bersandar dan telapak kaki rata di lantai selama 5 menit sebelum mengukur.'
-          },
-          {
-            phase: 'Pemasangan Manset',
-            visualType: 'tm_step2',
-            visualCaption: 'Pasang manset 1–2 cm di atas lipatan siku.',
-            instruction: 'Pasang manset pada lengan kiri (1–2 cm di atas lipatan siku) dengan posisi selang udara sejajar jari tengah.'
-          },
-          {
-            phase: 'Pengukuran',
-            visualType: 'tm_step3',
-            visualCaption: 'Letakkan lengan di meja sejajar jantung lalu tekan START.',
-            instruction: 'Letakkan lengan di atas meja sehingga manset sejajar dengan posisi jantung, lalu tekan tombol START. Diam dan jangan berbicara selama manset mengembang.'
-          },
-          {
-            phase: 'Pembacaan Hasil',
-            visualType: 'tm_step4',
-            visualCaption: 'Catat angka SYS, DIA, dan PULSE yang tampil di layar.',
-            instruction: 'Setelah udara keluar otomatis, catat angka SYS, DIA, dan PULSE di layar, lalu lepaskan manset.'
-          }
-        ],
-        safetyWarnings: [
-          'Hindari minum kopi, merokok, atau berolahraga 30 menit sebelum pengukuran karena dapat menaikkan hasil sementara.',
-          'Jangan memasang manset di atas pakaian yang terlalu tebal atau lengan yang sedang cedera.'
-        ],
-        tipsAndCare: [
-          'Lakukan pengukuran pada jam yang sama setiap hari (misalnya pagi sebelum sarapan) untuk pemantauan yang konsisten.',
-          'Keluarkan baterai jika alat tidak digunakan lebih dari 1 bulan untuk mencegah kebocoran cairan baterai.'
-        ]
-      },
-      {
-        itemName: 'Mesin Bor Listrik Tangan 10mm',
-        alternativeNames: 'Electric Hand Drill / Bor Tangan Putar',
-        category: 'Perkakas',
-        confidenceNote: 'Panduan Referensi Demo',
-        youtubeQuery: 'cara menggunakan mesin bor listrik untuk pemula',
-        videoTutorials: [
-          { title: 'Cara Memasang Mata Bor & Menggunakan Bor Listrik', query: 'cara menggunakan mesin bor listrik pemula', duration: '07:20' },
-          { title: 'Perbedaan Mata Bor Besi, Kayu, dan Tembok', query: 'jenis mata bor dan fungsinya', duration: '05:10' }
-        ],
-        purpose: 'Perkakas listrik bertenaga motor untuk membuat lubang presisi pada kayu, logam, plastik, maupun dinding ringan, serta dapat digunakan untuk mengencangkan sekrup.',
-        howItWorks: 'Motor listrik memutar kepala penjepit (chuck) berkecepatan tinggi yang mengubah energi listrik menjadi gaya puntir pada mata bor.',
-        components: [
-          { name: 'Kepala Penjepit (Chuck)', function: 'Mencengkeram pangkal mata bor agar tidak selip saat berputar.' },
-          { name: 'Pelatuk Kecepatan (Variable Speed Trigger)', function: 'Mengatur kecepatan putaran motor berdasarkan seberapa dalam pelatuk ditekan.' },
-          { name: 'Tuas Arah Putaran (Forward/Reverse)', function: 'Mengubah arah putaran searah jarum jam (mengebor) atau berlawanan (melepas mata bor/sekrup).' },
-          { name: 'Tombol Pengunci (Lock-on Button)', function: 'Mengunci putaran terus-menerus tanpa perlu menahan pelatuk.' }
-        ],
-        steps: [
-          {
-            phase: 'Persiapan Aman',
-            visualType: 'dr_step1',
-            visualCaption: 'Pastikan kabel listrik tercabut sebelum memasang mata bor.',
-            instruction: 'Pastikan steker listrik BELUM tercolok ke stopkontak. Pilih mata bor yang sesuai dengan material (kayu, besi, atau tembok).'
-          },
-          {
-            phase: 'Pemasangan Mata Bor',
-            visualType: 'dr_step2',
-            visualCaption: 'Masukkan mata bor ke chuck dan kencangkan secara merata.',
-            instruction: 'Kendurkan kepala chuck, masukkan pangkal mata bor hingga mentok, lalu kencangkan kembali menggunakan kunci chuck pada ketiga lubangnya.'
-          },
-          {
-            phase: 'Pengeboran',
-            visualType: 'dr_step3',
-            visualCaption: 'Pegang bor tegak lurus 90° terhadap permukaan benda kerja.',
-            instruction: 'Colokkan listrik, tempelkan ujung mata bor pada titik tanda dengan posisi tegak lurus (90°), lalu tekan pelatuk perlahan sebelum menambah kecepatan.'
-          },
-          {
-            phase: 'Penyelesaian',
-            visualType: 'dr_step4',
-            visualCaption: 'Tarik bor saat masih berputar, matikan, lalu cabut listrik.',
-            instruction: 'Tarik mata bor keluar dari lubang saat masih berputar perlahan, lepaskan pelatuk, cabut steker listrik, dan lepas mata bor setelah dingin.'
-          }
-        ],
-        safetyWarnings: [
-          'Wajib menggunakan kacamata pelindung (safety goggles) untuk mencegah serpihan material masuk ke mata.',
-          'Jangan memakai sarung tangan kain longgar atau perhiasan menjuntai yang berisiko terlilit kepala bor.'
-        ],
-        tipsAndCare: [
-          'Gunakan tetesan oli pendingin saat mengebor pelat logam tebal agar mata bor tidak cepat tumpul.',
-          'Bersihkan debu dari lubang ventilasi motor secara berkala menggunakan kuas kering.'
-        ]
-      },
-      {
-        itemName: 'APAR (Alat Pemadam Api Ringan)',
-        alternativeNames: 'Portable Fire Extinguisher / Tabung Pemadam Kebakaran',
-        category: 'Peralatan Umum',
-        confidenceNote: 'Panduan Referensi Demo',
-        youtubeQuery: 'cara menggunakan apar metode pass yang benar',
-        videoTutorials: [
-          { title: 'Cara Menggunakan APAR dengan Metode PASS', query: 'cara menggunakan apar metode pass', duration: '03:30' },
-          { title: 'Cara Merawat APAR Agar Tidak Macet', query: 'cara merawat tabung apar', duration: '05:00' }
-        ],
-        purpose: 'Tabung pemadam kebakaran portabel yang dirancang untuk memadamkan api kecil pada tahap awal sebelum api membesar.',
-        howItWorks: 'Gas pendorong bertekanan tinggi di dalam tabung mendorong media pemadam (bubuk kimia kering, CO2, atau busa) keluar melalui selang untuk memutus reaksi pembakaran.',
-        components: [
-          { name: 'Pin Pengaman (Safety Pin)', function: 'Mengunci tuas agar tidak tertekan secara tidak sengaja.' },
-          { name: 'Tuas Pegangan (Handle & Lever)', function: 'Pegangan bawah untuk mengangkat tabung, tuas atas ditekan untuk menyemprot.' },
-          { name: 'Manometer (Indikator Tekanan)', function: 'Menunjukkan kesiapan tekanan tabung (jarum harus berada di area hijau).' },
-          { name: 'Selang & Corong (Hose & Nozzle)', function: 'Mengarahkan semprotan media pemadam tepat ke sumber api.' }
-        ],
-        steps: [
-          {
-            phase: 'PULL (Tarik Pin)',
-            visualType: 'ap_step1',
-            visualCaption: 'Tarik pin pengaman hingga segel plastik terputus.',
-            instruction: 'Tarik pin pengaman pada bagian leher tabung hingga segel plastiknya terputus.'
-          },
-          {
-            phase: 'AIM (Arahkan)',
-            visualType: 'ap_step2',
-            visualCaption: 'Arahkan ujung selang ke pangkal/dasar api dari jarak 2–3 meter.',
-            instruction: 'Berdiri pada jarak aman sekitar 2–3 meter searah arah angin, lalu arahkan ujung selang (nozzle) ke pangkal/dasar api (bukan ke puncak lidah api).'
-          },
-          {
-            phase: 'SQUEEZE (Tekan Tuas)',
-            visualType: 'ap_step3',
-            visualCaption: 'Tekan tuas atas secara penuh untuk menyemprotkan isi tabung.',
-            instruction: 'Tekan tuas bagian atas secara penuh dengan genggaman kuat untuk menyemprotkan media pemadam.'
-          },
-          {
-            phase: 'SWEEP (Sapukan)',
-            visualType: 'ap_step4',
-            visualCaption: 'Sapukan semprotan dari sisi kiri ke kanan di dasar api.',
-            instruction: 'Sapukan semprotan secara merata dari sisi kiri ke kanan pada pangkal api hingga api benar-benar padam.'
-          }
-        ],
-        safetyWarnings: [
-          'Jangan melawan arah angin saat menyemprotkan APAR jenis bubuk (powder) karena dapat menghalangi pandangan dan terhirup.',
-          'Jika menggunakan APAR jenis CO2, jangan memegang corong plastik hitam dengan tangan kosong karena suhu sangat dingin (risiko radang dingin).'
-        ],
-        tipsAndCare: [
-          'Periksa jarum manometer setiap bulan; pastikan jarum tetap berada di zona hijau.',
-          'Untuk APAR jenis Dry Chemical Powder, balikkan tabung perlahan 1–2 kali setiap bulan agar serbuk di dalam tidak menggumpal.'
-        ]
-      }
-    ];
-
-    function runDemoGuide() {
-      const sample = DEMO_GUIDES[demoIndex % DEMO_GUIDES.length];
-      demoIndex += 1;
-
-      const record = {
-        ...sample,
-        id: Date.now(),
-        timestamp: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-        bookmarked: false
-      };
-
-      const input = document.getElementById('itemQueryInput');
-      if (input) input.value = record.itemName;
-
-      activeGuideRecord = record;
-      renderGuideDetail(record);
-      saveGuideToStorage(record);
-      syncAssistantContext(record);
-      showToast(`✨ Menampilkan contoh panduan: ${record.itemName}`);
-    }
 
     function setupSelectors() {
       document.querySelectorAll('.cat-btn').forEach((btn) => {
@@ -1049,27 +1027,39 @@
       const input = document.getElementById('itemQueryInput');
       if (input) {
         input.value = name;
-      }
-      const matchedDemo = DEMO_GUIDES.find((d) => d.itemName.toLowerCase() === name.toLowerCase());
-      if (matchedDemo && !getActiveApiKey()) {
-        const record = {
-          ...matchedDemo,
-          id: Date.now(),
-          timestamp: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-          bookmarked: false
-        };
-        activeGuideRecord = record;
-        renderGuideDetail(record);
-        saveGuideToStorage(record);
-        syncAssistantContext(record);
-        showToast(`📘 Memuat panduan: ${record.itemName}`);
-      } else if (input) {
         input.focus();
+      }
+      if (!getActiveApiKey() && DEMO_GUIDES_DB[name]) {
+        runDemoGuide(name);
       }
     }
 
+    function runDemoGuide(presetName = '') {
+      const keys = Object.keys(DEMO_GUIDES_DB);
+      const inputVal = (document.getElementById('itemQueryInput')?.value || '').trim();
+      const chosenKey = presetName || (DEMO_GUIDES_DB[inputVal] ? inputVal : keys[0]);
+      const demo = DEMO_GUIDES_DB[chosenKey];
+      if (!demo) return;
+
+      const input = document.getElementById('itemQueryInput');
+      if (input) input.value = demo.itemName;
+
+      const record = {
+        id: Date.now(),
+        timestamp: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        bookmarked: false,
+        ...demo
+      };
+
+      activeGuideRecord = record;
+      renderGuideDetail(record);
+      saveGuideToStorage(record);
+      syncAssistantContext(record);
+      showToast(`✨ Simulasi panduan "${demo.itemName}" dimuat!`);
+    }
+
     // =========================================================================
-    // 4. UPLOAD & KOMPRESI FOTO BENDA
+    // 5. UPLOAD & KOMPRESI FOTO BENDA
     // =========================================================================
     function compressImageToJpeg(file, maxDimension = 1280, quality = 0.82) {
       return new Promise((resolve, reject) => {
@@ -1138,7 +1128,7 @@
     }
 
     // =========================================================================
-    // 5. PEMANGGILAN GEMINI AI UNTUK IDENTIFIKASI & PANDUAN
+    // 6. PEMANGGILAN GEMINI AI UNTUK IDENTIFIKASI & PANDUAN
     // =========================================================================
     function startLoadingAnimation() {
       document.getElementById('guideResultSection').classList.add('hidden');
@@ -1150,7 +1140,7 @@
       const steps = [
         { title: 'Mengidentifikasi identitas & merek alat...', desc: 'Menganalisis bentuk fisik, tombol, atau nama perangkat', pct: 35 },
         { title: 'Memetakan komponen & panduan keselamatan...', desc: 'Menyusun daftar bagian penting dan hal yang wajib dihindari', pct: 70 },
-        { title: 'Menyusun langkah tutorial & video referensi...', desc: 'Menyesuaikan bahasa panduan agar mudah dipraktikkan', pct: 92 }
+        { title: 'Menyusun langkah tutorial sistematis...', desc: 'Menyesuaikan bahasa panduan agar mudah dipraktikkan', pct: 92 }
       ];
       let idx = 0;
       document.getElementById('loadingStepTitle').textContent = steps[0].title;
@@ -1187,14 +1177,11 @@
       const apiKey = getActiveApiKey();
 
       if (!apiKey) {
-        if (itemQuery) {
-          const matched = DEMO_GUIDES.find((d) => d.itemName.toLowerCase().includes(itemQuery.toLowerCase()));
-          if (matched) {
-            quickFillItem(matched.itemName);
-            return;
-          }
+        if (DEMO_GUIDES_DB[itemQuery]) {
+          runDemoGuide(itemQuery);
+          return;
         }
-        toggleApiKeyModal(true, 'Masukkan Google Gemini API Key untuk identifikasi AI bebas, atau klik tombol "✨ Mode Demo" di atas.');
+        toggleApiKeyModal(true, 'Masukkan Gemini API Key atau gunakan tombol Mode Demo untuk mencoba tanpa API Key.');
         return;
       }
 
@@ -1218,30 +1205,24 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
   "itemName": "Nama resmi benda/peralatan",
   "alternativeNames": "Nama lain / kemungkinan tipe atau merek jika ada",
   "category": "Kategori benda (misal: Elektronik, Perkakas, Rumah Tangga, Kesehatan, Otomotif, dll)",
-  "confidenceNote": "Misal: Teridentifikasi Akurat / Kemungkinan Model Umum",
-  "youtubeQuery": "Kata kunci pencarian YouTube Bahasa Indonesia terbaik untuk video tutorial alat ini",
-  "videoTutorials": [
-    { "title": "Judul video tutorial utama", "query": "kata kunci pencarian youtube 1", "duration": "05:30" },
-    { "title": "Judul video tips/perawatan", "query": "kata kunci pencarian youtube 2", "duration": "04:15" }
-  ],
+  "confidenceNote": "Misal: Teridentifikasi Akurat",
   "purpose": "Penjelasan fungsi dan kegunaan utama benda ini dalam 2-3 kalimat jelas",
   "howItWorks": "Penjelasan singkat prinsip/cara kerja umum alat ini",
   "components": [
     { "name": "Nama bagian / tombol / indikator", "function": "Fungsi bagian tersebut" }
   ],
   "steps": [
-    {
-      "phase": "Persiapan / Pengoperasian / Penyimpanan",
-      "instruction": "Langkah detail dan jelas",
-      "visualIcon": "power | dial | measure | safety | clean | check",
-      "visualCaption": "Keterangan singkat ilustrasi visual untuk langkah ini (maks 55 karakter)"
-    }
+    { "phase": "Persiapan / Pengoperasian / Penyimpanan", "instruction": "Langkah detail dan jelas" }
   ],
   "safetyWarnings": [
     "Peringatan keselamatan penting atau kesalahan fatal yang harus dihindari"
   ],
   "tipsAndCare": [
     "Tips penggunaan optimal dan cara merawat/menyimpan alat"
+  ],
+  "videoRefs": [
+    { "title": "Judul referensi tutorial video 1", "duration": "04:30", "query": "kata kunci pencarian youtube relevan" },
+    { "title": "Judul referensi tutorial video 2", "duration": "05:15", "query": "kata kunci pencarian youtube perawatan/tips" }
   ]
 }`;
 
@@ -1312,22 +1293,27 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
         return;
       }
 
+      const itemNameFinal = parsedResult.itemName || itemQuery || 'Peralatan Teridentifikasi';
       const record = {
         id: Date.now(),
         timestamp: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
         bookmarked: false,
-        itemName: parsedResult.itemName || itemQuery || 'Peralatan Teridentifikasi',
+        itemName: itemNameFinal,
         alternativeNames: parsedResult.alternativeNames || '',
         category: parsedResult.category || selectedCategory,
         confidenceNote: parsedResult.confidenceNote || 'Teridentifikasi',
-        youtubeQuery: parsedResult.youtubeQuery || `cara menggunakan ${parsedResult.itemName || itemQuery}`,
-        videoTutorials: Array.isArray(parsedResult.videoTutorials) ? parsedResult.videoTutorials : [],
         purpose: parsedResult.purpose || '',
         howItWorks: parsedResult.howItWorks || '',
         components: Array.isArray(parsedResult.components) ? parsedResult.components : [],
         steps: Array.isArray(parsedResult.steps) ? parsedResult.steps : [],
         safetyWarnings: Array.isArray(parsedResult.safetyWarnings) ? parsedResult.safetyWarnings : [],
-        tipsAndCare: Array.isArray(parsedResult.tipsAndCare) ? parsedResult.tipsAndCare : []
+        tipsAndCare: Array.isArray(parsedResult.tipsAndCare) ? parsedResult.tipsAndCare : [],
+        videoRefs: Array.isArray(parsedResult.videoRefs) && parsedResult.videoRefs.length > 0
+          ? parsedResult.videoRefs
+          : [
+              { title: `Tutorial Cara Menggunakan ${itemNameFinal}`, duration: 'YouTube', query: `cara menggunakan ${itemNameFinal}` },
+              { title: `Tips & Perawatan ${itemNameFinal}`, duration: 'YouTube', query: `cara merawat ${itemNameFinal}` }
+            ]
       };
 
       activeGuideRecord = record;
@@ -1337,206 +1323,8 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
     }
 
     // =========================================================================
-    // 7. REFERENSI VIDEO YOUTUBE & ILUSTRASI DIAGRAM VECTOR (SVG) PER STEP
+    // 7. RENDER DETAIL PANDUAN BENDA & TOMBOL YOUTUBE
     // =========================================================================
-    function setupYoutubeEmbedSection(record) {
-      const refContainer = document.getElementById('videoReferenceList');
-      const searchQuery = record.youtubeQuery || `cara menggunakan ${record.itemName} untuk pemula`;
-
-      if (refContainer) {
-        refContainer.innerHTML = '';
-        const videos = Array.isArray(record.videoTutorials) && record.videoTutorials.length > 0
-          ? record.videoTutorials.slice(0, 2)
-          : [
-              { title: `Tutorial Cara Menggunakan ${record.itemName}`, query: searchQuery, duration: '05:30' },
-              { title: `Cara Merawat & Fungsi Tombol ${record.itemName}`, query: `cara merawat dan fungsi tombol ${record.itemName}`, duration: '04:45' }
-            ];
-
-        videos.forEach((vid) => {
-          const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(vid.query || searchQuery)}`;
-          const a = document.createElement('a');
-          a.href = url;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.className = 'flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 transition group';
-          a.innerHTML = `
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-8 h-8 shrink-0 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-400 flex items-center justify-center text-xs group-hover:bg-rose-600 group-hover:text-white transition">▶</span>
-              <div class="min-w-0">
-                <p class="text-[11px] font-bold text-slate-100 truncate group-hover:text-sky-300 transition">${escapeHtml(vid.title)}</p>
-                <p class="text-[10px] text-slate-400 truncate">Pencarian YouTube • ${escapeHtml(vid.duration || 'Video')}</p>
-              </div>
-            </div>
-            <span class="shrink-0 text-[10px] font-bold text-sky-400 px-2.5 py-1 rounded-lg bg-sky-500/10 group-hover:bg-sky-500/20 transition">Tonton ↗</span>
-          `;
-          refContainer.appendChild(a);
-        });
-      }
-    }
-
-    function getStepIllustrationSvg(stepObj, stepIndex) {
-      const vType = (stepObj.visualType || '').toLowerCase();
-      const vIcon = (stepObj.visualIcon || '').toLowerCase();
-
-      // Diagram Spesifik Multimeter
-      if (vType === 'mm_step1') {
-        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="28" y="14" width="110" height="82" rx="10" fill="#FACC15"/>
-          <rect x="40" y="22" width="86" height="24" rx="4" fill="#CBD5E1"/>
-          <text x="120" y="38" fill="#0F172A" font-size="12" font-family="monospace" font-weight="bold" text-anchor="end">0.00</text>
-          <circle cx="62" cy="74" r="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-          <circle cx="104" cy="74" r="9" fill="#EF4444" stroke="#FBBF24" stroke-width="2"/>
-          <text x="62" y="91" fill="#0F172A" font-size="8" font-weight="bold" text-anchor="middle">COM</text>
-          <text x="104" y="91" fill="#0F172A" font-size="8" font-weight="bold" text-anchor="middle">VΩmA</text>
-          <path d="M62 74 C 145 95, 175 40, 225 40" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M104 74 C 155 82, 185 68, 225 68" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>
-          <rect x="225" y="33" width="65" height="14" rx="4" fill="#334155"/>
-          <rect x="225" y="61" width="65" height="14" rx="4" fill="#DC2626"/>
-          <text x="257" y="43" fill="#F8FAFC" font-size="8" font-weight="bold" text-anchor="middle">Hitam → COM</text>
-          <text x="257" y="71" fill="#F8FAFC" font-size="8" font-weight="bold" text-anchor="middle">Merah → VΩmA</text>
-        </svg>`;
-      }
-      if (vType === 'mm_step2') {
-        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="110" cy="55" r="38" fill="#1E293B" stroke="#475569" stroke-width="2"/>
-          <circle cx="110" cy="55" r="24" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
-          <line x1="110" y1="55" x2="127" y2="38" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
-          <text x="110" y="13" fill="#94A3B8" font-size="9" font-weight="bold" text-anchor="middle">OFF</text>
-          <text x="163" y="34" fill="#38BDF8" font-size="10" font-weight="bold">20V DC ✓</text>
-          <text x="163" y="58" fill="#94A3B8" font-size="9">750V AC</text>
-          <text x="163" y="82" fill="#94A3B8" font-size="9">2000 Ω</text>
-          <rect x="222" y="28" width="80" height="54" rx="8" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.5"/>
-          <text x="262" y="50" fill="#F8FAFC" font-size="9" font-weight="bold" text-anchor="middle">Pilih Skala</text>
-          <text x="262" y="64" fill="#93C5FD" font-size="8" text-anchor="middle">&gt; Nilai Target</text>
-        </svg>`;
-      }
-      if (vType === 'mm_step3') {
-        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="120" y="28" width="80" height="56" rx="8" fill="#334155"/>
-          <rect x="120" y="28" width="80" height="18" rx="4" fill="#F59E0B"/>
-          <rect x="136" y="18" width="12" height="10" fill="#CBD5E1"/>
-          <rect x="172" y="18" width="12" height="10" fill="#CBD5E1"/>
-          <text x="142" y="40" fill="#0F172A" font-size="10" font-weight="bold" text-anchor="middle">+</text>
-          <text x="178" y="40" fill="#0F172A" font-size="10" font-weight="bold" text-anchor="middle">-</text>
-          <path d="M55 22 L134 22" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
-          <path d="M265 22 L186 22" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
-          <text x="55" y="40" fill="#FCA5A5" font-size="9" font-weight="bold">Probe (+)</text>
-          <text x="220" y="40" fill="#CBD5E1" font-size="9" font-weight="bold">Probe (-)</text>
-          <text x="160" y="100" fill="#38BDF8" font-size="9" font-weight="bold" text-anchor="middle">Pegang gagang plastik berinsulasi</text>
-        </svg>`;
-      }
-      if (vType === 'mm_step4') {
-        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="32" y="22" width="120" height="66" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
-          <rect x="44" y="34" width="96" height="32" rx="5" fill="#CBD5E1"/>
-          <text x="132" y="55" fill="#0F172A" font-size="15" font-family="monospace" font-weight="bold" text-anchor="end">09.12 V</text>
-          <text x="92" y="79" fill="#38BDF8" font-size="8" font-weight="bold" text-anchor="middle">1. Catat Hasil LCD</text>
-          <path d="M164 55 H192" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="245" cy="55" r="32" fill="#1E293B" stroke="#FBBF24" stroke-width="2"/>
-          <line x1="245" y1="55" x2="245" y2="30" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
-          <text x="245" y="18" fill="#FCA5A5" font-size="9" font-weight="bold" text-anchor="middle">2. Putar OFF</text>
-        </svg>`;
-      }
-
-      // Diagram Spesifik Tensimeter
-      if (vType.startsWith('tm_')) {
-        const stepNum = Number(vType.replace('tm_step', '')) || (stepIndex + 1);
-        const labels = [
-          { title: 'Duduk Rileks 5 Menit', sub: 'Punggung bersandar & kaki rata', badge: 'PERSIAPAN' },
-          { title: 'Manset 1–2 cm di Atas Siku', sub: 'Selang sejajar jari tengah', badge: 'PASANG CUFF' },
-          { title: 'Sejajar Jantung & Tekan START', sub: 'Jangan bergerak / berbicara', badge: 'UKUR' },
-          { title: 'SYS / DIA / PULSE Terbaca', sub: 'Catat hasil & matikan alat', badge: 'SELESAI' }
-        ][stepNum - 1] || { title: stepObj.phase, sub: stepObj.visualCaption || '', badge: `TAHAP ${stepNum}` };
-
-        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="18" width="90" height="74" rx="12" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2"/>
-          <rect x="36" y="28" width="66" height="34" rx="5" fill="#0F172A"/>
-          <text x="69" y="43" fill="#4ADE80" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">118/78</text>
-          <text x="69" y="56" fill="#F472B6" font-size="8" font-family="monospace" text-anchor="middle">♥ 74/mnt</text>
-          <circle cx="69" cy="76" r="7" fill="#38BDF8"/>
-          <rect x="130" y="22" width="166" height="66" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
-          <rect x="142" y="31" width="76" height="16" rx="8" fill="#0284C7"/>
-          <text x="180" y="42" fill="#FFFFFF" font-size="8" font-weight="bold" text-anchor="middle">${labels.badge}</text>
-          <text x="142" y="62" fill="#F8FAFC" font-size="10" font-weight="bold">${escapeHtml(labels.title)}</text>
-          <text x="142" y="76" fill="#94A3B8" font-size="8.5">${escapeHtml(labels.sub)}</text>
-        </svg>`;
-      }
-
-      // Diagram Spesifik Bor Listrik
-      if (vType.startsWith('dr_')) {
-        const stepNum = Number(vType.replace('dr_step', '')) || (stepIndex + 1);
-        const labels = [
-          { title: 'Cabut Steker Listrik', sub: 'Wajib sebelum ganti mata bor', badge: 'AMAN' },
-          { title: 'Kencangkan Rahang Chuck', sub: 'Gunakan kunci chuck merata', badge: 'PASANG' },
-          { title: 'Posisi Tegak Lurus 90°', sub: 'Tekan pelatuk bertahap', badge: 'PENGEBORAN' },
-          { title: 'Cabut Listrik & Lepas Mata Bor', sub: 'Simpan di tempat kering', badge: 'SIMPAN' }
-        ][stepNum - 1] || { title: stepObj.phase, sub: stepObj.visualCaption || '', badge: `TAHAP ${stepNum}` };
-
-        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="30" width="56" height="28" rx="6" fill="#0284C7"/>
-          <rect x="34" y="56" width="18" height="32" rx="5" fill="#334155"/>
-          <rect x="80" y="35" width="16" height="18" fill="#64748B"/>
-          <line x1="96" y1="44" x2="132" y2="44" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
-          <rect x="146" y="20" width="150" height="70" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
-          <rect x="158" y="29" width="74" height="16" rx="8" fill="#F59E0B"/>
-          <text x="195" y="40" fill="#0F172A" font-size="8" font-weight="bold" text-anchor="middle">${labels.badge}</text>
-          <text x="158" y="60" fill="#F8FAFC" font-size="9.5" font-weight="bold">${escapeHtml(labels.title)}</text>
-          <text x="158" y="75" fill="#94A3B8" font-size="8.5">${escapeHtml(labels.sub)}</text>
-        </svg>`;
-      }
-
-      // Diagram Spesifik APAR (Metode PASS)
-      if (vType.startsWith('ap_')) {
-        const stepNum = Number(vType.replace('ap_step', '')) || (stepIndex + 1);
-        const passLetters = ['P', 'A', 'S', 'S'];
-        const passTitles = [
-          { title: 'PULL — Tarik Pin Pengaman', sub: 'Putus segel kunci di leher tuas' },
-          { title: 'AIM — Arahkan ke Pangkal Api', sub: 'Jarak aman 2–3m searah angin' },
-          { title: 'SQUEEZE — Tekan Tuas Atas', sub: 'Genggam kuat untuk menyemprot' },
-          { title: 'SWEEP — Sapukan Kiri-Kanan', sub: 'Ratakan di pangkal api hingga padam' }
-        ][stepNum - 1] || { title: stepObj.phase, sub: stepObj.visualCaption || '' };
-
-        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="28" y="24" width="38" height="66" rx="12" fill="#DC2626"/>
-          <rect x="38" y="14" width="18" height="10" rx="2" fill="#475569"/>
-          <circle cx="66" cy="19" r="6" stroke="#FACC15" stroke-width="2.5"/>
-          <circle cx="104" cy="55" r="22" fill="#FACC15"/>
-          <text x="104" y="62" fill="#0F172A" font-size="20" font-weight="900" text-anchor="middle">${passLetters[stepNum - 1] || stepNum}</text>
-          <rect x="138" y="20" width="158" height="70" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
-          <text x="150" y="45" fill="#FACC15" font-size="10" font-weight="bold">${escapeHtml(passTitles.title)}</text>
-          <text x="150" y="63" fill="#CBD5E1" font-size="8.5">${escapeHtml(passTitles.sub)}</text>
-          <text x="150" y="78" fill="#38BDF8" font-size="8" font-weight="bold">Metode Keselamatan P.A.S.S</text>
-        </svg>`;
-      }
-
-      // Diagram Universal Informatif untuk Alat Apapun Hasil AI
-      const badgeLabel = (stepObj.phase || `LANGKAH ${stepIndex + 1}`).toUpperCase().slice(0, 18);
-      const captionLine = (stepObj.visualCaption || stepObj.instruction || '').slice(0, 44);
-      let emblemSvg = `<circle cx="58" cy="55" r="22" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2.5"/>
-                       <text x="58" y="61" fill="#FBBF24" font-size="16" font-weight="bold" text-anchor="middle">${stepIndex + 1}</text>`;
-
-      if (vIcon === 'power') {
-        emblemSvg = `<circle cx="58" cy="55" r="22" fill="#064E3B" stroke="#34D399" stroke-width="2.5"/>
-                     <path d="M58 42V55" stroke="#34D399" stroke-width="3.5" stroke-linecap="round"/>
-                     <path d="M49 47A12 12 0 1 0 67 47" stroke="#34D399" stroke-width="3.2" stroke-linecap="round"/>`;
-      } else if (vIcon === 'safety') {
-        emblemSvg = `<polygon points="58,33 80,72 36,72" fill="#78350F" stroke="#FBBF24" stroke-width="2.5"/>
-                     <text x="58" y="66" fill="#FBBF24" font-size="16" font-weight="bold" text-anchor="middle">!</text>`;
-      } else if (vIcon === 'dial' || vIcon === 'measure') {
-        emblemSvg = `<circle cx="58" cy="55" r="22" fill="#1E293B" stroke="#38BDF8" stroke-width="2.5"/>
-                     <line x1="58" y1="55" x2="70" y2="43" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>`;
-      }
-
-      return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
-        ${emblemSvg}
-        <rect x="98" y="18" width="198" height="74" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
-        <rect x="110" y="28" width="96" height="16" rx="8" fill="#1D4ED8"/>
-        <text x="158" y="39" fill="#FFFFFF" font-size="8" font-weight="bold" text-anchor="middle">${escapeHtml(badgeLabel)}</text>
-        <text x="110" y="61" fill="#F8FAFC" font-size="9.5" font-weight="bold">Diagram Tahap ${stepIndex + 1}</text>
-        <text x="110" y="76" fill="#94A3B8" font-size="8.5">${escapeHtml(captionLine)}${captionLine.length >= 44 ? '...' : ''}</text>
-      </svg>`;
-    }
-
     function renderGuideDetail(data) {
       document.getElementById('resCategoryBadge').textContent = data.category;
       document.getElementById('resConfidenceBadge').textContent = '✓ ' + data.confidenceNote;
@@ -1562,6 +1350,38 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
         safetyList.appendChild(li);
       });
 
+      // 2 Tombol Akses Referensi Video YouTube
+      const videoList = document.getElementById('videoReferenceList');
+      if (videoList) {
+        videoList.innerHTML = '';
+        const refs = (data.videoRefs && data.videoRefs.length > 0)
+          ? data.videoRefs.slice(0, 2)
+          : [
+              { title: `Tutorial Cara Menggunakan ${data.itemName}`, duration: 'YouTube', query: `cara menggunakan ${data.itemName}` },
+              { title: `Tips & Perawatan ${data.itemName}`, duration: 'YouTube', query: `cara merawat ${data.itemName}` }
+            ];
+
+        refs.forEach((v) => {
+          const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(v.query || v.title)}`;
+          const a = document.createElement('a');
+          a.href = ytUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 transition group';
+          a.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-rose-600/20 text-rose-400 flex items-center justify-center text-xs shrink-0 group-hover:bg-rose-600 group-hover:text-white transition">▶</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-slate-100 truncate">${escapeHtml(v.title)}</p>
+                <p class="text-[10px] text-slate-400">Pencarian YouTube • ${escapeHtml(v.duration || 'Tutorial')}</p>
+              </div>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-[10px] font-bold group-hover:bg-sky-500 group-hover:text-white transition">Tonton ↗</span>
+          `;
+          videoList.appendChild(a);
+        });
+      }
+
       // Komponen & Bagian
       const compList = document.getElementById('resComponentsList');
       compList.innerHTML = '';
@@ -1572,7 +1392,7 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
         compList.appendChild(div);
       });
 
-      // Langkah Tutorial Bertahap
+      // Langkah Tutorial Bertahap (Teks Ringkas Tanpa Ilustrasi)
       const stepsList = document.getElementById('resStepsList');
       stepsList.innerHTML = '';
       data.steps.forEach((st, index) => {
@@ -1600,10 +1420,6 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
 
       const section = document.getElementById('guideResultSection');
       section.classList.remove('hidden');
-
-      // Muat Embed Video YouTube & Referensi Video
-      setupYoutubeEmbedSection(data);
-
       section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -1627,17 +1443,13 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
       temp.value = lines.join('\n');
       document.body.appendChild(temp);
       temp.select();
-      try {
-        document.execCommand('copy');
-        showToast('📋 Panduan berhasil disalin!');
-      } catch (_) {
-        showToast('❌ Gagal menyalin panduan.');
-      }
+      document.execCommand('copy');
       document.body.removeChild(temp);
+      showToast('📋 Panduan berhasil disalin!');
     }
 
     // =========================================================================
-    // 8. AI ASSISTANT KONTEKSTUAL (MENDUKUNG REAL API & SIMULASI DEMO)
+    // 8. AI ASSISTANT KONTEKSTUAL (MENDUKUNG MODE DEMO & GEMINI API)
     // =========================================================================
     function syncAssistantContext(record) {
       const titleEl = document.getElementById('assistantContextTitle');
@@ -1674,24 +1486,25 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
       }
     }
 
-    function buildDemoAssistantReply(question, record) {
+    function generateOfflineDemoReply(question) {
       const q = question.toLowerCase();
-      if (!record) {
-        return 'Silakan pilih atau pindai benda terlebih dahulu di tab "Cari & Pindai" (atau klik tombol Mode Demo), agar saya dapat memberikan jawaban spesifik sesuai komponen alat tersebut.';
+      if (!activeGuideRecord) {
+        return 'Silakan pilih salah satu benda melalui Mode Demo atau kolom pencarian terlebih dahulu agar saya bisa memberikan jawaban spesifik sesuai komponen alat tersebut.';
       }
-      if (q.includes('tombol') || q.includes('indikator') || q.includes('bagian')) {
-        const comps = record.components.map((c) => `• ${c.name}: ${c.function}`).join('\n');
-        return `Berikut bagian & indikator utama pada ${record.itemName}:\n\n${comps}`;
+      const item = activeGuideRecord;
+      if (q.includes('tombol') || q.includes('komponen') || q.includes('bagian') || q.includes('indikator')) {
+        const compText = item.components.map((c) => `• ${c.name}: ${c.function}`).join('\n');
+        return `Berikut komponen & tombol utama pada ${item.itemName}:\n\n${compText}`;
       }
-      if (q.includes('kesalahan') || q.includes('hindari') || q.includes('bahaya')) {
-        const warns = record.safetyWarnings.map((w) => `• ${w}`).join('\n');
-        return `Hal penting & kesalahan yang harus dihindari saat memakai ${record.itemName}:\n\n${warns}`;
+      if (q.includes('salah') || q.includes('hindari') || q.includes('aman') || q.includes('bahaya')) {
+        const warnText = item.safetyWarnings.map((w) => `• ${w}`).join('\n');
+        return `Hal penting yang harus dihindari saat memakai ${item.itemName}:\n\n${warnText}`;
       }
-      if (q.includes('rawat') || q.includes('simpan') || q.includes('bersih')) {
-        const tips = record.tipsAndCare.map((t) => `• ${t}`).join('\n');
-        return `Panduan perawatan & penyimpanan ${record.itemName}:\n\n${tips}`;
+      if (q.includes('rawat') || q.includes('simpan') || q.includes('bersih') || q.includes('awet')) {
+        const tipText = item.tipsAndCare.map((t) => `• ${t}`).join('\n');
+        return `Tips perawatan dan penyimpanan ${item.itemName}:\n\n${tipText}`;
       }
-      return `Untuk ${record.itemName}, pastikan Anda mengikuti urutan berikut:\n1. ${record.steps[0]?.instruction || 'Lakukan pengecekan fisik awal.'}\n2. ${record.steps[1]?.instruction || 'Atur mode kerja sesuai kebutuhan.'}\n\nCatatan keselamatan: ${record.safetyWarnings[0] || 'Gunakan sesuai petunjuk pabrikan.'}`;
+      return `Untuk menggunakan ${item.itemName}, pastikan mengikuti urutan berikut:\n\n${item.steps.map((s, i) => `${i + 1}. (${s.phase}) ${s.instruction}`).join('\n')}`;
     }
 
     async function handleChatSubmit(e) {
@@ -1704,18 +1517,17 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
       appendChatBubble('user', question);
 
       const apiKey = getActiveApiKey();
-      const typingId = appendChatBubble('ai', 'Sedang menyusun jawaban...');
-      const btnSend = document.getElementById('btnSendChat');
-      if (btnSend) btnSend.disabled = true;
-
       if (!apiKey) {
+        const typingId = appendChatBubble('ai', 'Menyusun jawaban dari data panduan...');
         setTimeout(() => {
-          const demoReply = buildDemoAssistantReply(question, activeGuideRecord);
-          updateChatBubble(typingId, demoReply);
-          if (btnSend) btnSend.disabled = false;
-        }, 500);
+          updateChatBubble(typingId, generateOfflineDemoReply(question));
+        }, 450);
         return;
       }
+
+      const typingId = appendChatBubble('ai', 'Sedang mengetik jawaban...');
+      const btnSend = document.getElementById('btnSendChat');
+      if (btnSend) btnSend.disabled = true;
 
       const contextSummary = activeGuideRecord
         ? `Benda yang sedang dipelajari pengguna: "${activeGuideRecord.itemName}" (Kategori: ${activeGuideRecord.category}). Fungsi: ${activeGuideRecord.purpose}. Komponen: ${activeGuideRecord.components.map(c => c.name + ' (' + c.function + ')').join(', ')}.`
@@ -1786,7 +1598,7 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
     }
 
     function saveGuideToStorage(record) {
-      const list = getSavedGuides().filter((item) => item.itemName !== record.itemName);
+      const list = getSavedGuides();
       list.unshift(record);
       if (list.length > 30) list.length = 30;
       localStorage.setItem(GUIDES_STORAGE_KEY, JSON.stringify(list));
@@ -1920,10 +1732,60 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
         .replace(/'/g, '&#039;');
     }
 
+    // =========================================================================
+    // 11. MODAL SUPPORT DEVELOPER (QRIS) & FALLBACK GAMBAR
+    // =========================================================================
+    function setupSupportQrisModal() {
+      const supportModal = document.getElementById('supportModal');
+      const supportHeaderBtn = document.getElementById('supportHeaderBtn');
+      const closeSupportTopBtn = document.getElementById('closeSupportTopBtn');
+      const closeSupportModalBtn = document.getElementById('closeSupportModalBtn');
+      const qrisImg = document.getElementById('qrisImage');
+      const qrisFallback = document.getElementById('qrisFallbackNotice');
+
+      function openSupportModal() {
+        if (supportModal) supportModal.classList.remove('hidden');
+      }
+
+      function closeSupportModal() {
+        if (supportModal) supportModal.classList.add('hidden');
+      }
+
+      if (supportHeaderBtn) supportHeaderBtn.addEventListener('click', openSupportModal);
+      if (closeSupportTopBtn) closeSupportTopBtn.addEventListener('click', closeSupportModal);
+      if (closeSupportModalBtn) closeSupportModalBtn.addEventListener('click', closeSupportModal);
+
+      if (supportModal) {
+        supportModal.addEventListener('click', (e) => {
+          if (e.target === supportModal) closeSupportModal();
+        });
+      }
+
+      let triedJpg = false;
+      if (qrisImg) {
+        qrisImg.addEventListener('load', () => {
+          qrisImg.classList.remove('hidden');
+          if (qrisFallback) qrisFallback.classList.add('hidden');
+        });
+
+        qrisImg.addEventListener('error', () => {
+          if (!triedJpg) {
+            triedJpg = true;
+            qrisImg.src = './qris.jpg';
+          } else {
+            qrisImg.classList.add('hidden');
+            if (qrisFallback) qrisFallback.classList.remove('hidden');
+          }
+        });
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       updateApiKeyBadge();
+      updateInstallButtonVisibility();
       setupSelectors();
       setupImageUploader();
+      setupSupportQrisModal();
       renderSavedList();
 
       document.getElementById('tabGuide')?.addEventListener('click', () => switchTab('guide'));
@@ -1931,6 +1793,10 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
       document.getElementById('tabSaved')?.addEventListener('click', () => switchTab('saved'));
       document.getElementById('btnGenerateGuide')?.addEventListener('click', generateKnowHowGuide);
       document.getElementById('chatForm')?.addEventListener('submit', handleChatSubmit);
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
     });
   </script>
 </body>
