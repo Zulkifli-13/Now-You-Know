@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KnowHow — Know What It Is. Learn How to Use It.</title>
+  <meta name="theme-color" content="#1D4ED8" />
+
+  <!-- Dukungan Layar Penuh (Standalone) Android & iOS -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="KnowHow" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+            },
+            brand: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#2563EB',
+              600: '#1D4ED8',
+              700: '#1E40AF',
+              900: '#0F172A'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #CBD5E1;
+    }
+    @keyframes scanLine {
+      0% { top: 8%; opacity: 0.2; }
+      50% { top: 88%; opacity: 1; }
+      100% { top: 8%; opacity: 0.2; }
+    }
+    .animate-scan {
+      animation: scanLine 2.2s ease-in-out infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 flex justify-center">
+
+  <!-- Mobile-First PWA Container -->
+  <div class="w-full max-w-md bg-surface-50 min-h-screen shadow-2xl flex flex-col relative border-x border-slate-300/80">
+
+    <!-- Top App Header (Sticky Gradient Biru-Slate) -->
+    <header class="sticky top-0 z-30 bg-gradient-to-br from-slate-900 via-brand-700 to-brand-600 text-white px-4 pt-5 pb-4 rounded-b-3xl shadow-lg">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Identitas Brand Kiri -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Logo SVG Kustom KnowHow -->
+          <div class="w-11 h-11 shrink-0 rounded-2xl bg-slate-950 shadow-md flex items-center justify-center p-1.5 border border-sky-400/30">
+            <svg class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bingkai Sudut Viewfinder -->
+              <path d="M12 22V16C12 13.7909 13.7909 12 16 12H22" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M42 12H48C50.2091 12 52 13.7909 52 16V22" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M52 42V48C52 50.2091 50.2091 52 48 52H42" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M22 52H16C13.7909 52 12 50.2091 12 48V42" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
+              <!-- Ikon Kunci Pas / Peralatan + Bohlam Ide -->
+              <circle cx="32" cy="30" r="10" stroke="#FBBF24" stroke-width="3.4"/>
+              <path d="M28 44H36" stroke="#FBBF24" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M32 25V31L36 33" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-base font-extrabold tracking-tight leading-none truncate">KnowHow</h1>
+              <span class="px-1.5 py-0.5 rounded-md bg-sky-400/20 text-sky-200 text-[9px] font-extrabold tracking-wide shrink-0">MVP 1.0</span>
+            </div>
+            <p class="text-[11px] text-slate-200 truncate mt-1">Know What It Is. Learn How to Use It.</p>
+          </div>
+        </div>
+
+        <!-- Tombol Install PWA & Pengaturan API Key -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnInstallPwa" type="button" onclick="triggerInstallApp()" class="w-9 h-9 rounded-xl bg-white text-brand-700 hover:bg-brand-50 border border-white flex items-center justify-center shadow-sm transition active:scale-95" title="Pasang Aplikasi ke Layar Utama HP" aria-label="Install Aplikasi">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3a1 1 0 0 1 1 1v8.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 18a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/>
+            </svg>
+          </button>
+          <button id="btnOpenApiModal" type="button" onclick="toggleApiKeyModal(true)" class="w-9 h-9 rounded-xl bg-rose-500 text-white hover:bg-rose-600 border border-rose-300 flex items-center justify-center shadow-sm transition active:scale-95" title="Gemini API Key Belum Diisi" aria-label="Atur Gemini API Key">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14.5 3a6.5 6.5 0 0 0-6.18 8.51L3.3 16.54a1 1 0 0 0-.3.7V20a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1h1a1 1 0 0 0 1-1v-1h1.26a1 1 0 0 0 .7-.29l.53-.53A6.5 6.5 0 1 0 14.5 3Zm1.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (3 Tab Utama) -->
+      <div class="mt-4 grid grid-cols-3 gap-1 bg-black/25 p-1 rounded-2xl backdrop-blur-sm">
+        <button id="tabGuide" type="button" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-white text-brand-700 shadow-sm transition flex items-center justify-center gap-1">
+          <span>🔍</span>
+          <span>Cari & Pindai</span>
+        </button>
+        <button id="tabAssistant" type="button" class="py-2 px-2 rounded-xl text-[11px] font-semibold text-white/90 hover:text-white transition flex items-center justify-center gap-1">
+          <span>🤖</span>
+          <span>AI Assistant</span>
+        </button>
+        <button id="tabSaved" type="button" class="py-2 px-2 rounded-xl text-[11px] font-semibold text-white/90 hover:text-white transition flex items-center justify-center gap-1">
+          <span>📚</span>
+          <span>Tersimpan (<span id="savedCountBadge">0</span>)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Modal Pengaturan API Key -->
+    <div id="apiKeyModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base">🔑</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-800">Google Gemini API Key</h3>
+              <p class="text-[11px] text-slate-500">Tersimpan lokal di browser perangkat ini</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleApiKeyModal(false)" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1">✕</button>
+        </div>
+
+        <div class="space-y-2">
+          <label for="apiKeyInput" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Masukkan API Key dari Google AI Studio</label>
+          <input
+            type="password"
+            id="apiKeyInput"
+            placeholder="Tempel kode API key (AIza...)"
+            class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-mono text-slate-800 bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500 focus:bg-white transition"
+          />
+          <div id="apiKeyInlineError" class="hidden px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold flex items-start gap-1.5 leading-snug">
+            <span class="shrink-0">⚠️</span>
+            <span id="apiKeyInlineErrorText">Pesan error API Key</span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Dapatkan API Key gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-brand-600 font-bold underline">aistudio.google.com/apikey</a>, atau gunakan <strong>Mode Demo</strong> di halaman utama untuk mencoba tanpa API Key.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="removeSavedApiKey()" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 transition">
+            Hapus
+          </button>
+          <button id="btnSaveApiKey" type="button" onclick="saveApiKeyFromModal()" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition">
+            Simpan API Key
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Panduan Install ke HP -->
+    <div id="installGuideModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-lg">📲</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-800">Install KnowHow ke HP</h3>
+              <p class="text-[11px] text-slate-500">Akses cepat seperti aplikasi native</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleInstallGuideModal(false)" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1">✕</button>
+        </div>
+
+        <div id="nativeInstallPromptBox" class="hidden p-3.5 rounded-2xl bg-brand-50 border border-brand-200 space-y-2.5">
+          <p class="text-xs text-slate-700 leading-relaxed">Perangkat kamu mendukung instalasi langsung satu klik!</p>
+          <button type="button" onclick="executeNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition">
+            Pasang Sekarang
+          </button>
+        </div>
+
+        <div class="space-y-2 text-xs text-slate-700">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <p class="font-extrabold text-slate-800">🤖 Android (Chrome):</p>
+            <p class="text-[11px] text-slate-600">Ketuk menu titik tiga (<strong>⋮</strong>) &rarr; <strong>"Tambahkan ke Layar utama"</strong> / <strong>"Install app"</strong>.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <p class="font-extrabold text-slate-800">🍎 iPhone / iPad (Safari):</p>
+            <p class="text-[11px] text-slate-600">Ketuk tombol <strong>Share</strong> &rarr; <strong>"Tambahkan ke Layar Utama"</strong>.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200/80 space-y-2">
+            <p class="font-extrabold text-amber-900 text-[11px]">🛠️ Generator Ikon PWA:</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="downloadGeneratedIcon(192)" class="py-1.5 px-2.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-[11px] font-bold hover:bg-amber-100 transition">
+                ⬇️ icon-192.png
+              </button>
+              <button type="button" onclick="downloadGeneratedIcon(512)" class="py-1.5 px-2.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-[11px] font-bold hover:bg-amber-100 transition">
+                ⬇️ icon-512.png
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="toggleInstallGuideModal(false)" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="hidden mx-4 mt-3 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-medium shadow-lg flex items-center justify-between gap-2 transition-all">
+      <span id="toastMessage">Pesan notifikasi</span>
+      <button type="button" onclick="hideToast()" class="text-slate-300 hover:text-white font-bold px-1">✕</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: CARI & PINDAI BENDA / PERALATAN                               -->
+    <!-- ===================================================================== -->
+    <main id="viewGuide" class="flex-1 px-4 pt-4 pb-10 space-y-4">
+
+      <!-- Banner Mode Demo Cepat (Otomatis hilang jika API Key aktif) -->
+      <section id="demoModeBanner" class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/90 rounded-3xl p-3.5 shadow-xs flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[9px] font-extrabold uppercase tracking-wider">Pratinjau Instan</span>
+          </div>
+          <p class="text-xs font-bold text-slate-800 mt-1">Coba tanpa API Key?</p>
+          <p class="text-[11px] text-slate-600 leading-snug">Lihat simulasi panduan lengkap & AI Assistant secara langsung.</p>
+        </div>
+        <button type="button" onclick="runDemoGuide()" class="shrink-0 py-2.5 px-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm transition active:scale-95">
+          ✨ Mode Demo
+        </button>
+      </section>
+
+      <!-- 1. Kategori Benda & Tingkat Penjelasan -->
+      <section class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-sm">🗂️</span>
+            <h2 class="text-sm font-bold text-slate-800">Kategori & Gaya Panduan</h2>
+          </div>
+          <span id="selectedCategoryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">Otomatis</span>
+        </div>
+
+        <!-- Horizontal Scroll 9 Kategori -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="categoryContainer">
+          <button type="button" data-cat="Otomatis" class="cat-btn active shrink-0 py-2 px-3 rounded-xl text-xs font-bold border-2 border-brand-600 bg-brand-50 text-brand-800 transition">
+            ✨ Otomatis
+          </button>
+          <button type="button" data-cat="Elektronik" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
+            📱 Elektronik
+          </button>
+          <button type="button" data-cat="Rumah Tangga" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
+            🏠 Rumah Tangga
+          </button>
+          <button type="button" data-cat="Perkakas" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
+            🛠️ Perkakas
+          </button>
+          <button type="button" data-cat="Kesehatan" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
+            🩺 Kesehatan
+          </button>
+          <button type="button" data-cat="Otomotif" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
+            🚗 Otomotif
+          </button>
+          <button type="button" data-cat="Kantor" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
+            🖨️ Kantor
+          </button>
+          <button type="button" data-cat="Olahraga" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
+            ⛺ Olahraga
+          </button>
+          <button type="button" data-cat="Pertanian" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
+            🚜 Pertanian
+          </button>
+        </div>
+
+        <!-- Tingkat Pemahaman Pengguna -->
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Level Penjelasan Tutorial</label>
+          <div class="grid grid-cols-3 gap-2" id="skillLevelContainer">
+            <button type="button" data-level="Pemula (Sangat Sederhana)" class="level-btn active py-2 px-2 rounded-2xl text-xs font-extrabold border-2 border-brand-600 bg-brand-50 text-brand-800 shadow-sm transition">
+              🌱 Pemula
+            </button>
+            <button type="button" data-level="Menengah (Standar)" class="level-btn py-2 px-2 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
+              ⚙️ Menengah
+            </button>
+            <button type="button" data-level="Teknis / Mendalam" class="level-btn py-2 px-2 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
+              📐 Teknis
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Input Pencarian Benda & Upload/Scan Foto -->
+      <section class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 shrink-0 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm">🔎</span>
+          <h2 class="text-sm font-bold text-slate-800">Cari Nama Benda atau Unggah Foto</h2>
+        </div>
+
+        <!-- Kolom Pencarian Utama -->
+        <div>
+          <label for="itemQueryInput" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+            Nama Benda, Merek, Tipe, atau Kata Kunci
+          </label>
+          <input
+            type="text"
+            id="itemQueryInput"
+            placeholder="Contoh: Multimeter Digital, Tensimeter, Bor Listrik..."
+            class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-medium text-slate-800 bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500 focus:bg-white transition placeholder:text-slate-400"
+          />
+          <!-- Chip Benda Populer (Quick Fill + Auto Demo jika tanpa API Key) -->
+          <div class="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <span class="text-[10px] font-bold text-slate-400 shrink-0">Populer:</span>
+            <button type="button" onclick="quickFillItem('Multimeter Digital DT830B')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-[10px] font-semibold text-slate-600 transition">Multimeter Digital DT830B</button>
+            <button type="button" onclick="quickFillItem('Tensimeter Digital Lengan')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-[10px] font-semibold text-slate-600 transition">Tensimeter Digital Lengan</button>
+            <button type="button" onclick="quickFillItem('Mesin Bor Listrik 10mm')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-[10px] font-semibold text-slate-600 transition">Mesin Bor Listrik 10mm</button>
+            <button type="button" onclick="quickFillItem('APAR Pemadam Api Ringan')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-[10px] font-semibold text-slate-600 transition">APAR Pemadam Api Ringan</button>
+          </div>
+        </div>
+
+        <!-- Hidden File Inputs -->
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" />
+        <input type="file" id="galleryInput" accept="image/*" class="hidden" />
+
+        <!-- Area Identifikasi Foto -->
+        <div class="rounded-3xl border-2 border-dashed border-brand-500/35 bg-brand-50/40 p-4 text-center transition">
+          <div id="emptyUploadState" class="py-1 space-y-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-white shadow-sm border border-brand-100 mx-auto flex items-center justify-center text-brand-600">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-800">Tidak Tahu Nama Bendanya? Foto Saja!</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">AI mengenali bentuk, tombol & simbol (kompresi otomatis)</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                onclick="document.getElementById('cameraInput').click()"
+                class="py-2.5 px-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5"
+              >
+                <span>📷</span>
+                <span>Foto Langsung</span>
+              </button>
+              <button
+                type="button"
+                onclick="document.getElementById('galleryInput').click()"
+                class="py-2.5 px-3 rounded-2xl bg-white hover:bg-slate-50 text-brand-800 border border-brand-200 text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5"
+              >
+                <span>🖼️</span>
+                <span>Pilih Galeri</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Preview State -->
+          <div id="previewUploadState" class="hidden relative">
+            <img id="imagePreview" src="" alt="Preview Benda" class="w-full max-h-52 object-contain rounded-2xl mx-auto bg-slate-900/5" />
+            <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-600 px-1">
+              <span class="inline-flex items-center gap-1 font-semibold text-brand-700 bg-brand-100 px-2.5 py-0.5 rounded-full">
+                📸 Foto Terkompresi Siap
+              </span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="clearUploadedImage()" class="font-bold text-rose-600 hover:underline">
+                  Hapus Foto
+                </button>
+                <span class="text-slate-300">|</span>
+                <button type="button" onclick="document.getElementById('galleryInput').click()" class="font-bold text-brand-700 hover:underline">
+                  Ganti
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Utama -->
+        <button id="btnGenerateGuide" type="button" class="w-full py-3.5 px-4 rounded-2xl font-bold text-sm text-white bg-brand-600 hover:bg-brand-700 shadow-md transition flex items-center justify-center gap-2 active:scale-[0.99]">
+          <span>📖</span>
+          <span>Pelajari & Buat Panduan Alat</span>
+        </button>
+      </section>
+
+      <!-- Loading State -->
+      <section id="loadingCard" class="hidden bg-white rounded-3xl p-5 shadow-md border border-brand-200 text-center space-y-3">
+        <div class="relative w-16 h-16 mx-auto rounded-2xl bg-brand-50 border border-brand-200 flex items-center justify-center overflow-hidden">
+          <span class="text-2xl">⚙️</span>
+          <div class="absolute left-0 right-0 h-1 bg-brand-500 shadow-[0_0_8px_#2563EB] animate-scan"></div>
+        </div>
+        <div>
+          <h3 id="loadingStepTitle" class="text-sm font-extrabold text-slate-800">Mengidentifikasi benda & spesifikasi...</h3>
+          <p id="loadingStepDesc" class="text-xs text-slate-500 mt-1">Menyusun bagian komponen, langkah penggunaan & panduan keselamatan</p>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+          <div id="loadingProgressBar" class="bg-brand-600 h-2 rounded-full transition-all duration-500" style="width: 35%"></div>
+        </div>
+      </section>
+
+      <!-- Error State -->
+      <section id="errorCard" class="hidden rounded-3xl p-4 bg-rose-50 border-2 border-rose-300 text-rose-900 space-y-2 shadow-sm">
+        <div class="flex items-start gap-2.5">
+          <span class="text-lg shrink-0">⚠️</span>
+          <div class="flex-1 min-w-0">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-800">Gagal Memuat Panduan</h3>
+            <p id="errorCardText" class="text-xs text-rose-700 mt-1 leading-relaxed break-words">Terjadi kendala saat memproses permintaan.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 3. HALAMAN DETAIL PANDUAN BENDA                                     -->
+      <!-- =================================================================== -->
+      <section id="guideResultSection" class="hidden space-y-3.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+            <span>📘</span> Panduan Penggunaan Alat
+          </h2>
+          <span id="resCategoryBadge" class="text-[11px] font-bold bg-brand-100 text-brand-800 px-2.5 py-0.5 rounded-full">
+            Kategori
+          </span>
+        </div>
+
+        <!-- Kartu Utama Identitas & Fungsi -->
+        <div class="rounded-3xl p-5 shadow-sm border border-slate-200 bg-white space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span id="resConfidenceBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800">
+                ✓ Teridentifikasi
+              </span>
+              <h3 id="resItemName" class="text-lg font-extrabold text-slate-900 mt-2 leading-snug">
+                Nama Benda
+              </h3>
+              <p id="resAltNames" class="text-[11px] text-slate-500 mt-0.5"></p>
+            </div>
+            <button type="button" id="btnBookmarkGuide" onclick="toggleBookmarkCurrentGuide()" class="shrink-0 w-10 h-10 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-600 flex items-center justify-center text-base transition" title="Simpan ke Favorit">
+              🔖
+            </button>
+          </div>
+
+          <!-- Peringatan Keselamatan (Prioritas Tinggi) -->
+          <div id="resSafetyBox" class="rounded-2xl bg-amber-50 border-2 border-amber-300 p-3.5 space-y-1.5">
+            <div class="flex items-center gap-1.5 text-amber-900">
+              <span class="text-base">⚠️</span>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider">Peringatan Keselamatan & Hal Dihindari</h4>
+            </div>
+            <ul id="resSafetyList" class="list-disc list-inside text-xs text-amber-900/90 space-y-1 leading-relaxed"></ul>
+          </div>
+
+          <!-- VIDEO TUTORIAL YOUTUBE (2 TOMBOL REFERENSI LANGSUNG) -->
+          <div id="resYoutubeSection" class="rounded-2xl bg-slate-900 text-white p-3.5 shadow-md border border-slate-800">
+            <div id="videoReferenceList" class="space-y-2"></div>
+          </div>
+
+          <!-- Fungsi & Kegunaan -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <p class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Fungsi & Kegunaan Utama</p>
+            <p id="resPurposeText" class="text-xs sm:text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+
+          <!-- Cara Kerja Singkat -->
+          <div class="p-3.5 rounded-2xl bg-brand-50/60 border border-brand-100 space-y-1">
+            <p class="text-[11px] font-extrabold text-brand-800 uppercase tracking-wider">Prinsip / Cara Kerja Umum</p>
+            <p id="resHowItWorksText" class="text-xs text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <!-- Bagian & Komponen Utama -->
+          <div id="resComponentsSection" class="space-y-2">
+            <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🧩</span> Komponen & Fungsi Tombol
+            </h4>
+            <div id="resComponentsList" class="grid grid-cols-1 gap-2"></div>
+          </div>
+
+          <!-- Langkah-Langkah Penggunaan Bertahap -->
+          <div id="resStepsSection" class="space-y-2.5">
+            <h4 class="text-xs font-extrabold text-brand-800 uppercase tracking-wider flex items-center gap-1.5">
+              <span>📋</span> Tutorial Penggunaan Bertahap
+            </h4>
+            <ol id="resStepsList" class="space-y-2.5"></ol>
+          </div>
+
+          <!-- Tips Optimal & Perawatan -->
+          <div class="grid grid-cols-1 gap-2.5 pt-1">
+            <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-3.5 space-y-1.5">
+              <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider flex items-center gap-1.5">
+                <span>💡</span> Tips Penggunaan & Perawatan
+              </h4>
+              <ul id="resTipsList" class="space-y-1 text-xs text-emerald-900/90 leading-relaxed"></ul>
+            </div>
+          </div>
+
+          <!-- Pertanyaan Lanjutan ke AI Assistant & Salin -->
+          <div class="pt-1 grid grid-cols-2 gap-2">
+            <button type="button" onclick="openAssistantForCurrentItem()" class="py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+              <span>🤖</span> Tanya AI Soal Alat Ini
+            </button>
+            <button type="button" onclick="copyGuideSummary()" class="py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <span>📋</span> Salin Panduan
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: AI ASSISTANT INTERAKTIF                                       -->
+    <!-- ===================================================================== -->
+    <main id="viewAssistant" class="hidden flex-1 flex flex-col px-4 pt-4 pb-6">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 flex-1 flex flex-col justify-between min-h-[72vh]">
+        <!-- Konteks Alat Aktif -->
+        <div class="pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Konteks Alat Aktif</span>
+            <h2 id="assistantContextTitle" class="text-xs font-extrabold text-slate-800 truncate">Umum (Belum ada alat dipilih)</h2>
+          </div>
+          <button type="button" onclick="clearChatHistory()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-600 px-2 py-1 rounded-lg">
+            Reset Chat
+          </button>
+        </div>
+
+        <!-- Area Pesan Obrolan -->
+        <div id="chatMessagesContainer" class="flex-1 overflow-y-auto py-3 space-y-3 max-h-[52vh]">
+          <div class="p-3 rounded-2xl bg-brand-50 border border-brand-100 text-xs text-slate-700 leading-relaxed">
+            👋 Halo! Saya <strong>KnowHow AI Assistant</strong>. Pindai benda, cari nama alat, atau klik <strong>Mode Demo</strong> terlebih dahulu, lalu tanyakan apa saja seperti:
+            <ul class="list-disc list-inside mt-1.5 text-[11px] text-slate-600 space-y-0.5">
+              <li>"Apa fungsi tombol mode / simbol ini?"</li>
+              <li>"Kenapa alat ini tidak mau menyala?"</li>
+              <li>"Bagaimana cara membersihkan dan menyimpannya?"</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Quick Prompts & Input Chat -->
+        <div class="pt-2 border-t border-slate-100 space-y-2">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="sendQuickChat('Apa fungsi tombol dan indikator utamanya?')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 text-[10px] font-semibold text-slate-700">🎛️ Fungsi tombol</button>
+            <button type="button" onclick="sendQuickChat('Apa kesalahan umum pemula saat memakai alat ini?')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 text-[10px] font-semibold text-slate-700">⚠️ Kesalahan umum</button>
+            <button type="button" onclick="sendQuickChat('Bagaimana cara merawat dan menyimpannya agar awet?')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 text-[10px] font-semibold text-slate-700">🧼 Cara merawat</button>
+          </div>
+          <form id="chatForm" class="flex items-center gap-2">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="Tulis pertanyaan tentang cara pakai alat..."
+              class="flex-1 px-3.5 py-2.5 rounded-2xl text-xs bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500 focus:bg-white"
+            />
+            <button type="submit" id="btnSendChat" class="py-2.5 px-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition">
+              Kirim
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: RIWAYAT & PANDUAN TERSIMPAN                                   -->
+    <!-- ===================================================================== -->
+    <main id="viewSaved" class="hidden flex-1 px-4 pt-4 pb-10 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-800">Riwayat & Tersimpan</h2>
+          <p class="text-xs text-slate-500">Daftar benda dan panduan yang pernah dipelajari</p>
+        </div>
+        <button id="btnClearSaved" type="button" onclick="clearAllGuides()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 transition">
+          Hapus Semua
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptySavedState" class="bg-white rounded-3xl p-8 text-center border border-slate-200 space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-2xl">
+          📚
+        </div>
+        <h3 class="text-sm font-bold text-slate-800">Belum Ada Panduan Tersimpan</h3>
+        <p class="text-xs text-slate-500 max-w-[240px] mx-auto">
+          Setiap benda yang kamu cari, pindai, atau jalankan lewat Mode Demo akan tersimpan di sini.
+        </p>
+        <button type="button" onclick="switchTab('guide')" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-sm hover:bg-brand-700 transition">
+          Mulai Cari Benda
+        </button>
+      </div>
+
+      <!-- List Container -->
+      <div id="savedListContainer" class="space-y-2.5"></div>
+    </main>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI STORAGE & API KEY
+    // =========================================================================
+    const GUIDES_STORAGE_KEY = 'knowhow_saved_guides_v1';
+    const API_KEY_STORAGE = 'knowhow_gemini_api_key';
+
+    function getActiveApiKey() {
+      const savedKey = localStorage.getItem(API_KEY_STORAGE);
+      if (savedKey && savedKey.trim() !== '') return savedKey.trim();
+      if (typeof window.GEMINI_API_KEY === 'string' && window.GEMINI_API_KEY.trim() !== '') {
+        return window.GEMINI_API_KEY.trim();
+      }
+      return '';
+    }
+
+    function updateApiKeyBadge() {
+      const key = getActiveApiKey();
+      const btn = document.getElementById('btnOpenApiModal');
+      const demoBanner = document.getElementById('demoModeBanner');
+
+      if (demoBanner) {
+        demoBanner.classList.toggle('hidden', Boolean(key));
+      }
+
+      if (!btn) return;
+      if (key) {
+        btn.title = 'Gemini API Key Aktif (Klik untuk ubah)';
+        btn.className = 'w-9 h-9 rounded-xl bg-emerald-400 text-emerald-950 hover:bg-emerald-300 border border-emerald-200 flex items-center justify-center shadow-sm transition active:scale-95';
+      } else {
+        btn.title = 'Gemini API Key Belum Diisi (Klik untuk atur)';
+        btn.className = 'w-9 h-9 rounded-xl bg-rose-500 text-white hover:bg-rose-600 border border-rose-300 flex items-center justify-center shadow-sm transition active:scale-95';
+      }
+    }
+
+    function toggleApiKeyModal(show, inlineErrorMsg = '') {
+      const modal = document.getElementById('apiKeyModal');
+      const input = document.getElementById('apiKeyInput');
+      const errBox = document.getElementById('apiKeyInlineError');
+      const errText = document.getElementById('apiKeyInlineErrorText');
+      if (!modal) return;
+
+      if (show) {
+        if (input) input.value = getActiveApiKey();
+        if (errBox && errText) {
+          if (inlineErrorMsg) {
+            errText.textContent = inlineErrorMsg;
+            errBox.classList.remove('hidden');
+          } else {
+            errBox.classList.add('hidden');
+          }
+        }
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    async function saveApiKeyFromModal() {
+      const input = document.getElementById('apiKeyInput');
+      const saveBtn = document.getElementById('btnSaveApiKey');
+      const errBox = document.getElementById('apiKeyInlineError');
+      const errText = document.getElementById('apiKeyInlineErrorText');
+      if (!input) return;
+
+      const rawVal = input.value.trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
+      input.value = rawVal;
+      if (errBox) errBox.classList.add('hidden');
+
+      if (!rawVal || rawVal.length < 20) {
+        if (errText && errBox) {
+          errText.textContent = 'Masukkan kode Gemini API Key yang valid.';
+          errBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const origText = saveBtn ? saveBtn.textContent : 'Simpan API Key';
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Memeriksa Key...';
+      }
+
+      try {
+        const testRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(rawVal)}`);
+        if (!testRes.ok) throw new Error('API Key ditolak oleh server Google.');
+
+        localStorage.setItem(API_KEY_STORAGE, rawVal);
+        updateApiKeyBadge();
+        toggleApiKeyModal(false);
+        showToast('✅ API Key aktif & berhasil disimpan!');
+      } catch (err) {
+        if (errText && errBox) {
+          errText.textContent = err.message || 'API Key tidak valid.';
+          errBox.classList.remove('hidden');
+        }
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = origText;
+        }
+      }
+    }
+
+    function removeSavedApiKey() {
+      localStorage.removeItem(API_KEY_STORAGE);
+      const input = document.getElementById('apiKeyInput');
+      if (input) input.value = '';
+      updateApiKeyBadge();
+      toggleApiKeyModal(false);
+      showToast('🗑️ API Key dihapus.');
+    }
+
+    // =========================================================================
+    // 2. PWA INSTALL & ICON GENERATOR
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const nativeBox = document.getElementById('nativeInstallPromptBox');
+      if (nativeBox) nativeBox.classList.remove('hidden');
+    });
+
+    function toggleInstallGuideModal(show) {
+      const modal = document.getElementById('installGuideModal');
+      if (modal) modal.classList.toggle('hidden', !show);
+    }
+
+    function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        executeNativeInstall();
+      } else {
+        toggleInstallGuideModal(true);
+      }
+    }
+
+    async function executeNativeInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      toggleInstallGuideModal(false);
+    }
+
+    function downloadGeneratedIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const s = size / 64;
+
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 3.6 * s;
+      ctx.lineCap = 'round';
+      ctx.strokeRect(12 * s, 12 * s, 40 * s, 40 * s);
+
+      ctx.strokeStyle = '#FBBF24';
+      ctx.beginPath();
+      ctx.arc(32 * s, 30 * s, 10 * s, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const link = document.createElement('a');
+      link.download = `icon-${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast(`⬇️ icon-${size}.png diunduh!`);
+    }
+
+    // =========================================================================
+    // 3. STATE APLIKASI & DATABASE DEMO INSTAN
+    // =========================================================================
+    let selectedCategory = 'Otomatis';
+    let selectedSkillLevel = 'Pemula (Sangat Sederhana)';
+    let currentImageBase64 = '';
+    let currentImageMimeType = 'image/jpeg';
+    let activeGuideRecord = null;
+    let loadingTimer = null;
+    let demoIndex = 0;
+
+    const DEMO_GUIDES = [
+      {
+        itemName: 'Multimeter Digital DT830B',
+        alternativeNames: 'AVO Meter Digital / Multitester Saku',
+        category: 'Elektronik',
+        confidenceNote: 'Panduan Referensi Demo',
+        youtubeQuery: 'cara menggunakan multimeter digital dt830b untuk pemula',
+        videoTutorials: [
+          { title: 'Cara Menggunakan Multimeter Digital untuk Pemula', query: 'cara menggunakan multimeter digital untuk pemula', duration: '06:15' },
+          { title: 'Mengukur Tegangan Baterai & Stopkontak dengan Multimeter', query: 'cara mengukur tegangan ac dc multimeter', duration: '04:40' }
+        ],
+        purpose: 'Alat ukur elektronik serbaguna untuk mengukur tegangan listrik searah (DC Voltage), tegangan listrik bolak-balik (AC Voltage), arus listrik (Ampere), serta hambatan/resistansi komponen (Ohm).',
+        howItWorks: 'Mengubah besaran listrik analog dari dua kabel probe (merah dan hitam) menjadi sinyal digital melalui konverter ADC internal dan menampilkannya dalam bentuk angka pada layar LCD.',
+        components: [
+          { name: 'Layar LCD Digital', function: 'Menampilkan angka hasil pengukuran besaran listrik.' },
+          { name: 'Sakelar Putar (Selector Switch)', function: 'Memilih mode pengukuran (DCV, ACV, DCA, Ohm) serta batas ukur maksimalnya.' },
+          { name: 'Soket COM (Hitam)', function: 'Lubang colokan wajib untuk kabel probe warna hitam (ground/negatif).' },
+          { name: 'Soket VΩmA (Merah)', function: 'Lubang colokan kabel probe merah untuk mengukur tegangan, hambatan, dan arus kecil.' }
+        ],
+        steps: [
+          {
+            phase: 'Persiapan',
+            visualType: 'mm_step1',
+            visualCaption: 'Pasang kabel hitam ke port COM dan kabel merah ke port VΩmA.',
+            instruction: 'Colokkan kabel probe hitam ke lubang COM, dan kabel probe merah ke lubang bertanda VΩmA.'
+          },
+          {
+            phase: 'Pengaturan Skala',
+            visualType: 'mm_step2',
+            visualCaption: 'Putar selektor ke 20V DC saat mengukur baterai.',
+            instruction: 'Putar sakelar selektor ke jenis pengukuran yang diinginkan. Contoh: pilih 20 pada area DCV (V⎓) jika ingin mengukur baterai 1.5V atau 9V.'
+          },
+          {
+            phase: 'Pengukuran',
+            visualType: 'mm_step3',
+            visualCaption: 'Tempelkan ujung logam probe ke kutub + dan - baterai.',
+            instruction: 'Tempelkan ujung logam probe merah ke kutub positif (+) dan probe hitam ke kutub negatif (-). Jangan menyentuh bagian logam ujung probe.'
+          },
+          {
+            phase: 'Selesai & Simpan',
+            visualType: 'mm_step4',
+            visualCaption: 'Baca hasil di layar lalu kembalikan selektor ke posisi OFF.',
+            instruction: 'Baca angka yang muncul stabil di layar LCD. Setelah selesai, putar kembali sakelar selektor ke posisi OFF agar baterai 9V di dalamnya tidak cepat habis.'
+          }
+        ],
+        safetyWarnings: [
+          'Dilarang keras mengukur tegangan listrik PLN (220V AC) saat selektor berada di posisi Ohm (Ω) atau Ampere, karena dapat merusak alat dan memicu percikan.',
+          'Selalu pilih batas ukur yang lebih tinggi dari perkiraan tegangan yang akan diukur.'
+        ],
+        tipsAndCare: [
+          'Segera ganti baterai kotak 9V jika ikon baterai muncul di pojok layar agar pembacaan tetap akurat.',
+          'Simpan di tempat kering dan gulung kabel probe secara longgar agar kawat tembaga di dalamnya tidak putus.'
+        ]
+      },
+      {
+        itemName: 'Tensimeter Digital Lengan Atas',
+        alternativeNames: 'Automatic Blood Pressure Monitor / Sphygmomanometer Digital',
+        category: 'Kesehatan',
+        confidenceNote: 'Panduan Referensi Demo',
+        youtubeQuery: 'cara menggunakan tensimeter digital lengan yang benar',
+        videoTutorials: [
+          { title: 'Cara Menggunakan Tensimeter Digital yang Akurat', query: 'cara menggunakan tensimeter digital yang akurat', duration: '04:10' },
+          { title: 'Arti Angka Sistolik Diastolik pada Tensimeter', query: 'cara membaca hasil tensimeter digital', duration: '03:50' }
+        ],
+        purpose: 'Perangkat medis untuk mengukur tekanan darah sistolik (SYS), diastolik (DIA), serta detak nadi per menit (PULSE) secara otomatis di rumah.',
+        howItWorks: 'Menggunakan metode osilometri: pompa mini mengisi udara ke manset hingga menekan arteri lengan atas, lalu sensor membaca getaran dinding pembuluh darah saat tekanan udara dilepaskan perlahan.',
+        components: [
+          { name: 'Manset (Arm Cuff)', function: 'Kantong udara yang melingkari lengan atas untuk menahan aliran darah sementara.' },
+          { name: 'Tombol START / STOP', function: 'Memulai proses pemompaan otomatis atau menghentikan pengukuran secara darurat.' },
+          { name: 'Layar Indikator SYS / DIA / PULSE', function: 'Menampilkan tekanan atas (sistolik), tekanan bawah (diastolik), dan denyut nadi.' },
+          { name: 'Tombol Memori (M)', function: 'Melihat riwayat hasil pengukuran tekanan darah sebelumnya.' }
+        ],
+        steps: [
+          {
+            phase: 'Persiapan Tubuh',
+            visualType: 'tm_step1',
+            visualCaption: 'Duduk tegak dan rileks selama 5 menit sebelum mengukur.',
+            instruction: 'Duduk tegak dengan punggung bersandar dan telapak kaki rata di lantai selama 5 menit sebelum mengukur.'
+          },
+          {
+            phase: 'Pemasangan Manset',
+            visualType: 'tm_step2',
+            visualCaption: 'Pasang manset 1–2 cm di atas lipatan siku.',
+            instruction: 'Pasang manset pada lengan kiri (1–2 cm di atas lipatan siku) dengan posisi selang udara sejajar jari tengah.'
+          },
+          {
+            phase: 'Pengukuran',
+            visualType: 'tm_step3',
+            visualCaption: 'Letakkan lengan di meja sejajar jantung lalu tekan START.',
+            instruction: 'Letakkan lengan di atas meja sehingga manset sejajar dengan posisi jantung, lalu tekan tombol START. Diam dan jangan berbicara selama manset mengembang.'
+          },
+          {
+            phase: 'Pembacaan Hasil',
+            visualType: 'tm_step4',
+            visualCaption: 'Catat angka SYS, DIA, dan PULSE yang tampil di layar.',
+            instruction: 'Setelah udara keluar otomatis, catat angka SYS, DIA, dan PULSE di layar, lalu lepaskan manset.'
+          }
+        ],
+        safetyWarnings: [
+          'Hindari minum kopi, merokok, atau berolahraga 30 menit sebelum pengukuran karena dapat menaikkan hasil sementara.',
+          'Jangan memasang manset di atas pakaian yang terlalu tebal atau lengan yang sedang cedera.'
+        ],
+        tipsAndCare: [
+          'Lakukan pengukuran pada jam yang sama setiap hari (misalnya pagi sebelum sarapan) untuk pemantauan yang konsisten.',
+          'Keluarkan baterai jika alat tidak digunakan lebih dari 1 bulan untuk mencegah kebocoran cairan baterai.'
+        ]
+      },
+      {
+        itemName: 'Mesin Bor Listrik Tangan 10mm',
+        alternativeNames: 'Electric Hand Drill / Bor Tangan Putar',
+        category: 'Perkakas',
+        confidenceNote: 'Panduan Referensi Demo',
+        youtubeQuery: 'cara menggunakan mesin bor listrik untuk pemula',
+        videoTutorials: [
+          { title: 'Cara Memasang Mata Bor & Menggunakan Bor Listrik', query: 'cara menggunakan mesin bor listrik pemula', duration: '07:20' },
+          { title: 'Perbedaan Mata Bor Besi, Kayu, dan Tembok', query: 'jenis mata bor dan fungsinya', duration: '05:10' }
+        ],
+        purpose: 'Perkakas listrik bertenaga motor untuk membuat lubang presisi pada kayu, logam, plastik, maupun dinding ringan, serta dapat digunakan untuk mengencangkan sekrup.',
+        howItWorks: 'Motor listrik memutar kepala penjepit (chuck) berkecepatan tinggi yang mengubah energi listrik menjadi gaya puntir pada mata bor.',
+        components: [
+          { name: 'Kepala Penjepit (Chuck)', function: 'Mencengkeram pangkal mata bor agar tidak selip saat berputar.' },
+          { name: 'Pelatuk Kecepatan (Variable Speed Trigger)', function: 'Mengatur kecepatan putaran motor berdasarkan seberapa dalam pelatuk ditekan.' },
+          { name: 'Tuas Arah Putaran (Forward/Reverse)', function: 'Mengubah arah putaran searah jarum jam (mengebor) atau berlawanan (melepas mata bor/sekrup).' },
+          { name: 'Tombol Pengunci (Lock-on Button)', function: 'Mengunci putaran terus-menerus tanpa perlu menahan pelatuk.' }
+        ],
+        steps: [
+          {
+            phase: 'Persiapan Aman',
+            visualType: 'dr_step1',
+            visualCaption: 'Pastikan kabel listrik tercabut sebelum memasang mata bor.',
+            instruction: 'Pastikan steker listrik BELUM tercolok ke stopkontak. Pilih mata bor yang sesuai dengan material (kayu, besi, atau tembok).'
+          },
+          {
+            phase: 'Pemasangan Mata Bor',
+            visualType: 'dr_step2',
+            visualCaption: 'Masukkan mata bor ke chuck dan kencangkan secara merata.',
+            instruction: 'Kendurkan kepala chuck, masukkan pangkal mata bor hingga mentok, lalu kencangkan kembali menggunakan kunci chuck pada ketiga lubangnya.'
+          },
+          {
+            phase: 'Pengeboran',
+            visualType: 'dr_step3',
+            visualCaption: 'Pegang bor tegak lurus 90° terhadap permukaan benda kerja.',
+            instruction: 'Colokkan listrik, tempelkan ujung mata bor pada titik tanda dengan posisi tegak lurus (90°), lalu tekan pelatuk perlahan sebelum menambah kecepatan.'
+          },
+          {
+            phase: 'Penyelesaian',
+            visualType: 'dr_step4',
+            visualCaption: 'Tarik bor saat masih berputar, matikan, lalu cabut listrik.',
+            instruction: 'Tarik mata bor keluar dari lubang saat masih berputar perlahan, lepaskan pelatuk, cabut steker listrik, dan lepas mata bor setelah dingin.'
+          }
+        ],
+        safetyWarnings: [
+          'Wajib menggunakan kacamata pelindung (safety goggles) untuk mencegah serpihan material masuk ke mata.',
+          'Jangan memakai sarung tangan kain longgar atau perhiasan menjuntai yang berisiko terlilit kepala bor.'
+        ],
+        tipsAndCare: [
+          'Gunakan tetesan oli pendingin saat mengebor pelat logam tebal agar mata bor tidak cepat tumpul.',
+          'Bersihkan debu dari lubang ventilasi motor secara berkala menggunakan kuas kering.'
+        ]
+      },
+      {
+        itemName: 'APAR (Alat Pemadam Api Ringan)',
+        alternativeNames: 'Portable Fire Extinguisher / Tabung Pemadam Kebakaran',
+        category: 'Peralatan Umum',
+        confidenceNote: 'Panduan Referensi Demo',
+        youtubeQuery: 'cara menggunakan apar metode pass yang benar',
+        videoTutorials: [
+          { title: 'Cara Menggunakan APAR dengan Metode PASS', query: 'cara menggunakan apar metode pass', duration: '03:30' },
+          { title: 'Cara Merawat APAR Agar Tidak Macet', query: 'cara merawat tabung apar', duration: '05:00' }
+        ],
+        purpose: 'Tabung pemadam kebakaran portabel yang dirancang untuk memadamkan api kecil pada tahap awal sebelum api membesar.',
+        howItWorks: 'Gas pendorong bertekanan tinggi di dalam tabung mendorong media pemadam (bubuk kimia kering, CO2, atau busa) keluar melalui selang untuk memutus reaksi pembakaran.',
+        components: [
+          { name: 'Pin Pengaman (Safety Pin)', function: 'Mengunci tuas agar tidak tertekan secara tidak sengaja.' },
+          { name: 'Tuas Pegangan (Handle & Lever)', function: 'Pegangan bawah untuk mengangkat tabung, tuas atas ditekan untuk menyemprot.' },
+          { name: 'Manometer (Indikator Tekanan)', function: 'Menunjukkan kesiapan tekanan tabung (jarum harus berada di area hijau).' },
+          { name: 'Selang & Corong (Hose & Nozzle)', function: 'Mengarahkan semprotan media pemadam tepat ke sumber api.' }
+        ],
+        steps: [
+          {
+            phase: 'PULL (Tarik Pin)',
+            visualType: 'ap_step1',
+            visualCaption: 'Tarik pin pengaman hingga segel plastik terputus.',
+            instruction: 'Tarik pin pengaman pada bagian leher tabung hingga segel plastiknya terputus.'
+          },
+          {
+            phase: 'AIM (Arahkan)',
+            visualType: 'ap_step2',
+            visualCaption: 'Arahkan ujung selang ke pangkal/dasar api dari jarak 2–3 meter.',
+            instruction: 'Berdiri pada jarak aman sekitar 2–3 meter searah arah angin, lalu arahkan ujung selang (nozzle) ke pangkal/dasar api (bukan ke puncak lidah api).'
+          },
+          {
+            phase: 'SQUEEZE (Tekan Tuas)',
+            visualType: 'ap_step3',
+            visualCaption: 'Tekan tuas atas secara penuh untuk menyemprotkan isi tabung.',
+            instruction: 'Tekan tuas bagian atas secara penuh dengan genggaman kuat untuk menyemprotkan media pemadam.'
+          },
+          {
+            phase: 'SWEEP (Sapukan)',
+            visualType: 'ap_step4',
+            visualCaption: 'Sapukan semprotan dari sisi kiri ke kanan di dasar api.',
+            instruction: 'Sapukan semprotan secara merata dari sisi kiri ke kanan pada pangkal api hingga api benar-benar padam.'
+          }
+        ],
+        safetyWarnings: [
+          'Jangan melawan arah angin saat menyemprotkan APAR jenis bubuk (powder) karena dapat menghalangi pandangan dan terhirup.',
+          'Jika menggunakan APAR jenis CO2, jangan memegang corong plastik hitam dengan tangan kosong karena suhu sangat dingin (risiko radang dingin).'
+        ],
+        tipsAndCare: [
+          'Periksa jarum manometer setiap bulan; pastikan jarum tetap berada di zona hijau.',
+          'Untuk APAR jenis Dry Chemical Powder, balikkan tabung perlahan 1–2 kali setiap bulan agar serbuk di dalam tidak menggumpal.'
+        ]
+      }
+    ];
+
+    function runDemoGuide() {
+      const sample = DEMO_GUIDES[demoIndex % DEMO_GUIDES.length];
+      demoIndex += 1;
+
+      const record = {
+        ...sample,
+        id: Date.now(),
+        timestamp: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        bookmarked: false
+      };
+
+      const input = document.getElementById('itemQueryInput');
+      if (input) input.value = record.itemName;
+
+      activeGuideRecord = record;
+      renderGuideDetail(record);
+      saveGuideToStorage(record);
+      syncAssistantContext(record);
+      showToast(`✨ Menampilkan contoh panduan: ${record.itemName}`);
+    }
+
+    function setupSelectors() {
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCategory = btn.getAttribute('data-cat');
+          const badge = document.getElementById('selectedCategoryBadge');
+          if (badge) badge.textContent = selectedCategory;
+
+          document.querySelectorAll('.cat-btn').forEach((b) => {
+            b.className = 'cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition';
+          });
+          btn.className = 'cat-btn active shrink-0 py-2 px-3 rounded-xl text-xs font-bold border-2 border-brand-600 bg-brand-50 text-brand-800 transition';
+        });
+      });
+
+      document.querySelectorAll('.level-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedSkillLevel = btn.getAttribute('data-level');
+          document.querySelectorAll('.level-btn').forEach((b) => {
+            b.className = 'level-btn py-2 px-2 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition';
+          });
+          btn.className = 'level-btn active py-2 px-2 rounded-2xl text-xs font-extrabold border-2 border-brand-600 bg-brand-50 text-brand-800 shadow-sm transition';
+        });
+      });
+    }
+
+    function quickFillItem(name) {
+      const input = document.getElementById('itemQueryInput');
+      if (input) {
+        input.value = name;
+      }
+      const matchedDemo = DEMO_GUIDES.find((d) => d.itemName.toLowerCase() === name.toLowerCase());
+      if (matchedDemo && !getActiveApiKey()) {
+        const record = {
+          ...matchedDemo,
+          id: Date.now(),
+          timestamp: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          bookmarked: false
+        };
+        activeGuideRecord = record;
+        renderGuideDetail(record);
+        saveGuideToStorage(record);
+        syncAssistantContext(record);
+        showToast(`📘 Memuat panduan: ${record.itemName}`);
+      } else if (input) {
+        input.focus();
+      }
+    }
+
+    // =========================================================================
+    // 4. UPLOAD & KOMPRESI FOTO BENDA
+    // =========================================================================
+    function compressImageToJpeg(file, maxDimension = 1280, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDimension || height > maxDimension) {
+              if (width > height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1], mimeType: 'image/jpeg' });
+          };
+          img.onerror = () => reject(new Error('Gagal memproses file gambar.'));
+          img.src = event.target.result;
+        };
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setupImageUploader() {
+      const cameraInput = document.getElementById('cameraInput');
+      const galleryInput = document.getElementById('galleryInput');
+
+      async function handleFile(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const compressed = await compressImageToJpeg(file);
+          currentImageBase64 = compressed.base64;
+          currentImageMimeType = compressed.mimeType;
+
+          document.getElementById('imagePreview').src = compressed.dataUrl;
+          document.getElementById('emptyUploadState').classList.add('hidden');
+          document.getElementById('previewUploadState').classList.remove('hidden');
+          showToast('📸 Foto benda siap diidentifikasi!');
+        } catch (err) {
+          showToast('❌ ' + err.message);
+        }
+      }
+
+      if (cameraInput) cameraInput.addEventListener('change', handleFile);
+      if (galleryInput) galleryInput.addEventListener('change', handleFile);
+    }
+
+    function clearUploadedImage() {
+      currentImageBase64 = '';
+      document.getElementById('imagePreview').src = '';
+      document.getElementById('previewUploadState').classList.add('hidden');
+      document.getElementById('emptyUploadState').classList.remove('hidden');
+      document.getElementById('cameraInput').value = '';
+      document.getElementById('galleryInput').value = '';
+    }
+
+    // =========================================================================
+    // 5. PEMANGGILAN GEMINI AI UNTUK IDENTIFIKASI & PANDUAN
+    // =========================================================================
+    function startLoadingAnimation() {
+      document.getElementById('guideResultSection').classList.add('hidden');
+      document.getElementById('errorCard').classList.add('hidden');
+      const loadingCard = document.getElementById('loadingCard');
+      loadingCard.classList.remove('hidden');
+      loadingCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      const steps = [
+        { title: 'Mengidentifikasi identitas & merek alat...', desc: 'Menganalisis bentuk fisik, tombol, atau nama perangkat', pct: 35 },
+        { title: 'Memetakan komponen & panduan keselamatan...', desc: 'Menyusun daftar bagian penting dan hal yang wajib dihindari', pct: 70 },
+        { title: 'Menyusun langkah tutorial & video referensi...', desc: 'Menyesuaikan bahasa panduan agar mudah dipraktikkan', pct: 92 }
+      ];
+      let idx = 0;
+      document.getElementById('loadingStepTitle').textContent = steps[0].title;
+      document.getElementById('loadingStepDesc').textContent = steps[0].desc;
+      document.getElementById('loadingProgressBar').style.width = steps[0].pct + '%';
+
+      clearInterval(loadingTimer);
+      loadingTimer = setInterval(() => {
+        idx = (idx + 1) % steps.length;
+        document.getElementById('loadingStepTitle').textContent = steps[idx].title;
+        document.getElementById('loadingStepDesc').textContent = steps[idx].desc;
+        document.getElementById('loadingProgressBar').style.width = steps[idx].pct + '%';
+      }, 1700);
+    }
+
+    function stopLoadingAnimation() {
+      clearInterval(loadingTimer);
+      document.getElementById('loadingCard').classList.add('hidden');
+    }
+
+    function extractJsonObject(rawText) {
+      if (!rawText) throw new Error('Respons AI kosong.');
+      let cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+      }
+      return JSON.parse(cleaned);
+    }
+
+    async function generateKnowHowGuide() {
+      const itemQuery = (document.getElementById('itemQueryInput')?.value || '').trim();
+      const apiKey = getActiveApiKey();
+
+      if (!apiKey) {
+        if (itemQuery) {
+          const matched = DEMO_GUIDES.find((d) => d.itemName.toLowerCase().includes(itemQuery.toLowerCase()));
+          if (matched) {
+            quickFillItem(matched.itemName);
+            return;
+          }
+        }
+        toggleApiKeyModal(true, 'Masukkan Google Gemini API Key untuk identifikasi AI bebas, atau klik tombol "✨ Mode Demo" di atas.');
+        return;
+      }
+
+      if (!itemQuery && !currentImageBase64) {
+        const errCard = document.getElementById('errorCard');
+        document.getElementById('errorCardText').textContent = 'Ketik nama benda/peralatan atau unggah fotonya terlebih dahulu!';
+        errCard.classList.remove('hidden');
+        return;
+      }
+
+      const btn = document.getElementById('btnGenerateGuide');
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span><span>Menyusun Panduan...</span>';
+      startLoadingAnimation();
+
+      const systemInstruction = `Kamu adalah Instruktur Teknis & Pakar Peralatan untuk platform KnowHow ("Know What It Is. Learn How to Use It.").
+Tugasmu mengidentifikasi benda/peralatan dari teks nama dan/atau foto, lalu menyusun panduan penggunaan yang akurat, aman, dan sistematis dalam Bahasa Indonesia.
+PENTING: Jangan mengarang spesifikasi teknis berbahaya.
+Balas HANYA dengan format JSON valid berikut tanpa teks lain:
+{
+  "itemName": "Nama resmi benda/peralatan",
+  "alternativeNames": "Nama lain / kemungkinan tipe atau merek jika ada",
+  "category": "Kategori benda (misal: Elektronik, Perkakas, Rumah Tangga, Kesehatan, Otomotif, dll)",
+  "confidenceNote": "Misal: Teridentifikasi Akurat / Kemungkinan Model Umum",
+  "youtubeQuery": "Kata kunci pencarian YouTube Bahasa Indonesia terbaik untuk video tutorial alat ini",
+  "videoTutorials": [
+    { "title": "Judul video tutorial utama", "query": "kata kunci pencarian youtube 1", "duration": "05:30" },
+    { "title": "Judul video tips/perawatan", "query": "kata kunci pencarian youtube 2", "duration": "04:15" }
+  ],
+  "purpose": "Penjelasan fungsi dan kegunaan utama benda ini dalam 2-3 kalimat jelas",
+  "howItWorks": "Penjelasan singkat prinsip/cara kerja umum alat ini",
+  "components": [
+    { "name": "Nama bagian / tombol / indikator", "function": "Fungsi bagian tersebut" }
+  ],
+  "steps": [
+    {
+      "phase": "Persiapan / Pengoperasian / Penyimpanan",
+      "instruction": "Langkah detail dan jelas",
+      "visualIcon": "power | dial | measure | safety | clean | check",
+      "visualCaption": "Keterangan singkat ilustrasi visual untuk langkah ini (maks 55 karakter)"
+    }
+  ],
+  "safetyWarnings": [
+    "Peringatan keselamatan penting atau kesalahan fatal yang harus dihindari"
+  ],
+  "tipsAndCare": [
+    "Tips penggunaan optimal dan cara merawat/menyimpan alat"
+  ]
+}`;
+
+      const userParts = [
+        {
+          text: `Identifikasi benda/peralatan ini dan buat panduan penggunaannya:
+- Kata kunci / Nama dari pengguna: ${itemQuery ? `"${itemQuery}"` : 'Tidak diisi (identifikasi murni dari foto)'}
+- Kategori dipilih: ${selectedCategory}
+- Level penjelasan yang diminta: ${selectedSkillLevel}`
+        }
+      ];
+
+      if (currentImageBase64) {
+        userParts.push({
+          inlineData: {
+            mimeType: currentImageMimeType,
+            data: currentImageBase64
+          }
+        });
+      }
+
+      const modelsToTry = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+      let parsedResult = null;
+      let lastError = null;
+
+      for (const modelName of modelsToTry) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ role: 'user', parts: userParts }],
+              generationConfig: {
+                temperature: 0.25,
+                responseMimeType: 'application/json'
+              }
+            })
+          });
+
+          if (!response.ok) {
+            let errMsg = `HTTP ${response.status}`;
+            try {
+              const errBody = await response.json();
+              if (errBody?.error?.message) errMsg = errBody.error.message;
+            } catch (_) {}
+            throw new Error(errMsg);
+          }
+
+          const data = await response.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          parsedResult = extractJsonObject(rawText);
+          break;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+
+      stopLoadingAnimation();
+      btn.disabled = false;
+      btn.innerHTML = '<span>📖</span><span>Pelajari & Buat Panduan Alat</span>';
+
+      if (!parsedResult) {
+        const errCard = document.getElementById('errorCard');
+        document.getElementById('errorCardText').textContent = 'Gagal memuat panduan: ' + (lastError?.message || 'Periksa koneksi internet atau API Key.');
+        errCard.classList.remove('hidden');
+        return;
+      }
+
+      const record = {
+        id: Date.now(),
+        timestamp: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        bookmarked: false,
+        itemName: parsedResult.itemName || itemQuery || 'Peralatan Teridentifikasi',
+        alternativeNames: parsedResult.alternativeNames || '',
+        category: parsedResult.category || selectedCategory,
+        confidenceNote: parsedResult.confidenceNote || 'Teridentifikasi',
+        youtubeQuery: parsedResult.youtubeQuery || `cara menggunakan ${parsedResult.itemName || itemQuery}`,
+        videoTutorials: Array.isArray(parsedResult.videoTutorials) ? parsedResult.videoTutorials : [],
+        purpose: parsedResult.purpose || '',
+        howItWorks: parsedResult.howItWorks || '',
+        components: Array.isArray(parsedResult.components) ? parsedResult.components : [],
+        steps: Array.isArray(parsedResult.steps) ? parsedResult.steps : [],
+        safetyWarnings: Array.isArray(parsedResult.safetyWarnings) ? parsedResult.safetyWarnings : [],
+        tipsAndCare: Array.isArray(parsedResult.tipsAndCare) ? parsedResult.tipsAndCare : []
+      };
+
+      activeGuideRecord = record;
+      renderGuideDetail(record);
+      saveGuideToStorage(record);
+      syncAssistantContext(record);
+    }
+
+    // =========================================================================
+    // 7. REFERENSI VIDEO YOUTUBE & ILUSTRASI DIAGRAM VECTOR (SVG) PER STEP
+    // =========================================================================
+    function setupYoutubeEmbedSection(record) {
+      const refContainer = document.getElementById('videoReferenceList');
+      const searchQuery = record.youtubeQuery || `cara menggunakan ${record.itemName} untuk pemula`;
+
+      if (refContainer) {
+        refContainer.innerHTML = '';
+        const videos = Array.isArray(record.videoTutorials) && record.videoTutorials.length > 0
+          ? record.videoTutorials.slice(0, 2)
+          : [
+              { title: `Tutorial Cara Menggunakan ${record.itemName}`, query: searchQuery, duration: '05:30' },
+              { title: `Cara Merawat & Fungsi Tombol ${record.itemName}`, query: `cara merawat dan fungsi tombol ${record.itemName}`, duration: '04:45' }
+            ];
+
+        videos.forEach((vid) => {
+          const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(vid.query || searchQuery)}`;
+          const a = document.createElement('a');
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 transition group';
+          a.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 shrink-0 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-400 flex items-center justify-center text-xs group-hover:bg-rose-600 group-hover:text-white transition">▶</span>
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold text-slate-100 truncate group-hover:text-sky-300 transition">${escapeHtml(vid.title)}</p>
+                <p class="text-[10px] text-slate-400 truncate">Pencarian YouTube • ${escapeHtml(vid.duration || 'Video')}</p>
+              </div>
+            </div>
+            <span class="shrink-0 text-[10px] font-bold text-sky-400 px-2.5 py-1 rounded-lg bg-sky-500/10 group-hover:bg-sky-500/20 transition">Tonton ↗</span>
+          `;
+          refContainer.appendChild(a);
+        });
+      }
+    }
+
+    function getStepIllustrationSvg(stepObj, stepIndex) {
+      const vType = (stepObj.visualType || '').toLowerCase();
+      const vIcon = (stepObj.visualIcon || '').toLowerCase();
+
+      // Diagram Spesifik Multimeter
+      if (vType === 'mm_step1') {
+        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="14" width="110" height="82" rx="10" fill="#FACC15"/>
+          <rect x="40" y="22" width="86" height="24" rx="4" fill="#CBD5E1"/>
+          <text x="120" y="38" fill="#0F172A" font-size="12" font-family="monospace" font-weight="bold" text-anchor="end">0.00</text>
+          <circle cx="62" cy="74" r="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+          <circle cx="104" cy="74" r="9" fill="#EF4444" stroke="#FBBF24" stroke-width="2"/>
+          <text x="62" y="91" fill="#0F172A" font-size="8" font-weight="bold" text-anchor="middle">COM</text>
+          <text x="104" y="91" fill="#0F172A" font-size="8" font-weight="bold" text-anchor="middle">VΩmA</text>
+          <path d="M62 74 C 145 95, 175 40, 225 40" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M104 74 C 155 82, 185 68, 225 68" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="225" y="33" width="65" height="14" rx="4" fill="#334155"/>
+          <rect x="225" y="61" width="65" height="14" rx="4" fill="#DC2626"/>
+          <text x="257" y="43" fill="#F8FAFC" font-size="8" font-weight="bold" text-anchor="middle">Hitam → COM</text>
+          <text x="257" y="71" fill="#F8FAFC" font-size="8" font-weight="bold" text-anchor="middle">Merah → VΩmA</text>
+        </svg>`;
+      }
+      if (vType === 'mm_step2') {
+        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="55" r="38" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+          <circle cx="110" cy="55" r="24" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
+          <line x1="110" y1="55" x2="127" y2="38" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+          <text x="110" y="13" fill="#94A3B8" font-size="9" font-weight="bold" text-anchor="middle">OFF</text>
+          <text x="163" y="34" fill="#38BDF8" font-size="10" font-weight="bold">20V DC ✓</text>
+          <text x="163" y="58" fill="#94A3B8" font-size="9">750V AC</text>
+          <text x="163" y="82" fill="#94A3B8" font-size="9">2000 Ω</text>
+          <rect x="222" y="28" width="80" height="54" rx="8" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="262" y="50" fill="#F8FAFC" font-size="9" font-weight="bold" text-anchor="middle">Pilih Skala</text>
+          <text x="262" y="64" fill="#93C5FD" font-size="8" text-anchor="middle">&gt; Nilai Target</text>
+        </svg>`;
+      }
+      if (vType === 'mm_step3') {
+        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="120" y="28" width="80" height="56" rx="8" fill="#334155"/>
+          <rect x="120" y="28" width="80" height="18" rx="4" fill="#F59E0B"/>
+          <rect x="136" y="18" width="12" height="10" fill="#CBD5E1"/>
+          <rect x="172" y="18" width="12" height="10" fill="#CBD5E1"/>
+          <text x="142" y="40" fill="#0F172A" font-size="10" font-weight="bold" text-anchor="middle">+</text>
+          <text x="178" y="40" fill="#0F172A" font-size="10" font-weight="bold" text-anchor="middle">-</text>
+          <path d="M55 22 L134 22" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+          <path d="M265 22 L186 22" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+          <text x="55" y="40" fill="#FCA5A5" font-size="9" font-weight="bold">Probe (+)</text>
+          <text x="220" y="40" fill="#CBD5E1" font-size="9" font-weight="bold">Probe (-)</text>
+          <text x="160" y="100" fill="#38BDF8" font-size="9" font-weight="bold" text-anchor="middle">Pegang gagang plastik berinsulasi</text>
+        </svg>`;
+      }
+      if (vType === 'mm_step4') {
+        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="32" y="22" width="120" height="66" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+          <rect x="44" y="34" width="96" height="32" rx="5" fill="#CBD5E1"/>
+          <text x="132" y="55" fill="#0F172A" font-size="15" font-family="monospace" font-weight="bold" text-anchor="end">09.12 V</text>
+          <text x="92" y="79" fill="#38BDF8" font-size="8" font-weight="bold" text-anchor="middle">1. Catat Hasil LCD</text>
+          <path d="M164 55 H192" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="245" cy="55" r="32" fill="#1E293B" stroke="#FBBF24" stroke-width="2"/>
+          <line x1="245" y1="55" x2="245" y2="30" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+          <text x="245" y="18" fill="#FCA5A5" font-size="9" font-weight="bold" text-anchor="middle">2. Putar OFF</text>
+        </svg>`;
+      }
+
+      // Diagram Spesifik Tensimeter
+      if (vType.startsWith('tm_')) {
+        const stepNum = Number(vType.replace('tm_step', '')) || (stepIndex + 1);
+        const labels = [
+          { title: 'Duduk Rileks 5 Menit', sub: 'Punggung bersandar & kaki rata', badge: 'PERSIAPAN' },
+          { title: 'Manset 1–2 cm di Atas Siku', sub: 'Selang sejajar jari tengah', badge: 'PASANG CUFF' },
+          { title: 'Sejajar Jantung & Tekan START', sub: 'Jangan bergerak / berbicara', badge: 'UKUR' },
+          { title: 'SYS / DIA / PULSE Terbaca', sub: 'Catat hasil & matikan alat', badge: 'SELESAI' }
+        ][stepNum - 1] || { title: stepObj.phase, sub: stepObj.visualCaption || '', badge: `TAHAP ${stepNum}` };
+
+        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="18" width="90" height="74" rx="12" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2"/>
+          <rect x="36" y="28" width="66" height="34" rx="5" fill="#0F172A"/>
+          <text x="69" y="43" fill="#4ADE80" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">118/78</text>
+          <text x="69" y="56" fill="#F472B6" font-size="8" font-family="monospace" text-anchor="middle">♥ 74/mnt</text>
+          <circle cx="69" cy="76" r="7" fill="#38BDF8"/>
+          <rect x="130" y="22" width="166" height="66" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+          <rect x="142" y="31" width="76" height="16" rx="8" fill="#0284C7"/>
+          <text x="180" y="42" fill="#FFFFFF" font-size="8" font-weight="bold" text-anchor="middle">${labels.badge}</text>
+          <text x="142" y="62" fill="#F8FAFC" font-size="10" font-weight="bold">${escapeHtml(labels.title)}</text>
+          <text x="142" y="76" fill="#94A3B8" font-size="8.5">${escapeHtml(labels.sub)}</text>
+        </svg>`;
+      }
+
+      // Diagram Spesifik Bor Listrik
+      if (vType.startsWith('dr_')) {
+        const stepNum = Number(vType.replace('dr_step', '')) || (stepIndex + 1);
+        const labels = [
+          { title: 'Cabut Steker Listrik', sub: 'Wajib sebelum ganti mata bor', badge: 'AMAN' },
+          { title: 'Kencangkan Rahang Chuck', sub: 'Gunakan kunci chuck merata', badge: 'PASANG' },
+          { title: 'Posisi Tegak Lurus 90°', sub: 'Tekan pelatuk bertahap', badge: 'PENGEBORAN' },
+          { title: 'Cabut Listrik & Lepas Mata Bor', sub: 'Simpan di tempat kering', badge: 'SIMPAN' }
+        ][stepNum - 1] || { title: stepObj.phase, sub: stepObj.visualCaption || '', badge: `TAHAP ${stepNum}` };
+
+        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="30" width="56" height="28" rx="6" fill="#0284C7"/>
+          <rect x="34" y="56" width="18" height="32" rx="5" fill="#334155"/>
+          <rect x="80" y="35" width="16" height="18" fill="#64748B"/>
+          <line x1="96" y1="44" x2="132" y2="44" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+          <rect x="146" y="20" width="150" height="70" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+          <rect x="158" y="29" width="74" height="16" rx="8" fill="#F59E0B"/>
+          <text x="195" y="40" fill="#0F172A" font-size="8" font-weight="bold" text-anchor="middle">${labels.badge}</text>
+          <text x="158" y="60" fill="#F8FAFC" font-size="9.5" font-weight="bold">${escapeHtml(labels.title)}</text>
+          <text x="158" y="75" fill="#94A3B8" font-size="8.5">${escapeHtml(labels.sub)}</text>
+        </svg>`;
+      }
+
+      // Diagram Spesifik APAR (Metode PASS)
+      if (vType.startsWith('ap_')) {
+        const stepNum = Number(vType.replace('ap_step', '')) || (stepIndex + 1);
+        const passLetters = ['P', 'A', 'S', 'S'];
+        const passTitles = [
+          { title: 'PULL — Tarik Pin Pengaman', sub: 'Putus segel kunci di leher tuas' },
+          { title: 'AIM — Arahkan ke Pangkal Api', sub: 'Jarak aman 2–3m searah angin' },
+          { title: 'SQUEEZE — Tekan Tuas Atas', sub: 'Genggam kuat untuk menyemprot' },
+          { title: 'SWEEP — Sapukan Kiri-Kanan', sub: 'Ratakan di pangkal api hingga padam' }
+        ][stepNum - 1] || { title: stepObj.phase, sub: stepObj.visualCaption || '' };
+
+        return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="24" width="38" height="66" rx="12" fill="#DC2626"/>
+          <rect x="38" y="14" width="18" height="10" rx="2" fill="#475569"/>
+          <circle cx="66" cy="19" r="6" stroke="#FACC15" stroke-width="2.5"/>
+          <circle cx="104" cy="55" r="22" fill="#FACC15"/>
+          <text x="104" y="62" fill="#0F172A" font-size="20" font-weight="900" text-anchor="middle">${passLetters[stepNum - 1] || stepNum}</text>
+          <rect x="138" y="20" width="158" height="70" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+          <text x="150" y="45" fill="#FACC15" font-size="10" font-weight="bold">${escapeHtml(passTitles.title)}</text>
+          <text x="150" y="63" fill="#CBD5E1" font-size="8.5">${escapeHtml(passTitles.sub)}</text>
+          <text x="150" y="78" fill="#38BDF8" font-size="8" font-weight="bold">Metode Keselamatan P.A.S.S</text>
+        </svg>`;
+      }
+
+      // Diagram Universal Informatif untuk Alat Apapun Hasil AI
+      const badgeLabel = (stepObj.phase || `LANGKAH ${stepIndex + 1}`).toUpperCase().slice(0, 18);
+      const captionLine = (stepObj.visualCaption || stepObj.instruction || '').slice(0, 44);
+      let emblemSvg = `<circle cx="58" cy="55" r="22" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2.5"/>
+                       <text x="58" y="61" fill="#FBBF24" font-size="16" font-weight="bold" text-anchor="middle">${stepIndex + 1}</text>`;
+
+      if (vIcon === 'power') {
+        emblemSvg = `<circle cx="58" cy="55" r="22" fill="#064E3B" stroke="#34D399" stroke-width="2.5"/>
+                     <path d="M58 42V55" stroke="#34D399" stroke-width="3.5" stroke-linecap="round"/>
+                     <path d="M49 47A12 12 0 1 0 67 47" stroke="#34D399" stroke-width="3.2" stroke-linecap="round"/>`;
+      } else if (vIcon === 'safety') {
+        emblemSvg = `<polygon points="58,33 80,72 36,72" fill="#78350F" stroke="#FBBF24" stroke-width="2.5"/>
+                     <text x="58" y="66" fill="#FBBF24" font-size="16" font-weight="bold" text-anchor="middle">!</text>`;
+      } else if (vIcon === 'dial' || vIcon === 'measure') {
+        emblemSvg = `<circle cx="58" cy="55" r="22" fill="#1E293B" stroke="#38BDF8" stroke-width="2.5"/>
+                     <line x1="58" y1="55" x2="70" y2="43" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>`;
+      }
+
+      return `<svg viewBox="0 0 320 110" class="w-full h-28 bg-slate-900 rounded-xl border border-slate-800" fill="none" xmlns="http://www.w3.org/2000/svg">
+        ${emblemSvg}
+        <rect x="98" y="18" width="198" height="74" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+        <rect x="110" y="28" width="96" height="16" rx="8" fill="#1D4ED8"/>
+        <text x="158" y="39" fill="#FFFFFF" font-size="8" font-weight="bold" text-anchor="middle">${escapeHtml(badgeLabel)}</text>
+        <text x="110" y="61" fill="#F8FAFC" font-size="9.5" font-weight="bold">Diagram Tahap ${stepIndex + 1}</text>
+        <text x="110" y="76" fill="#94A3B8" font-size="8.5">${escapeHtml(captionLine)}${captionLine.length >= 44 ? '...' : ''}</text>
+      </svg>`;
+    }
+
+    function renderGuideDetail(data) {
+      document.getElementById('resCategoryBadge').textContent = data.category;
+      document.getElementById('resConfidenceBadge').textContent = '✓ ' + data.confidenceNote;
+      document.getElementById('resItemName').textContent = data.itemName;
+      document.getElementById('resAltNames').textContent = data.alternativeNames ? `Alias / Tipe: ${data.alternativeNames}` : '';
+      document.getElementById('resPurposeText').textContent = data.purpose;
+      document.getElementById('resHowItWorksText').textContent = data.howItWorks;
+
+      const bookmarkBtn = document.getElementById('btnBookmarkGuide');
+      if (bookmarkBtn) {
+        bookmarkBtn.className = data.bookmarked
+          ? 'shrink-0 w-10 h-10 rounded-2xl border-2 border-amber-400 bg-amber-100 text-amber-800 flex items-center justify-center text-base transition'
+          : 'shrink-0 w-10 h-10 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-600 flex items-center justify-center text-base transition';
+      }
+
+      // Peringatan Keselamatan
+      const safetyList = document.getElementById('resSafetyList');
+      safetyList.innerHTML = '';
+      const safeties = data.safetyWarnings.length > 0 ? data.safetyWarnings : ['Pastikan membaca label daya/spesifikasi pada bodi alat sebelum digunakan.'];
+      safeties.forEach((s) => {
+        const li = document.createElement('li');
+        li.textContent = s;
+        safetyList.appendChild(li);
+      });
+
+      // Komponen & Bagian
+      const compList = document.getElementById('resComponentsList');
+      compList.innerHTML = '';
+      data.components.forEach((c) => {
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs';
+        div.innerHTML = `<div class="font-bold text-slate-900">${escapeHtml(c.name || '')}</div><div class="text-slate-600 mt-0.5 leading-relaxed">${escapeHtml(c.function || '')}</div>`;
+        compList.appendChild(div);
+      });
+
+      // Langkah Tutorial Bertahap
+      const stepsList = document.getElementById('resStepsList');
+      stepsList.innerHTML = '';
+      data.steps.forEach((st, index) => {
+        const li = document.createElement('li');
+        li.className = 'p-3.5 rounded-2xl bg-white border border-brand-200/80 shadow-xs flex items-start gap-3';
+        li.innerHTML = `
+          <span class="shrink-0 w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-extrabold flex items-center justify-center mt-0.5">${index + 1}</span>
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600 block">${escapeHtml(st.phase || 'Langkah')}</span>
+            <p class="text-xs text-slate-800 mt-0.5 leading-relaxed">${escapeHtml(st.instruction || '')}</p>
+          </div>
+        `;
+        stepsList.appendChild(li);
+      });
+
+      // Tips & Perawatan
+      const tipsList = document.getElementById('resTipsList');
+      tipsList.innerHTML = '';
+      data.tipsAndCare.forEach((tip) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2';
+        li.innerHTML = `<span class="text-emerald-600 font-bold">✓</span><span>${escapeHtml(tip)}</span>`;
+        tipsList.appendChild(li);
+      });
+
+      const section = document.getElementById('guideResultSection');
+      section.classList.remove('hidden');
+
+      // Muat Embed Video YouTube & Referensi Video
+      setupYoutubeEmbedSection(data);
+
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function copyGuideSummary() {
+      if (!activeGuideRecord) return;
+      const d = activeGuideRecord;
+      const lines = [
+        `📘 PANDUAN KNOWHOW: ${d.itemName.toUpperCase()}`,
+        `Kategori: ${d.category}`,
+        '━━━━━━━━━━━━━━━━━━━━━━',
+        '📌 FUNGSI & KEGUNAAN:',
+        d.purpose,
+        '',
+        '📋 LANGKAH PENGGUNAAN:'
+      ];
+      d.steps.forEach((st, i) => lines.push(`${i + 1}. [${st.phase}] ${st.instruction}`));
+      lines.push('', '⚠️ KESELAMATAN:');
+      d.safetyWarnings.forEach((s) => lines.push(`• ${s}`));
+
+      const temp = document.createElement('textarea');
+      temp.value = lines.join('\n');
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 Panduan berhasil disalin!');
+      } catch (_) {
+        showToast('❌ Gagal menyalin panduan.');
+      }
+      document.body.removeChild(temp);
+    }
+
+    // =========================================================================
+    // 8. AI ASSISTANT KONTEKSTUAL (MENDUKUNG REAL API & SIMULASI DEMO)
+    // =========================================================================
+    function syncAssistantContext(record) {
+      const titleEl = document.getElementById('assistantContextTitle');
+      if (titleEl && record) {
+        titleEl.textContent = `${record.itemName} (${record.category})`;
+      }
+      const container = document.getElementById('chatMessagesContainer');
+      if (container && record) {
+        container.innerHTML = `
+          <div class="p-3 rounded-2xl bg-brand-50 border border-brand-100 text-xs text-slate-700 leading-relaxed">
+            🤖 Saya siap menjawab pertanyaan spesifik mengenai <strong>${escapeHtml(record.itemName)}</strong>. Tanyakan fungsi tombol tertentu, kendala penggunaan, atau cara perawatannya!
+          </div>
+        `;
+      }
+    }
+
+    function openAssistantForCurrentItem() {
+      if (activeGuideRecord) syncAssistantContext(activeGuideRecord);
+      switchTab('assistant');
+    }
+
+    function clearChatHistory() {
+      const container = document.getElementById('chatMessagesContainer');
+      if (container) {
+        container.innerHTML = `<div class="p-3 rounded-2xl bg-slate-100 text-xs text-slate-600">Percakapan direset. Silakan ajukan pertanyaan baru.</div>`;
+      }
+    }
+
+    function sendQuickChat(questionText) {
+      const input = document.getElementById('chatInput');
+      if (input) {
+        input.value = questionText;
+        handleChatSubmit(new Event('submit'));
+      }
+    }
+
+    function buildDemoAssistantReply(question, record) {
+      const q = question.toLowerCase();
+      if (!record) {
+        return 'Silakan pilih atau pindai benda terlebih dahulu di tab "Cari & Pindai" (atau klik tombol Mode Demo), agar saya dapat memberikan jawaban spesifik sesuai komponen alat tersebut.';
+      }
+      if (q.includes('tombol') || q.includes('indikator') || q.includes('bagian')) {
+        const comps = record.components.map((c) => `• ${c.name}: ${c.function}`).join('\n');
+        return `Berikut bagian & indikator utama pada ${record.itemName}:\n\n${comps}`;
+      }
+      if (q.includes('kesalahan') || q.includes('hindari') || q.includes('bahaya')) {
+        const warns = record.safetyWarnings.map((w) => `• ${w}`).join('\n');
+        return `Hal penting & kesalahan yang harus dihindari saat memakai ${record.itemName}:\n\n${warns}`;
+      }
+      if (q.includes('rawat') || q.includes('simpan') || q.includes('bersih')) {
+        const tips = record.tipsAndCare.map((t) => `• ${t}`).join('\n');
+        return `Panduan perawatan & penyimpanan ${record.itemName}:\n\n${tips}`;
+      }
+      return `Untuk ${record.itemName}, pastikan Anda mengikuti urutan berikut:\n1. ${record.steps[0]?.instruction || 'Lakukan pengecekan fisik awal.'}\n2. ${record.steps[1]?.instruction || 'Atur mode kerja sesuai kebutuhan.'}\n\nCatatan keselamatan: ${record.safetyWarnings[0] || 'Gunakan sesuai petunjuk pabrikan.'}`;
+    }
+
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const question = (input?.value || '').trim();
+      if (!question) return;
+
+      input.value = '';
+      appendChatBubble('user', question);
+
+      const apiKey = getActiveApiKey();
+      const typingId = appendChatBubble('ai', 'Sedang menyusun jawaban...');
+      const btnSend = document.getElementById('btnSendChat');
+      if (btnSend) btnSend.disabled = true;
+
+      if (!apiKey) {
+        setTimeout(() => {
+          const demoReply = buildDemoAssistantReply(question, activeGuideRecord);
+          updateChatBubble(typingId, demoReply);
+          if (btnSend) btnSend.disabled = false;
+        }, 500);
+        return;
+      }
+
+      const contextSummary = activeGuideRecord
+        ? `Benda yang sedang dipelajari pengguna: "${activeGuideRecord.itemName}" (Kategori: ${activeGuideRecord.category}). Fungsi: ${activeGuideRecord.purpose}. Komponen: ${activeGuideRecord.components.map(c => c.name + ' (' + c.function + ')').join(', ')}.`
+        : 'Pengguna belum memilih benda spesifik, jawab pertanyaan umum mengenai penggunaan benda/peralatan secara aman.';
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{
+                text: `Kamu adalah AI Assistant platform KnowHow. Jawab pertanyaan pengguna dengan jelas, praktis, sopan, dan selalu utamakan aspek keselamatan alat & pengguna. Jangan mengarang spesifikasi berbahaya. ${contextSummary}`
+              }]
+            },
+            contents: [{ role: 'user', parts: [{ text: question }] }],
+            generationConfig: { temperature: 0.3 }
+          })
+        });
+
+        const data = await response.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Maaf, saya belum bisa memproses pertanyaan tersebut.';
+        updateChatBubble(typingId, reply);
+      } catch (err) {
+        updateChatBubble(typingId, '⚠️ Gagal terhubung ke AI. Periksa koneksi atau API Key.');
+      } finally {
+        if (btnSend) btnSend.disabled = false;
+      }
+    }
+
+    function appendChatBubble(sender, text) {
+      const container = document.getElementById('chatMessagesContainer');
+      const id = 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const wrapper = document.createElement('div');
+      wrapper.id = id;
+      if (sender === 'user') {
+        wrapper.className = 'flex justify-end';
+        wrapper.innerHTML = `<div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-brand-600 text-white text-xs leading-relaxed shadow-xs">${escapeHtml(text)}</div>`;
+      } else {
+        wrapper.className = 'flex justify-start';
+        wrapper.innerHTML = `<div class="max-w-[90%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-slate-100 text-slate-800 text-xs leading-relaxed whitespace-pre-line">${escapeHtml(text)}</div>`;
+      }
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+      return id;
+    }
+
+    function updateChatBubble(id, newText) {
+      const el = document.getElementById(id);
+      if (el && el.firstElementChild) {
+        el.firstElementChild.textContent = newText;
+        const container = document.getElementById('chatMessagesContainer');
+        if (container) container.scrollTop = container.scrollHeight;
+      }
+    }
+
+    // =========================================================================
+    // 9. RIWAYAT & PANDUAN TERSIMPAN (LOCAL STORAGE)
+    // =========================================================================
+    function getSavedGuides() {
+      try {
+        const raw = localStorage.getItem(GUIDES_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveGuideToStorage(record) {
+      const list = getSavedGuides().filter((item) => item.itemName !== record.itemName);
+      list.unshift(record);
+      if (list.length > 30) list.length = 30;
+      localStorage.setItem(GUIDES_STORAGE_KEY, JSON.stringify(list));
+      renderSavedList();
+    }
+
+    function toggleBookmarkCurrentGuide() {
+      if (!activeGuideRecord) return;
+      activeGuideRecord.bookmarked = !activeGuideRecord.bookmarked;
+      const list = getSavedGuides().map((item) =>
+        item.id === activeGuideRecord.id ? { ...item, bookmarked: activeGuideRecord.bookmarked } : item
+      );
+      localStorage.setItem(GUIDES_STORAGE_KEY, JSON.stringify(list));
+      renderGuideDetail(activeGuideRecord);
+      renderSavedList();
+      showToast(activeGuideRecord.bookmarked ? '🔖 Panduan ditandai favorit!' : 'Tanda favorit dilepas.');
+    }
+
+    function deleteSavedGuide(id) {
+      const updated = getSavedGuides().filter((item) => item.id !== id);
+      localStorage.setItem(GUIDES_STORAGE_KEY, JSON.stringify(updated));
+      renderSavedList();
+      showToast('🗑️ Panduan dihapus.');
+    }
+
+    function clearAllGuides() {
+      localStorage.removeItem(GUIDES_STORAGE_KEY);
+      renderSavedList();
+      showToast('🗑️ Semua riwayat dibersihkan.');
+    }
+
+    function loadSavedGuideToView(id) {
+      const found = getSavedGuides().find((item) => item.id === id);
+      if (!found) return;
+      activeGuideRecord = found;
+      switchTab('guide');
+      renderGuideDetail(found);
+      syncAssistantContext(found);
+    }
+
+    function renderSavedList() {
+      const list = getSavedGuides();
+      const badge = document.getElementById('savedCountBadge');
+      const emptyState = document.getElementById('emptySavedState');
+      const container = document.getElementById('savedListContainer');
+      const clearBtn = document.getElementById('btnClearSaved');
+
+      if (badge) badge.textContent = list.length;
+      if (!container || !emptyState) return;
+
+      container.innerHTML = '';
+      if (list.length === 0) {
+        emptyState.classList.remove('hidden');
+        if (clearBtn) clearBtn.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      if (clearBtn) clearBtn.classList.remove('hidden');
+
+      list.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs flex items-center justify-between gap-3';
+        card.innerHTML = `
+          <div class="min-w-0 flex-1 cursor-pointer" onclick="loadSavedGuideToView(${item.id})">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${item.bookmarked ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">🔖 Favorit</span>' : ''}
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-700">${escapeHtml(item.category)}</span>
+              <span class="text-[10px] text-slate-400">${escapeHtml(item.timestamp || '')}</span>
+            </div>
+            <h4 class="text-xs font-extrabold text-slate-800 truncate mt-1">${escapeHtml(item.itemName)}</h4>
+            <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(item.purpose)}</p>
+          </div>
+          <button type="button" onclick="deleteSavedGuide(${item.id})" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition text-xs font-bold" title="Hapus">
+            ✕
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 10. NAVIGASI TAB & HELPER
+    // =========================================================================
+    function switchTab(tabName) {
+      const views = {
+        guide: document.getElementById('viewGuide'),
+        assistant: document.getElementById('viewAssistant'),
+        saved: document.getElementById('viewSaved')
+      };
+      const tabs = {
+        guide: document.getElementById('tabGuide'),
+        assistant: document.getElementById('tabAssistant'),
+        saved: document.getElementById('tabSaved')
+      };
+
+      Object.keys(views).forEach((key) => {
+        if (key === tabName) {
+          views[key].classList.remove('hidden');
+          tabs[key].className = 'py-2 px-2 rounded-xl text-[11px] font-bold bg-white text-brand-700 shadow-sm transition flex items-center justify-center gap-1';
+        } else {
+          views[key].classList.add('hidden');
+          tabs[key].className = 'py-2 px-2 rounded-xl text-[11px] font-semibold text-white/90 hover:text-white transition flex items-center justify-center gap-1';
+        }
+      });
+
+      if (tabName === 'saved') renderSavedList();
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastMessage');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => banner.classList.add('hidden'), 3500);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner')?.classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateApiKeyBadge();
+      setupSelectors();
+      setupImageUploader();
+      renderSavedList();
+
+      document.getElementById('tabGuide')?.addEventListener('click', () => switchTab('guide'));
+      document.getElementById('tabAssistant')?.addEventListener('click', () => switchTab('assistant'));
+      document.getElementById('tabSaved')?.addEventListener('click', () => switchTab('saved'));
+      document.getElementById('btnGenerateGuide')?.addEventListener('click', generateKnowHowGuide);
+      document.getElementById('chatForm')?.addEventListener('submit', handleChatSubmit);
+    });
+  </script>
+</body>
+</html>
