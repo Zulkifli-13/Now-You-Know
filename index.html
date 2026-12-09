@@ -561,11 +561,11 @@
         </div>
 
         <div class="space-y-2">
-          <label for="apiKeyInput" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider">API Key Google AI Studio</label>
+          <label for="apiKeyInput" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Masukkan API Key dari Google AI Studio</label>
           <input
             type="password"
             id="apiKeyInput"
-            placeholder="Tempel kode API key (AIza...)"
+            placeholder="Tempel kode API key (AIza... / AQ...)"
             class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-mono text-slate-800 bg-slate-50 border border-slate-200 focus:outline-none focus:border-royal-600 focus:bg-white transition"
           />
           <div id="apiKeyInlineError" class="hidden px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold flex items-start gap-1.5 leading-snug">
@@ -573,64 +573,20 @@
             <span id="apiKeyInlineErrorText">Pesan error API Key</span>
           </div>
           <p class="text-[11px] text-slate-500 leading-relaxed">
-            Dapatkan kunci gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-royal-600 font-bold underline">aistudio.google.com/apikey</a>.
+            Belum punya? Dapatkan gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-royal-600 font-bold underline">aistudio.google.com/apikey</a>.
           </p>
-        </div>
 
-        <div class="flex items-center gap-2 pt-1">
-          <button type="button" onclick="removeSavedApiKey()" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 transition">
-            Hapus
-          </button>
-          <button id="btnSaveApiKey" type="button" onclick="saveApiKeyFromModal()" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-royal-600 hover:bg-royal-700 shadow-sm transition">
-            Simpan API Key
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Panduan Install ke HP -->
-    <div id="installGuideModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-2xl bg-royal-100 text-royal-700 flex items-center justify-center text-lg">📲</span>
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-800">Install KnowHow ke HP</h3>
-              <p class="text-[11px] text-slate-500">Akses layar penuh dari layar utama</p>
-            </div>
-          </div>
-          <button type="button" onclick="toggleInstallGuideModal(false)" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1">✕</button>
-        </div>
-
-        <div id="nativeInstallPromptBox" class="hidden p-3.5 rounded-2xl bg-royal-50 border border-royal-200 space-y-2.5">
-          <p class="text-xs text-slate-700 leading-relaxed">Perangkat kamu mendukung instalasi langsung satu klik!</p>
-          <button type="button" onclick="executeNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold shadow-sm transition">
-            Pasang Sekarang
-          </button>
-        </div>
-
-        <div class="space-y-2 text-xs text-slate-700">
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-            <p class="font-extrabold text-slate-800">🤖 Android (Chrome):</p>
-            <p class="text-[11px] text-slate-600">Ketuk menu titik tiga (<strong>⋮</strong>) &rarr; <strong>"Tambahkan ke Layar utama"</strong> / <strong>"Install app"</strong>.</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-            <p class="font-extrabold text-slate-800">🍎 iPhone / iPad (Safari):</p>
-            <p class="text-[11px] text-slate-600">Ketuk tombol <strong>Share</strong> &rarr; <strong>"Tambahkan ke Layar Utama"</strong>.</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-orange-50 border border-orange-200/80 space-y-2">
-            <p class="font-extrabold text-orange-900 text-[11px]">🛠️ File PWA Pendukung di GitHub:</p>
-            <p class="text-[10px] text-orange-800 leading-relaxed">
-              Pastikan <strong>manifest.json</strong> dan <strong>sw.js</strong> berada sejajar dengan <code>index.html</code>:
+          <!-- Panduan Singkat Cara Mendapatkan API Key -->
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <p class="text-[11px] font-extrabold text-slate-800 flex items-center gap-1.5">
+              <span>📖</span> Cara Mendapatkan API Key Gratis:
             </p>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="copyPwaFileContent('manifest')" class="py-1.5 px-2.5 rounded-xl bg-white border border-orange-300 text-orange-900 text-[11px] font-bold hover:bg-orange-100 transition">
-                📋 Salin manifest.json
-              </button>
-              <button type="button" onclick="copyPwaFileContent('sw')" class="py-1.5 px-2.5 rounded-xl bg-white border border-orange-300 text-orange-900 text-[11px] font-bold hover:bg-orange-100 transition">
-                📋 Salin sw.js
-              </button>
-            </div>
+            <ol class="list-decimal list-inside text-[11px] text-slate-600 space-y-1 leading-relaxed">
+              <li>Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-royal-600 font-bold underline">aistudio.google.com/apikey</a> dan login dengan akun Google (Gmail).</li>
+              <li>Klik tombol <strong>"Create API key"</strong> (Buat kunci API).</li>
+              <li>Pilih project yang tersedia (atau klik <em>Create API key in new project</em>).</li>
+              <li>Salin (<strong>Copy</strong>) kode kunci yang muncul, lalu tempel di kolom atas dan klik <strong>Simpan API Key</strong>.</li>
+            </ol>
           </div>
         </div>
 
