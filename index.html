@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KnowHow — Know What It Is. Learn How to Use It.</title>
-  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="theme-color" content="#312E81" />
 
   <!-- Dukungan Layar Penuh (Standalone) Android & iOS -->
   <meta name="mobile-web-app-capable" content="yes" />
@@ -13,35 +13,40 @@
   <meta name="apple-mobile-web-app-title" content="KnowHow" />
 
   <!-- Menghubungkan Manifest & Ikon Aplikasi PWA -->
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
           },
           colors: {
-            surface: {
-              50: '#F8FAFC',
-              100: '#F1F5F9',
-              200: '#E2E8F0',
+            paper: {
+              50: '#FFFFFF',
+              100: '#F8FAFC',
+              200: '#F1F5F9',
             },
-            brand: {
+            royal: {
               50: '#EFF6FF',
               100: '#DBEAFE',
               500: '#2563EB',
               600: '#1D4ED8',
               700: '#1E40AF',
-              900: '#0F172A'
+              800: '#1E3A8A',
+            },
+            accentOrange: {
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
             }
           }
         }
@@ -50,16 +55,16 @@
   </script>
   <style>
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #CBD5E1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #E2E8F0;
     }
-    @keyframes scanLine {
-      0% { top: 8%; opacity: 0.2; }
-      50% { top: 88%; opacity: 1; }
-      100% { top: 8%; opacity: 0.2; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.7; }
     }
-    .animate-scan {
-      animation: scanLine 2.2s ease-in-out infinite;
+    .animate-pulse-ring {
+      animation: pulseRing 2s ease-in-out infinite;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -72,102 +77,503 @@
 </head>
 <body class="min-h-screen text-slate-800 flex justify-center">
 
-  <!-- Mobile-First PWA Container -->
-  <div class="w-full max-w-md bg-surface-50 min-h-screen shadow-2xl flex flex-col relative border-x border-slate-300/80">
+  <!-- App Shell Container (Clean White Mobile UI) -->
+  <div class="w-full max-w-md bg-white min-h-screen shadow-2xl flex flex-col relative border-x border-slate-200/90">
 
-    <!-- Top App Header (Sticky Gradient Biru-Slate) -->
-    <header class="sticky top-0 z-30 bg-gradient-to-br from-slate-900 via-brand-700 to-brand-600 text-white px-4 pt-5 pb-4 rounded-b-3xl shadow-lg">
-      <div class="flex items-center justify-between gap-2">
-        <!-- Identitas Brand Kiri -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <!-- Logo SVG Kustom KnowHow -->
-          <div class="w-11 h-11 shrink-0 rounded-2xl bg-slate-950 shadow-md flex items-center justify-center p-1.5 border border-sky-400/30">
-            <svg class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Bingkai Sudut Viewfinder -->
-              <path d="M12 22V16C12 13.7909 13.7909 12 16 12H22" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
-              <path d="M42 12H48C50.2091 12 52 13.7909 52 16V22" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
-              <path d="M52 42V48C52 50.2091 50.2091 52 48 52H42" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
-              <path d="M22 52H16C13.7909 52 12 50.2091 12 48V42" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
-              <!-- Ikon Kunci Pas / Peralatan + Bohlam Ide -->
-              <circle cx="32" cy="30" r="10" stroke="#FBBF24" stroke-width="3.4"/>
-              <path d="M28 44H36" stroke="#FBBF24" stroke-width="3.4" stroke-linecap="round"/>
-              <path d="M32 25V31L36 33" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h1 class="text-base font-extrabold tracking-tight leading-none truncate">KnowHow</h1>
-              <span class="px-1.5 py-0.5 rounded-md bg-sky-400/20 text-sky-200 text-[9px] font-extrabold tracking-wide shrink-0">MVP 1.0</span>
-            </div>
-            <p class="text-[11px] text-slate-200 truncate mt-1">Know What It Is. Learn How to Use It.</p>
-          </div>
+    <!-- Clean White Top Greeting Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-5 py-3.5 flex items-center justify-between gap-2 border-b border-slate-100">
+      <!-- App Title Only -->
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-royal-600 text-white flex items-center justify-center font-extrabold text-sm shadow-2xs shrink-0">
+          K
         </div>
-
-        <!-- Tombol Support QRIS, Install PWA & Pengaturan API Key -->
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="supportHeaderBtn" type="button" class="w-9 h-9 rounded-xl bg-sky-100 text-sky-800 hover:bg-sky-200 border border-sky-200 flex items-center justify-center shadow-sm transition active:scale-95" title="Support Developer (QRIS)" aria-label="Support Developer">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20 7h-2.18A3 3 0 0 0 15 3a2.99 2.99 0 0 0-3 2.09A2.99 2.99 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h1v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2Zm-5-2a1 1 0 1 1 0 2h-2V6a1 1 0 0 1 1-1h1ZM8 6a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1H9a1 1 0 0 1-1-1Zm3 13H6v-7h5v7Zm7 0h-5v-7h5v7Z"/>
-            </svg>
-          </button>
-          <button id="btnInstallPwa" type="button" onclick="triggerInstallApp()" class="w-9 h-9 rounded-xl bg-white text-brand-700 hover:bg-brand-50 border border-white flex items-center justify-center shadow-sm transition active:scale-95" title="Pasang Aplikasi ke Layar Utama HP" aria-label="Install Aplikasi">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3a1 1 0 0 1 1 1v8.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 18a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/>
-            </svg>
-          </button>
-          <button id="btnOpenApiModal" type="button" onclick="toggleApiKeyModal(true)" class="w-9 h-9 rounded-xl bg-rose-500 text-white hover:bg-rose-600 border border-rose-300 flex items-center justify-center shadow-sm transition active:scale-95" title="Gemini API Key Belum Diisi" aria-label="Atur Gemini API Key">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M14.5 3a6.5 6.5 0 0 0-6.18 8.51L3.3 16.54a1 1 0 0 0-.3.7V20a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1h1a1 1 0 0 0 1-1v-1h1.26a1 1 0 0 0 .7-.29l.53-.53A6.5 6.5 0 1 0 14.5 3Zm1.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/>
-            </svg>
-          </button>
+        <div class="flex items-center gap-1.5">
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">KnowHow</h1>
+          <span class="w-2 h-2 rounded-full bg-accentOrange-500"></span>
         </div>
       </div>
 
-      <!-- Navigation Tabs (3 Tab Utama) -->
-      <div class="mt-4 grid grid-cols-3 gap-1 bg-black/25 p-1 rounded-2xl backdrop-blur-sm">
-        <button id="tabGuide" type="button" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-white text-brand-700 shadow-sm transition flex items-center justify-center gap-1">
-          <span>🔍</span>
-          <span>Cari & Pindai</span>
+      <!-- Compact Action Icons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="supportHeaderBtn" type="button" class="h-9 px-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-accentOrange-600 border border-orange-200/70 text-[11px] font-bold flex items-center gap-1 transition active:scale-95" title="Support Developer (QRIS)">
+          <span>☕</span>
+          <span class="hidden sm:inline">Support</span>
         </button>
-        <button id="tabAssistant" type="button" class="py-2 px-2 rounded-xl text-[11px] font-semibold text-white/90 hover:text-white transition flex items-center justify-center gap-1">
-          <span>🤖</span>
-          <span>AI Assistant</span>
+        <button id="btnInstallPwa" type="button" onclick="triggerInstallApp()" class="h-9 w-9 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80 flex items-center justify-center transition active:scale-95" title="Install Aplikasi" aria-label="Install Aplikasi">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a1 1 0 0 1 1 1v8.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 18a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/>
+          </svg>
         </button>
-        <button id="tabSaved" type="button" class="py-2 px-2 rounded-xl text-[11px] font-semibold text-white/90 hover:text-white transition flex items-center justify-center gap-1">
-          <span>📚</span>
-          <span>Tersimpan (<span id="savedCountBadge">0</span>)</span>
+        <button id="btnOpenApiModal" type="button" onclick="toggleApiKeyModal(true)" class="h-9 px-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold flex items-center gap-1.5 transition active:scale-95" title="Atur Gemini API Key">
+          <span id="apiKeyStatusDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span>API</span>
         </button>
       </div>
     </header>
 
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center justify-between gap-2">
+      <span id="toastMessage">Pesan notifikasi</span>
+      <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white font-bold px-1">✕</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: BERANDA & IDENTIFIKASI ALAT                                   -->
+    <!-- ===================================================================== -->
+    <main id="viewGuide" class="flex-1 px-5 pt-3 pb-24 space-y-5">
+
+      <!-- Banner Mode Demo (Otomatis hilang jika API Key sudah aktif) -->
+      <section id="demoModeBanner" class="rounded-2xl bg-orange-50/90 border border-orange-200 p-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-accentOrange-500/15 text-accentOrange-600 flex items-center justify-center text-sm shrink-0">✨</span>
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-slate-800 truncate">Belum punya API Key?</p>
+            <p class="text-[11px] text-slate-500 truncate">Coba simulasi panduan instan</p>
+          </div>
+        </div>
+        <button type="button" onclick="runDemoGuide()" class="shrink-0 py-1.5 px-3 rounded-xl bg-accentOrange-500 hover:bg-accentOrange-600 text-white text-[11px] font-extrabold shadow-xs transition active:scale-95">
+          Mode Demo
+        </button>
+      </section>
+
+      <!-- ROYAL BLUE HERO PROMO BANNER (Dengan Ilustrasi Teknisi Vektor) -->
+      <section class="rounded-3xl bg-gradient-to-r from-royal-700 via-royal-600 to-blue-500 text-white p-4 shadow-md relative overflow-hidden flex items-center justify-between gap-2">
+        <div class="space-y-1.5 z-10 flex-1 min-w-0">
+          <span class="inline-block px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold tracking-wide text-blue-50">
+            Everything Has a Guide
+          </span>
+          <h2 class="text-base font-extrabold leading-snug">
+            Panduan Alat yang Mudah & Terpercaya
+          </h2>
+          <p class="text-[11px] text-blue-100 leading-relaxed">
+            Foto benda atau ketik namanya untuk tahu cara pakainya.
+          </p>
+        </div>
+
+        <!-- Custom Vector Smart Manual & Tools Illustration -->
+        <div class="w-24 h-24 shrink-0 relative flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Lingkaran Cahaya Latar -->
+            <circle cx="60" cy="60" r="46" fill="#FFFFFF" fill-opacity="0.12"/>
+            <!-- Buku Panduan Terbuka (Smart Manual) -->
+            <path d="M22 44C22 40.6863 24.6863 38 28 38H56C58.2091 38 60 39.7909 60 42V84C60 81.7909 58.2091 80 56 80H28C24.6863 80 22 77.3137 22 74V44Z" fill="#FFFFFF"/>
+            <path d="M98 44C98 40.6863 95.3137 38 92 38H64C61.7909 38 60 39.7909 60 42V84C60 81.7909 61.7909 80 64 80H92C95.3137 80 98 77.3137 98 74V44Z" fill="#EFF6FF"/>
+            <!-- Garis Teks & Diagram di Halaman Kiri -->
+            <rect x="30" y="47" width="20" height="4" rx="2" fill="#2563EB"/>
+            <rect x="30" y="55" width="22" height="3" rx="1.5" fill="#94A3B8"/>
+            <rect x="30" y="61" width="18" height="3" rx="1.5" fill="#94A3B8"/>
+            <rect x="30" y="67" width="21" height="3" rx="1.5" fill="#94A3B8"/>
+            <!-- Ikon Checklist & Gear di Halaman Kanan -->
+            <circle cx="79" cy="56" r="10" fill="#DBEAFE"/>
+            <path d="M75 56L78 59L84 53" stroke="#1D4ED8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="69" y="70" width="20" height="3.5" rx="1.75" fill="#60A5FA"/>
+            <!-- Lencana Bohlam Ide Oranye di Atas -->
+            <circle cx="60" cy="28" r="13" fill="#F97316"/>
+            <path d="M60 21C56.6863 21 54 23.6863 54 27C54 29.1 55.1 30.9 56.7 32H63.3C64.9 30.9 66 29.1 66 27C66 23.6863 63.3137 21 60 21Z" fill="#FEF3C7"/>
+            <rect x="57.5" y="33.5" width="5" height="2.5" rx="1.25" fill="#FFFFFF"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SEARCH & PHOTO INPUT CARD -->
+      <section class="space-y-3">
+        <!-- Input Pencarian & Tombol Kamera -->
+        <div class="relative flex items-center">
+          <span class="absolute left-3.5 text-slate-400 text-sm">🔍</span>
+          <input
+            type="text"
+            id="itemQueryInput"
+            placeholder="Cari nama alat, merek, atau tipe..."
+            class="w-full pl-10 pr-20 py-3 rounded-2xl text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-200 focus:outline-none focus:border-royal-600 focus:bg-white transition placeholder:text-slate-400"
+          />
+          <div class="absolute right-1.5 flex items-center gap-1">
+            <button
+              type="button"
+              onclick="document.getElementById('galleryInput').click()"
+              class="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 flex items-center justify-center text-xs transition"
+              title="Unggah Foto dari Galeri"
+            >
+              🖼️
+            </button>
+            <button
+              type="button"
+              onclick="document.getElementById('cameraInput').click()"
+              class="w-8 h-8 rounded-xl bg-royal-600 hover:bg-royal-700 text-white flex items-center justify-center text-xs shadow-xs transition"
+              title="Foto Benda Langsung"
+            >
+              📷
+            </button>
+          </div>
+        </div>
+
+        <!-- Hidden File Inputs -->
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" />
+        <input type="file" id="galleryInput" accept="image/*" class="hidden" />
+
+        <!-- Hidden Empty Upload State Placeholder (for JS compatibility) -->
+        <div id="emptyUploadState" class="hidden"></div>
+
+        <!-- Preview Foto Terlampir -->
+        <div id="previewUploadState" class="hidden rounded-2xl bg-royal-50 p-2.5 border border-royal-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img id="imagePreview" src="" alt="Preview Benda" class="w-11 h-11 rounded-xl object-cover bg-white border border-royal-100 shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-royal-900 truncate">Foto Benda Terlampir</p>
+              <p class="text-[10px] text-royal-600">Siap diidentifikasi otomatis oleh AI</p>
+            </div>
+          </div>
+          <button type="button" onclick="clearUploadedImage()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-bold shrink-0">
+            Hapus
+          </button>
+        </div>
+
+        <!-- Pilihan Level Penjelasan -->
+        <div class="flex items-center justify-between gap-2 bg-slate-100 p-1 rounded-xl" id="skillLevelContainer">
+          <button type="button" data-level="Pemula (Sangat Sederhana)" class="level-btn active flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-royal-700 shadow-2xs transition">
+            Pemula
+          </button>
+          <button type="button" data-level="Menengah (Standar)" class="level-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-800 transition">
+            Menengah
+          </button>
+          <button type="button" data-level="Teknis / Mendalam" class="level-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-800 transition">
+            Teknis
+          </button>
+        </div>
+      </section>
+
+      <!-- KATEGORI POPULER (4-Column Clean Icon Grid ala Referensi) -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-slate-900">Kategori Peralatan</h3>
+          <span id="selectedCategoryBadge" class="text-xs font-bold text-royal-600">Otomatis</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2.5" id="categoryContainer">
+          <button type="button" data-cat="Otomatis" class="cat-btn active flex flex-col items-center gap-1.5 group">
+            <div class="cat-icon-box w-full aspect-square rounded-2xl bg-royal-50 border-2 border-royal-600 flex items-center justify-center text-2xl shadow-2xs transition">
+              ✨
+            </div>
+            <span class="text-[11px] font-bold text-royal-700 text-center leading-tight">Otomatis</span>
+          </button>
+
+          <button type="button" data-cat="Elektronik" class="cat-btn flex flex-col items-center gap-1.5 group">
+            <div class="cat-icon-box w-full aspect-square rounded-2xl bg-slate-50 border border-slate-200/80 group-hover:border-royal-400 flex items-center justify-center text-2xl transition">
+              ⚡
+            </div>
+            <span class="text-[11px] font-semibold text-slate-600 text-center leading-tight">Elektronik</span>
+          </button>
+
+          <button type="button" data-cat="Rumah Tangga" class="cat-btn flex flex-col items-center gap-1.5 group">
+            <div class="cat-icon-box w-full aspect-square rounded-2xl bg-slate-50 border border-slate-200/80 group-hover:border-royal-400 flex items-center justify-center text-2xl transition">
+              🧺
+            </div>
+            <span class="text-[11px] font-semibold text-slate-600 text-center leading-tight">Rumah Tangga</span>
+          </button>
+
+          <button type="button" data-cat="Perkakas" class="cat-btn flex flex-col items-center gap-1.5 group">
+            <div class="cat-icon-box w-full aspect-square rounded-2xl bg-slate-50 border border-slate-200/80 group-hover:border-royal-400 flex items-center justify-center text-2xl transition">
+              🔨
+            </div>
+            <span class="text-[11px] font-semibold text-slate-600 text-center leading-tight">Perkakas</span>
+          </button>
+
+          <button type="button" data-cat="Kesehatan" class="cat-btn flex flex-col items-center gap-1.5 group">
+            <div class="cat-icon-box w-full aspect-square rounded-2xl bg-slate-50 border border-slate-200/80 group-hover:border-royal-400 flex items-center justify-center text-2xl transition">
+              🩺
+            </div>
+            <span class="text-[11px] font-semibold text-slate-600 text-center leading-tight">Kesehatan</span>
+          </button>
+
+          <button type="button" data-cat="Otomotif" class="cat-btn flex flex-col items-center gap-1.5 group">
+            <div class="cat-icon-box w-full aspect-square rounded-2xl bg-slate-50 border border-slate-200/80 group-hover:border-royal-400 flex items-center justify-center text-2xl transition">
+              🚗
+            </div>
+            <span class="text-[11px] font-semibold text-slate-600 text-center leading-tight">Otomotif</span>
+          </button>
+
+          <button type="button" data-cat="Kantor" class="cat-btn flex flex-col items-center gap-1.5 group">
+            <div class="cat-icon-box w-full aspect-square rounded-2xl bg-slate-50 border border-slate-200/80 group-hover:border-royal-400 flex items-center justify-center text-2xl transition">
+              🖨️
+            </div>
+            <span class="text-[11px] font-semibold text-slate-600 text-center leading-tight">Kantor</span>
+          </button>
+
+          <button type="button" data-cat="Pertanian" class="cat-btn flex flex-col items-center gap-1.5 group">
+            <div class="cat-icon-box w-full aspect-square rounded-2xl bg-slate-50 border border-slate-200/80 group-hover:border-royal-400 flex items-center justify-center text-2xl transition">
+              🚜
+            </div>
+            <span class="text-[11px] font-semibold text-slate-600 text-center leading-tight">Pertanian</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- FULL-WIDTH ROYAL BLUE PRIMARY CTA BUTTON (Seperti "Book a Service") -->
+      <button id="btnGenerateGuide" type="button" class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm text-white bg-royal-600 hover:bg-royal-700 shadow-md shadow-royal-600/20 transition flex items-center justify-center gap-2 active:scale-[0.99]">
+        <span>Pelajari Cara Menggunakan</span>
+      </button>
+
+      <!-- CONTOH POPULER CEPAT -->
+      <section class="space-y-2 pt-1">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Panduan Populer</h3>
+          <span class="text-[11px] font-semibold text-royal-600">Ketuk untuk coba</span>
+        </div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" onclick="quickFillItem('Multimeter Digital DT830B')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-royal-500 text-left transition">
+            <p class="text-xs font-bold text-slate-800">Multimeter DT830B</p>
+            <p class="text-[10px] text-slate-400">Elektronik • Ukur Tegangan</p>
+          </button>
+          <button type="button" onclick="quickFillItem('Tensimeter Digital Lengan')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-royal-500 text-left transition">
+            <p class="text-xs font-bold text-slate-800">Tensimeter Digital</p>
+            <p class="text-[10px] text-slate-400">Kesehatan • Cek Tensi</p>
+          </button>
+          <button type="button" onclick="quickFillItem('Mesin Bor Listrik 10mm')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-royal-500 text-left transition">
+            <p class="text-xs font-bold text-slate-800">Bor Listrik 10mm</p>
+            <p class="text-[10px] text-slate-400">Perkakas • Pengeboran</p>
+          </button>
+          <button type="button" onclick="quickFillItem('APAR Pemadam Api Ringan')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-royal-500 text-left transition">
+            <p class="text-xs font-bold text-slate-800">Tabung APAR</p>
+            <p class="text-[10px] text-slate-400">Keselamatan • Metode PASS</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Loading State -->
+      <section id="loadingCard" class="hidden rounded-3xl bg-slate-50 p-6 border border-royal-100 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-royal-100 text-royal-600 flex items-center justify-center text-2xl animate-pulse-ring">
+          🧭
+        </div>
+        <div>
+          <h3 id="loadingStepTitle" class="text-sm font-extrabold text-slate-900">Mengidentifikasi benda & spesifikasi...</h3>
+          <p id="loadingStepDesc" class="text-xs text-slate-500 mt-1">Menyusun bagian komponen, langkah penggunaan & panduan keselamatan</p>
+        </div>
+        <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+          <div id="loadingProgressBar" class="bg-royal-600 h-1.5 rounded-full transition-all duration-500" style="width: 35%"></div>
+        </div>
+      </section>
+
+      <!-- Error State -->
+      <section id="errorCard" class="hidden rounded-2xl p-4 bg-rose-50 border border-rose-200 text-rose-900 space-y-1">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-800">⚠️ Gagal Memuat Panduan</h3>
+        <p id="errorCardText" class="text-xs text-rose-700 leading-relaxed break-words">Terjadi kendala saat memproses permintaan.</p>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- HALAMAN DETAIL PANDUAN (MODULAR SEGMENTED TABS)                     -->
+      <!-- =================================================================== -->
+      <section id="guideResultSection" class="hidden space-y-3.5 pt-1">
+        <div class="rounded-3xl bg-white p-5 shadow-md border border-slate-200/90 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="resCategoryBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-royal-100 text-royal-700">Kategori</span>
+              </div>
+              <h3 id="resItemName" class="text-lg font-extrabold text-slate-900 leading-snug pt-1">Nama Benda</h3>
+              <p id="resAltNames" class="text-[11px] text-slate-500"></p>
+            </div>
+            <button type="button" id="btnBookmarkGuide" onclick="toggleBookmarkCurrentGuide()" class="shrink-0 w-10 h-10 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-orange-50 text-slate-600 flex items-center justify-center text-base transition" title="Simpan ke Koleksi">
+              🔖
+            </button>
+          </div>
+
+          <!-- Ringkasan Fungsi Utama -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+            <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Fungsi & Kegunaan</p>
+            <p id="resPurposeText" class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium"></p>
+          </div>
+
+          <!-- Segmented Sub-Navigation untuk Detail Alat -->
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-100 border border-slate-200/60">
+            <button type="button" onclick="switchDetailSubTab('steps')" id="subTabSteps" class="detail-subtab py-2 px-2 rounded-xl text-[11px] font-extrabold bg-white text-royal-700 shadow-2xs transition">
+              📋 Cara Pakai
+            </button>
+            <button type="button" onclick="switchDetailSubTab('components')" id="subTabComponents" class="detail-subtab py-2 px-2 rounded-xl text-[11px] font-semibold text-slate-500 hover:text-slate-800 transition">
+              🧩 Komponen
+            </button>
+            <button type="button" onclick="switchDetailSubTab('safety')" id="subTabSafety" class="detail-subtab py-2 px-2 rounded-xl text-[11px] font-semibold text-slate-500 hover:text-slate-800 transition">
+              🛡️ Aman & Rawat
+            </button>
+          </div>
+
+          <!-- SUB-PANEL 1: LANGKAH PENGGUNAAN & REFERENSI YOUTUBE -->
+          <div id="panelDetailSteps" class="space-y-4">
+            <ol id="resStepsList" class="space-y-2.5"></ol>
+
+            <!-- 2 Tombol Video Tutorial YouTube -->
+            <div class="pt-1 space-y-2">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Referensi Video Tutorial</p>
+              <div id="videoReferenceList" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL 2: KOMPONEN & PRINSIP KERJA -->
+          <div id="panelDetailComponents" class="hidden space-y-3">
+            <div class="p-3.5 rounded-2xl bg-royal-50/70 border border-royal-100 space-y-1">
+              <p class="text-[10px] font-extrabold text-royal-700 uppercase tracking-wider">Prinsip Kerja Umum</p>
+              <p id="resHowItWorksText" class="text-xs text-slate-700 leading-relaxed"></p>
+            </div>
+            <div id="resComponentsList" class="space-y-2"></div>
+          </div>
+
+          <!-- SUB-PANEL 3: KESELAMATAN & PERAWATAN -->
+          <div id="panelDetailSafety" class="hidden space-y-3">
+            <div class="rounded-2xl bg-rose-50/90 border border-rose-200 p-3.5 space-y-1.5">
+              <h4 class="text-xs font-extrabold text-rose-900 uppercase tracking-wider flex items-center gap-1.5">
+                <span>⚠️</span> Peringatan Keselamatan
+              </h4>
+              <ul id="resSafetyList" class="list-disc list-inside text-xs text-rose-900/90 space-y-1 leading-relaxed"></ul>
+            </div>
+
+            <div class="rounded-2xl bg-emerald-50/90 border border-emerald-200 p-3.5 space-y-1.5">
+              <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider flex items-center gap-1.5">
+                <span>💡</span> Tips Optimal & Perawatan
+              </h4>
+              <ul id="resTipsList" class="space-y-1 text-xs text-emerald-900/90 leading-relaxed"></ul>
+            </div>
+          </div>
+
+          <!-- Bottom Action Bar inside Detail Card -->
+          <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+            <button type="button" onclick="openAssistantForCurrentItem()" class="py-3 px-3 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+              <span>🤖</span> Tanya AI Tutor
+            </button>
+            <button type="button" onclick="copyGuideSummary()" class="py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <span>📋</span> Salin Panduan
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: AI TUTOR / ASSISTANT INTERAKTIF                               -->
+    <!-- ===================================================================== -->
+    <main id="viewAssistant" class="hidden flex-1 flex flex-col px-5 pt-4 pb-24">
+      <div class="rounded-3xl bg-white p-4 shadow-sm border border-slate-200/90 flex-1 flex flex-col justify-between min-h-[72vh]">
+        <!-- Context Header -->
+        <div class="pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-royal-100 text-royal-700 flex items-center justify-center text-sm shrink-0">🤖</div>
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Topik Alat Aktif</span>
+              <h2 id="assistantContextTitle" class="text-xs font-extrabold text-slate-800 truncate">Umum (Pilih alat di Beranda)</h2>
+            </div>
+          </div>
+          <button type="button" onclick="clearChatHistory()" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 px-2 py-1 rounded-lg">
+            Reset
+          </button>
+        </div>
+
+        <!-- Chat Feed -->
+        <div id="chatMessagesContainer" class="flex-1 overflow-y-auto py-3 space-y-3 max-h-[52vh]">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 text-xs text-slate-700 leading-relaxed">
+            Halo! Saya <strong>KnowHow AI Tutor</strong>. Pindai benda atau pilih salah satu panduan, lalu ajukan pertanyaan spesifik mengenai fungsi tombol, kendala pemakaian, atau perawatannya.
+          </div>
+        </div>
+
+        <!-- Suggested Prompts & Form -->
+        <div class="pt-2 border-t border-slate-100 space-y-2">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="sendQuickChat('Apa fungsi tombol dan indikator utamanya?')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-50 hover:bg-royal-50 text-[11px] font-semibold text-slate-700 border border-slate-200/80">🎛️ Fungsi tombol</button>
+            <button type="button" onclick="sendQuickChat('Apa kesalahan umum pemula saat memakai alat ini?')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-50 hover:bg-royal-50 text-[11px] font-semibold text-slate-700 border border-slate-200/80">⚠️ Kesalahan umum</button>
+            <button type="button" onclick="sendQuickChat('Bagaimana cara merawat dan menyimpannya agar awet?')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-50 hover:bg-royal-50 text-[11px] font-semibold text-slate-700 border border-slate-200/80">🧼 Cara merawat</button>
+          </div>
+          <form id="chatForm" class="flex items-center gap-2">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="Tanyakan cara pakai alat ini..."
+              class="flex-1 px-3.5 py-2.5 rounded-2xl text-xs bg-slate-50 border border-slate-200 focus:outline-none focus:border-royal-600 focus:bg-white"
+            />
+            <button type="submit" id="btnSendChat" class="py-2.5 px-4 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold shadow-sm transition">
+              Kirim
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: KOLEKSI & RIWAYAT PANDUAN                                     -->
+    <!-- ===================================================================== -->
+    <main id="viewSaved" class="hidden flex-1 px-5 pt-4 pb-24 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Koleksi Panduan</h2>
+          <p class="text-xs text-slate-500">Riwayat & manual peralatan tersimpan</p>
+        </div>
+        <button id="btnClearSaved" type="button" onclick="clearAllGuides()" class="text-xs font-bold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 transition">
+          Hapus Semua
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptySavedState" class="rounded-3xl bg-slate-50 p-8 text-center border border-slate-200/80 space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-white text-slate-400 mx-auto flex items-center justify-center text-2xl shadow-2xs">
+          📚
+        </div>
+        <h3 class="text-sm font-bold text-slate-800">Koleksi Masih Kosong</h3>
+        <p class="text-xs text-slate-500 max-w-[240px] mx-auto">
+          Panduan alat yang pernah kamu pelajari akan otomatis tersimpan di sini agar mudah dibuka kembali.
+        </p>
+        <button type="button" onclick="switchTab('guide')" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-royal-600 text-white text-xs font-bold shadow-sm hover:bg-royal-700 transition">
+          Jelajahi Peralatan
+        </button>
+      </div>
+
+      <!-- List Container -->
+      <div id="savedListContainer" class="space-y-2.5"></div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- CLEAN WHITE BOTTOM NAVIGATION BAR (Ala Referensi Mobile App)          -->
+    <!-- ===================================================================== -->
+    <nav class="sticky bottom-0 z-40 w-full bg-white border-t border-slate-200/90 px-4 py-2 grid grid-cols-3 gap-1 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
+      <button id="tabGuide" type="button" class="py-1.5 px-2 rounded-xl text-royal-600 font-extrabold transition flex flex-col items-center justify-center gap-0.5">
+        <span class="text-base leading-none">🏠</span>
+        <span class="text-[11px]">Beranda</span>
+      </button>
+      <button id="tabAssistant" type="button" class="py-1.5 px-2 rounded-xl text-slate-400 hover:text-slate-700 font-semibold transition flex flex-col items-center justify-center gap-0.5">
+        <span class="text-base leading-none">💬</span>
+        <span class="text-[11px]">AI Tutor</span>
+      </button>
+      <button id="tabSaved" type="button" class="py-1.5 px-2 rounded-xl text-slate-400 hover:text-slate-700 font-semibold transition flex flex-col items-center justify-center gap-0.5">
+        <span class="text-base leading-none">📑</span>
+        <span class="text-[11px]">Koleksi (<span id="savedCountBadge">0</span>)</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS (API KEY, INSTALL PWA, SUPPORT QRIS)                           -->
+    <!-- ===================================================================== -->
     <!-- Modal Pengaturan API Key -->
-    <div id="apiKeyModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="apiKeyModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base">🔑</span>
+            <span class="w-8 h-8 rounded-xl bg-royal-100 text-royal-700 flex items-center justify-center text-base">🔑</span>
             <div>
               <h3 class="text-sm font-extrabold text-slate-800">Google Gemini API Key</h3>
-              <p class="text-[11px] text-slate-500">Tersimpan lokal di browser perangkat ini</p>
+              <p class="text-[11px] text-slate-500">Tersimpan lokal di perangkat ini</p>
             </div>
           </div>
           <button type="button" onclick="toggleApiKeyModal(false)" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1">✕</button>
         </div>
 
         <div class="space-y-2">
-          <label for="apiKeyInput" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Masukkan API Key dari Google AI Studio</label>
+          <label for="apiKeyInput" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider">API Key Google AI Studio</label>
           <input
             type="password"
             id="apiKeyInput"
             placeholder="Tempel kode API key (AIza...)"
-            class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-mono text-slate-800 bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500 focus:bg-white transition"
+            class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-mono text-slate-800 bg-slate-50 border border-slate-200 focus:outline-none focus:border-royal-600 focus:bg-white transition"
           />
           <div id="apiKeyInlineError" class="hidden px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold flex items-start gap-1.5 leading-snug">
             <span class="shrink-0">⚠️</span>
             <span id="apiKeyInlineErrorText">Pesan error API Key</span>
           </div>
           <p class="text-[11px] text-slate-500 leading-relaxed">
-            Dapatkan API Key gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-brand-600 font-bold underline">aistudio.google.com/apikey</a>, atau gunakan <strong>Mode Demo</strong> di halaman utama untuk mencoba tanpa API Key.
+            Dapatkan kunci gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-royal-600 font-bold underline">aistudio.google.com/apikey</a>.
           </p>
         </div>
 
@@ -175,7 +581,7 @@
           <button type="button" onclick="removeSavedApiKey()" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 transition">
             Hapus
           </button>
-          <button id="btnSaveApiKey" type="button" onclick="saveApiKeyFromModal()" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition">
+          <button id="btnSaveApiKey" type="button" onclick="saveApiKeyFromModal()" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-royal-600 hover:bg-royal-700 shadow-sm transition">
             Simpan API Key
           </button>
         </div>
@@ -183,22 +589,22 @@
     </div>
 
     <!-- Modal Panduan Install ke HP -->
-    <div id="installGuideModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="installGuideModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-lg">📲</span>
+            <span class="w-9 h-9 rounded-2xl bg-royal-100 text-royal-700 flex items-center justify-center text-lg">📲</span>
             <div>
               <h3 class="text-sm font-extrabold text-slate-800">Install KnowHow ke HP</h3>
-              <p class="text-[11px] text-slate-500">Akses cepat seperti aplikasi native</p>
+              <p class="text-[11px] text-slate-500">Akses layar penuh dari layar utama</p>
             </div>
           </div>
           <button type="button" onclick="toggleInstallGuideModal(false)" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1">✕</button>
         </div>
 
-        <div id="nativeInstallPromptBox" class="hidden p-3.5 rounded-2xl bg-brand-50 border border-brand-200 space-y-2.5">
+        <div id="nativeInstallPromptBox" class="hidden p-3.5 rounded-2xl bg-royal-50 border border-royal-200 space-y-2.5">
           <p class="text-xs text-slate-700 leading-relaxed">Perangkat kamu mendukung instalasi langsung satu klik!</p>
-          <button type="button" onclick="executeNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition">
+          <button type="button" onclick="executeNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold shadow-sm transition">
             Pasang Sekarang
           </button>
         </div>
@@ -212,14 +618,17 @@
             <p class="font-extrabold text-slate-800">🍎 iPhone / iPad (Safari):</p>
             <p class="text-[11px] text-slate-600">Ketuk tombol <strong>Share</strong> &rarr; <strong>"Tambahkan ke Layar Utama"</strong>.</p>
           </div>
-          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200/80 space-y-2">
-            <p class="font-extrabold text-amber-900 text-[11px]">🛠️ Generator Ikon PWA:</p>
+          <div class="p-3 rounded-2xl bg-orange-50 border border-orange-200/80 space-y-2">
+            <p class="font-extrabold text-orange-900 text-[11px]">🛠️ File PWA Pendukung di GitHub:</p>
+            <p class="text-[10px] text-orange-800 leading-relaxed">
+              Pastikan <strong>manifest.json</strong> dan <strong>sw.js</strong> berada sejajar dengan <code>index.html</code>:
+            </p>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="downloadGeneratedIcon(192)" class="py-1.5 px-2.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-[11px] font-bold hover:bg-amber-100 transition">
-                ⬇️ icon-192.png
+              <button type="button" onclick="copyPwaFileContent('manifest')" class="py-1.5 px-2.5 rounded-xl bg-white border border-orange-300 text-orange-900 text-[11px] font-bold hover:bg-orange-100 transition">
+                📋 Salin manifest.json
               </button>
-              <button type="button" onclick="downloadGeneratedIcon(512)" class="py-1.5 px-2.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-[11px] font-bold hover:bg-amber-100 transition">
-                ⬇️ icon-512.png
+              <button type="button" onclick="copyPwaFileContent('sw')" class="py-1.5 px-2.5 rounded-xl bg-white border border-orange-300 text-orange-900 text-[11px] font-bold hover:bg-orange-100 transition">
+                📋 Salin sw.js
               </button>
             </div>
           </div>
@@ -232,25 +641,24 @@
     </div>
 
     <!-- Modal Support Developer (QRIS) -->
-    <div id="supportModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="supportModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg">🎁</span>
+            <span class="w-9 h-9 rounded-2xl bg-orange-100 text-accentOrange-600 flex items-center justify-center text-lg">☕</span>
             <div>
               <h3 class="text-sm font-extrabold text-slate-800">Dukung KnowHow</h3>
-              <p class="text-[11px] text-brand-600 font-semibold">Support Developer via QRIS</p>
+              <p class="text-[11px] text-royal-600 font-semibold">Support Developer via QRIS</p>
             </div>
           </div>
           <button id="closeSupportTopBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1" aria-label="Tutup">✕</button>
         </div>
 
-        <!-- Bingkai Kode QRIS -->
-        <div class="p-4 rounded-3xl bg-gradient-to-b from-slate-50 to-brand-50/70 border-2 border-brand-200/80 flex flex-col items-center justify-center text-center space-y-2.5 shadow-inner">
-          <span class="px-3 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold tracking-wider uppercase">
+        <div class="p-4 rounded-3xl bg-slate-50 border-2 border-royal-100 flex flex-col items-center justify-center text-center space-y-2.5">
+          <span class="px-3 py-0.5 rounded-full bg-royal-600 text-white text-[10px] font-extrabold tracking-wider uppercase">
             Scan QRIS
           </span>
-          <div class="w-52 h-52 rounded-2xl bg-white p-2.5 border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden">
+          <div class="w-52 h-52 rounded-2xl bg-white p-2.5 border border-slate-200 shadow-2xs flex items-center justify-center overflow-hidden">
             <img id="qrisImage" src="./qris.png" alt="QRIS Support KnowHow" class="w-full h-full object-contain rounded-xl" />
             <div id="qrisFallbackNotice" class="hidden p-3 text-center space-y-1.5">
               <span class="text-2xl block">🖼️</span>
@@ -263,397 +671,18 @@
           <p class="text-[11px] text-slate-500 font-medium">Mendukung semua E-Wallet & Mobile Banking</p>
         </div>
 
-        <!-- Kotak Ucapan -->
-        <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-center space-y-1">
-          <p class="text-xs font-extrabold text-amber-900">Terima kasih atas dukunganmu! 🙏</p>
-          <p class="text-[11px] text-amber-800/90 leading-relaxed">
-            Dukunganmu membantu pengembangan fitur panduan peralatan dan pemeliharaan aplikasi KnowHow agar terus bermanfaat.
+        <div class="p-3.5 rounded-2xl bg-orange-50/80 border border-orange-200/80 text-center space-y-1">
+          <p class="text-xs font-extrabold text-orange-900">Terima kasih atas dukunganmu! 🙏</p>
+          <p class="text-[11px] text-orange-800/90 leading-relaxed">
+            Dukunganmu membantu pengembangan fitur panduan peralatan dan pemeliharaan aplikasi KnowHow.
           </p>
         </div>
 
-        <button id="closeSupportModalBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition">
+        <button id="closeSupportModalBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold shadow-sm transition">
           Terima Kasih
         </button>
       </div>
     </div>
-
-    <!-- Toast Notification Banner -->
-    <div id="toastBanner" class="hidden mx-4 mt-3 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-medium shadow-lg flex items-center justify-between gap-2 transition-all">
-      <span id="toastMessage">Pesan notifikasi</span>
-      <button type="button" onclick="hideToast()" class="text-slate-300 hover:text-white font-bold px-1">✕</button>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 1: CARI & PINDAI BENDA / PERALATAN                               -->
-    <!-- ===================================================================== -->
-    <main id="viewGuide" class="flex-1 px-4 pt-4 pb-10 space-y-4">
-
-      <!-- Banner Mode Demo Cepat (Otomatis hilang jika API Key aktif) -->
-      <section id="demoModeBanner" class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/90 rounded-3xl p-3.5 shadow-xs flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[9px] font-extrabold uppercase tracking-wider">Pratinjau Instan</span>
-          </div>
-          <p class="text-xs font-bold text-slate-800 mt-1">Coba tanpa API Key?</p>
-          <p class="text-[11px] text-slate-600 leading-snug">Lihat simulasi panduan lengkap & AI Assistant secara langsung.</p>
-        </div>
-        <button type="button" onclick="runDemoGuide()" class="shrink-0 py-2.5 px-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm transition active:scale-95">
-          ✨ Mode Demo
-        </button>
-      </section>
-
-      <!-- 1. Kategori Benda & Tingkat Penjelasan -->
-      <section class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-sm">🗂️</span>
-            <h2 class="text-sm font-bold text-slate-800">Kategori & Gaya Panduan</h2>
-          </div>
-          <span id="selectedCategoryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">Otomatis</span>
-        </div>
-
-        <!-- Horizontal Scroll 9 Kategori -->
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="categoryContainer">
-          <button type="button" data-cat="Otomatis" class="cat-btn active shrink-0 py-2 px-3 rounded-xl text-xs font-bold border-2 border-brand-600 bg-brand-50 text-brand-800 transition">
-            ✨ Otomatis
-          </button>
-          <button type="button" data-cat="Elektronik" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
-            📱 Elektronik
-          </button>
-          <button type="button" data-cat="Rumah Tangga" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
-            🏠 Rumah Tangga
-          </button>
-          <button type="button" data-cat="Perkakas" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
-            🛠️ Perkakas
-          </button>
-          <button type="button" data-cat="Kesehatan" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
-            🩺 Kesehatan
-          </button>
-          <button type="button" data-cat="Otomotif" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
-            🚗 Otomotif
-          </button>
-          <button type="button" data-cat="Kantor" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
-            🖨️ Kantor
-          </button>
-          <button type="button" data-cat="Olahraga" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
-            ⛺ Olahraga
-          </button>
-          <button type="button" data-cat="Pertanian" class="cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
-            🚜 Pertanian
-          </button>
-        </div>
-
-        <!-- Tingkat Pemahaman Pengguna -->
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Level Penjelasan Tutorial</label>
-          <div class="grid grid-cols-3 gap-2" id="skillLevelContainer">
-            <button type="button" data-level="Pemula (Sangat Sederhana)" class="level-btn active py-2 px-2 rounded-2xl text-xs font-extrabold border-2 border-brand-600 bg-brand-50 text-brand-800 shadow-sm transition">
-              🌱 Pemula
-            </button>
-            <button type="button" data-level="Menengah (Standar)" class="level-btn py-2 px-2 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
-              ⚙️ Menengah
-            </button>
-            <button type="button" data-level="Teknis / Mendalam" class="level-btn py-2 px-2 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition">
-              📐 Teknis
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Input Pencarian Benda & Upload/Scan Foto -->
-      <section class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
-        <div class="flex items-center gap-2">
-          <span class="w-7 h-7 shrink-0 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm">🔎</span>
-          <h2 class="text-sm font-bold text-slate-800">Cari Nama Benda atau Unggah Foto</h2>
-        </div>
-
-        <!-- Kolom Pencarian Utama -->
-        <div>
-          <label for="itemQueryInput" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
-            Nama Benda, Merek, Tipe, atau Kata Kunci
-          </label>
-          <input
-            type="text"
-            id="itemQueryInput"
-            placeholder="Contoh: Multimeter Digital, Tensimeter, Bor Listrik..."
-            class="w-full px-3.5 py-2.5 rounded-2xl text-xs font-medium text-slate-800 bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500 focus:bg-white transition placeholder:text-slate-400"
-          />
-          <!-- Chip Benda Populer (Quick Fill + Auto Demo jika tanpa API Key) -->
-          <div class="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <span class="text-[10px] font-bold text-slate-400 shrink-0">Populer:</span>
-            <button type="button" onclick="quickFillItem('Multimeter Digital DT830B')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-[10px] font-semibold text-slate-600 transition">Multimeter Digital DT830B</button>
-            <button type="button" onclick="quickFillItem('Tensimeter Digital Lengan')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-[10px] font-semibold text-slate-600 transition">Tensimeter Digital Lengan</button>
-            <button type="button" onclick="quickFillItem('Mesin Bor Listrik 10mm')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-[10px] font-semibold text-slate-600 transition">Mesin Bor Listrik 10mm</button>
-            <button type="button" onclick="quickFillItem('APAR Pemadam Api Ringan')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-[10px] font-semibold text-slate-600 transition">APAR Pemadam Api Ringan</button>
-          </div>
-        </div>
-
-        <!-- Hidden File Inputs -->
-        <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" />
-        <input type="file" id="galleryInput" accept="image/*" class="hidden" />
-
-        <!-- Area Identifikasi Foto -->
-        <div class="rounded-3xl border-2 border-dashed border-brand-500/35 bg-brand-50/40 p-4 text-center transition">
-          <div id="emptyUploadState" class="py-1 space-y-2.5">
-            <div class="w-11 h-11 rounded-2xl bg-white shadow-sm border border-brand-100 mx-auto flex items-center justify-center text-brand-600">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs font-bold text-slate-800">Tidak Tahu Nama Bendanya? Foto Saja!</p>
-              <p class="text-[11px] text-slate-500 mt-0.5">AI mengenali bentuk, tombol & simbol (kompresi otomatis)</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <button
-                type="button"
-                onclick="document.getElementById('cameraInput').click()"
-                class="py-2.5 px-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5"
-              >
-                <span>📷</span>
-                <span>Foto Langsung</span>
-              </button>
-              <button
-                type="button"
-                onclick="document.getElementById('galleryInput').click()"
-                class="py-2.5 px-3 rounded-2xl bg-white hover:bg-slate-50 text-brand-800 border border-brand-200 text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5"
-              >
-                <span>🖼️</span>
-                <span>Pilih Galeri</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Preview State -->
-          <div id="previewUploadState" class="hidden relative">
-            <img id="imagePreview" src="" alt="Preview Benda" class="w-full max-h-52 object-contain rounded-2xl mx-auto bg-slate-900/5" />
-            <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-600 px-1">
-              <span class="inline-flex items-center gap-1 font-semibold text-brand-700 bg-brand-100 px-2.5 py-0.5 rounded-full">
-                📸 Foto Terkompresi Siap
-              </span>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="clearUploadedImage()" class="font-bold text-rose-600 hover:underline">
-                  Hapus Foto
-                </button>
-                <span class="text-slate-300">|</span>
-                <button type="button" onclick="document.getElementById('galleryInput').click()" class="font-bold text-brand-700 hover:underline">
-                  Ganti
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- CTA Utama -->
-        <button id="btnGenerateGuide" type="button" class="w-full py-3.5 px-4 rounded-2xl font-bold text-sm text-white bg-brand-600 hover:bg-brand-700 shadow-md transition flex items-center justify-center gap-2 active:scale-[0.99]">
-          <span>📖</span>
-          <span>Pelajari & Buat Panduan Alat</span>
-        </button>
-      </section>
-
-      <!-- Loading State -->
-      <section id="loadingCard" class="hidden bg-white rounded-3xl p-5 shadow-md border border-brand-200 text-center space-y-3">
-        <div class="relative w-16 h-16 mx-auto rounded-2xl bg-brand-50 border border-brand-200 flex items-center justify-center overflow-hidden">
-          <span class="text-2xl">⚙️</span>
-          <div class="absolute left-0 right-0 h-1 bg-brand-500 shadow-[0_0_8px_#2563EB] animate-scan"></div>
-        </div>
-        <div>
-          <h3 id="loadingStepTitle" class="text-sm font-extrabold text-slate-800">Mengidentifikasi benda & spesifikasi...</h3>
-          <p id="loadingStepDesc" class="text-xs text-slate-500 mt-1">Menyusun bagian komponen, langkah penggunaan & panduan keselamatan</p>
-        </div>
-        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-          <div id="loadingProgressBar" class="bg-brand-600 h-2 rounded-full transition-all duration-500" style="width: 35%"></div>
-        </div>
-      </section>
-
-      <!-- Error State -->
-      <section id="errorCard" class="hidden rounded-3xl p-4 bg-rose-50 border-2 border-rose-300 text-rose-900 space-y-2 shadow-sm">
-        <div class="flex items-start gap-2.5">
-          <span class="text-lg shrink-0">⚠️</span>
-          <div class="flex-1 min-w-0">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-800">Gagal Memuat Panduan</h3>
-            <p id="errorCardText" class="text-xs text-rose-700 mt-1 leading-relaxed break-words">Terjadi kendala saat memproses permintaan.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================== -->
-      <!-- 3. HALAMAN DETAIL PANDUAN BENDA                                     -->
-      <!-- =================================================================== -->
-      <section id="guideResultSection" class="hidden space-y-3.5">
-        <div class="flex items-center justify-between px-1">
-          <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
-            <span>📘</span> Panduan Penggunaan Alat
-          </h2>
-          <span id="resCategoryBadge" class="text-[11px] font-bold bg-brand-100 text-brand-800 px-2.5 py-0.5 rounded-full">
-            Kategori
-          </span>
-        </div>
-
-        <!-- Kartu Utama Identitas & Fungsi -->
-        <div class="rounded-3xl p-5 shadow-sm border border-slate-200 bg-white space-y-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span id="resConfidenceBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800">
-                ✓ Teridentifikasi
-              </span>
-              <h3 id="resItemName" class="text-lg font-extrabold text-slate-900 mt-2 leading-snug">
-                Nama Benda
-              </h3>
-              <p id="resAltNames" class="text-[11px] text-slate-500 mt-0.5"></p>
-            </div>
-            <button type="button" id="btnBookmarkGuide" onclick="toggleBookmarkCurrentGuide()" class="shrink-0 w-10 h-10 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-600 flex items-center justify-center text-base transition" title="Simpan ke Favorit">
-              🔖
-            </button>
-          </div>
-
-          <!-- Peringatan Keselamatan (Prioritas Tinggi) -->
-          <div id="resSafetyBox" class="rounded-2xl bg-amber-50 border-2 border-amber-300 p-3.5 space-y-1.5">
-            <div class="flex items-center gap-1.5 text-amber-900">
-              <span class="text-base">⚠️</span>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider">Peringatan Keselamatan & Hal Dihindari</h4>
-            </div>
-            <ul id="resSafetyList" class="list-disc list-inside text-xs text-amber-900/90 space-y-1 leading-relaxed"></ul>
-          </div>
-
-          <!-- VIDEO TUTORIAL YOUTUBE (2 TOMBOL REFERENSI LANGSUNG) -->
-          <div id="resYoutubeSection" class="rounded-2xl bg-slate-900 text-white p-3.5 shadow-md border border-slate-800">
-            <div id="videoReferenceList" class="space-y-2"></div>
-          </div>
-
-          <!-- Fungsi & Kegunaan -->
-          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-            <p class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Fungsi & Kegunaan Utama</p>
-            <p id="resPurposeText" class="text-xs sm:text-sm text-slate-800 leading-relaxed"></p>
-          </div>
-
-          <!-- Cara Kerja Singkat -->
-          <div class="p-3.5 rounded-2xl bg-brand-50/60 border border-brand-100 space-y-1">
-            <p class="text-[11px] font-extrabold text-brand-800 uppercase tracking-wider">Prinsip / Cara Kerja Umum</p>
-            <p id="resHowItWorksText" class="text-xs text-slate-700 leading-relaxed"></p>
-          </div>
-
-          <!-- Bagian & Komponen Utama -->
-          <div id="resComponentsSection" class="space-y-2">
-            <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-              <span>🧩</span> Komponen & Fungsi Tombol
-            </h4>
-            <div id="resComponentsList" class="grid grid-cols-1 gap-2"></div>
-          </div>
-
-          <!-- Langkah-Langkah Penggunaan Bertahap -->
-          <div id="resStepsSection" class="space-y-2.5">
-            <h4 class="text-xs font-extrabold text-brand-800 uppercase tracking-wider flex items-center gap-1.5">
-              <span>📋</span> Tutorial Penggunaan Bertahap
-            </h4>
-            <ol id="resStepsList" class="space-y-2.5"></ol>
-          </div>
-
-          <!-- Tips Optimal & Perawatan -->
-          <div class="grid grid-cols-1 gap-2.5 pt-1">
-            <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-3.5 space-y-1.5">
-              <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wider flex items-center gap-1.5">
-                <span>💡</span> Tips Penggunaan & Perawatan
-              </h4>
-              <ul id="resTipsList" class="space-y-1 text-xs text-emerald-900/90 leading-relaxed"></ul>
-            </div>
-          </div>
-
-          <!-- Pertanyaan Lanjutan ke AI Assistant & Salin -->
-          <div class="pt-1 grid grid-cols-2 gap-2">
-            <button type="button" onclick="openAssistantForCurrentItem()" class="py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
-              <span>🤖</span> Tanya AI Soal Alat Ini
-            </button>
-            <button type="button" onclick="copyGuideSummary()" class="py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
-              <span>📋</span> Salin Panduan
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 2: AI ASSISTANT INTERAKTIF                                       -->
-    <!-- ===================================================================== -->
-    <main id="viewAssistant" class="hidden flex-1 flex flex-col px-4 pt-4 pb-6">
-      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 flex-1 flex flex-col justify-between min-h-[72vh]">
-        <!-- Konteks Alat Aktif -->
-        <div class="pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Konteks Alat Aktif</span>
-            <h2 id="assistantContextTitle" class="text-xs font-extrabold text-slate-800 truncate">Umum (Belum ada alat dipilih)</h2>
-          </div>
-          <button type="button" onclick="clearChatHistory()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-600 px-2 py-1 rounded-lg">
-            Reset Chat
-          </button>
-        </div>
-
-        <!-- Area Pesan Obrolan -->
-        <div id="chatMessagesContainer" class="flex-1 overflow-y-auto py-3 space-y-3 max-h-[52vh]">
-          <div class="p-3 rounded-2xl bg-brand-50 border border-brand-100 text-xs text-slate-700 leading-relaxed">
-            👋 Halo! Saya <strong>KnowHow AI Assistant</strong>. Pindai benda, cari nama alat, atau klik <strong>Mode Demo</strong> terlebih dahulu, lalu tanyakan apa saja seperti:
-            <ul class="list-disc list-inside mt-1.5 text-[11px] text-slate-600 space-y-0.5">
-              <li>"Apa fungsi tombol mode / simbol ini?"</li>
-              <li>"Kenapa alat ini tidak mau menyala?"</li>
-              <li>"Bagaimana cara membersihkan dan menyimpannya?"</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Quick Prompts & Input Chat -->
-        <div class="pt-2 border-t border-slate-100 space-y-2">
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-            <button type="button" onclick="sendQuickChat('Apa fungsi tombol dan indikator utamanya?')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 text-[10px] font-semibold text-slate-700">🎛️ Fungsi tombol</button>
-            <button type="button" onclick="sendQuickChat('Apa kesalahan umum pemula saat memakai alat ini?')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 text-[10px] font-semibold text-slate-700">⚠️ Kesalahan umum</button>
-            <button type="button" onclick="sendQuickChat('Bagaimana cara merawat dan menyimpannya agar awet?')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-50 text-[10px] font-semibold text-slate-700">🧼 Cara merawat</button>
-          </div>
-          <form id="chatForm" class="flex items-center gap-2">
-            <input
-              type="text"
-              id="chatInput"
-              placeholder="Tulis pertanyaan tentang cara pakai alat..."
-              class="flex-1 px-3.5 py-2.5 rounded-2xl text-xs bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500 focus:bg-white"
-            />
-            <button type="submit" id="btnSendChat" class="py-2.5 px-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition">
-              Kirim
-            </button>
-          </form>
-        </div>
-      </div>
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 3: RIWAYAT & PANDUAN TERSIMPAN                                   -->
-    <!-- ===================================================================== -->
-    <main id="viewSaved" class="hidden flex-1 px-4 pt-4 pb-10 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-extrabold text-slate-800">Riwayat & Tersimpan</h2>
-          <p class="text-xs text-slate-500">Daftar benda dan panduan yang pernah dipelajari</p>
-        </div>
-        <button id="btnClearSaved" type="button" onclick="clearAllGuides()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 transition">
-          Hapus Semua
-        </button>
-      </div>
-
-      <!-- Empty State -->
-      <div id="emptySavedState" class="bg-white rounded-3xl p-8 text-center border border-slate-200 space-y-3">
-        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-2xl">
-          📚
-        </div>
-        <h3 class="text-sm font-bold text-slate-800">Belum Ada Panduan Tersimpan</h3>
-        <p class="text-xs text-slate-500 max-w-[240px] mx-auto">
-          Setiap benda yang kamu cari, pindai, atau jalankan lewat Mode Demo akan tersimpan di sini.
-        </p>
-        <button type="button" onclick="switchTab('guide')" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-sm hover:bg-brand-700 transition">
-          Mulai Cari Benda
-        </button>
-      </div>
-
-      <!-- List Container -->
-      <div id="savedListContainer" class="space-y-2.5"></div>
-    </main>
 
   </div>
 
@@ -676,19 +705,22 @@
     function updateApiKeyBadge() {
       const key = getActiveApiKey();
       const btn = document.getElementById('btnOpenApiModal');
+      const dot = document.getElementById('apiKeyStatusDot');
       const demoBanner = document.getElementById('demoModeBanner');
 
       if (demoBanner) {
         demoBanner.classList.toggle('hidden', Boolean(key));
       }
 
-      if (!btn) return;
+      if (!btn || !dot) return;
       if (key) {
         btn.title = 'Gemini API Key Aktif (Klik untuk ubah)';
-        btn.className = 'w-9 h-9 rounded-xl bg-emerald-400 text-emerald-950 hover:bg-emerald-300 border border-emerald-200 flex items-center justify-center shadow-sm transition active:scale-95';
+        btn.className = 'h-9 px-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold flex items-center gap-1.5 transition active:scale-95';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
       } else {
         btn.title = 'Gemini API Key Belum Diisi (Klik untuk atur)';
-        btn.className = 'w-9 h-9 rounded-xl bg-rose-500 text-white hover:bg-rose-600 border border-rose-300 flex items-center justify-center shadow-sm transition active:scale-95';
+        btn.className = 'h-9 px-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold flex items-center gap-1.5 transition active:scale-95';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
       }
     }
 
@@ -771,7 +803,7 @@
     }
 
     // =========================================================================
-    // 2. PWA INSTALL & ICON GENERATOR
+    // 2. PWA INSTALL & FILE HELPER
     // =========================================================================
     let deferredInstallPrompt = null;
 
@@ -826,31 +858,91 @@
       }
     }
 
-    function downloadGeneratedIcon(size) {
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      const s = size / 64;
+    function copyPwaFileContent(type) {
+      const manifestCode = JSON.stringify({
+        name: "KnowHow — Panduan Penggunaan Benda & Peralatan",
+        short_name: "KnowHow",
+        description: "Know What It Is. Learn How to Use It. Panduan penggunaan berbagai macam benda dan peralatan.",
+        start_url: "./index.html",
+        scope: "./",
+        display: "standalone",
+        orientation: "portrait",
+        background_color: "#FAF9F6",
+        theme_color: "#312E81",
+        icons: [
+          {
+            src: "icon-192.png",
+            sizes: "192x192",
+            type: "image/png",
+            purpose: "any"
+          },
+          {
+            src: "icon-512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any"
+          }
+        ]
+      }, null, 2);
 
-      ctx.fillStyle = '#0F172A';
-      ctx.fillRect(0, 0, size, size);
+      const swCode = `const CACHE_NAME = 'knowhow-pwa-v2';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
+];
 
-      ctx.strokeStyle = '#38BDF8';
-      ctx.lineWidth = 3.6 * s;
-      ctx.lineCap = 'round';
-      ctx.strokeRect(12 * s, 12 * s, 40 * s, 40 * s);
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .catch(() => {})
+  );
+});
 
-      ctx.strokeStyle = '#FBBF24';
-      ctx.beginPath();
-      ctx.arc(32 * s, 30 * s, 10 * s, 0, Math.PI * 2);
-      ctx.stroke();
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
 
-      const link = document.createElement('a');
-      link.download = `icon-${size}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast(`⬇️ icon-${size}.png berhasil diunduh!`);
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
+  event.respondWith(
+    fetch(event.request)
+      .then((networkResponse) => {
+        if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME)
+            .then((cache) => cache.put(event.request, clone))
+            .catch(() => {});
+        }
+        return networkResponse;
+      })
+      .catch(() => caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        if (event.request.mode === 'navigate') return caches.match('./index.html');
+        return new Response('', { status: 503, statusText: 'Offline' });
+      }))
+  );
+});`;
+
+      const content = type === 'manifest' ? manifestCode : swCode;
+      const temp = document.createElement('textarea');
+      temp.value = content;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(type === 'manifest' ? '📋 Kode manifest.json disalin!' : '📋 Kode sw.js disalin!');
     }
 
     // =========================================================================
@@ -1006,9 +1098,16 @@
           if (badge) badge.textContent = selectedCategory;
 
           document.querySelectorAll('.cat-btn').forEach((b) => {
-            b.className = 'cat-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition';
+            const box = b.querySelector('.cat-icon-box');
+            const label = b.querySelector('span:last-child');
+            if (box) box.className = 'cat-icon-box w-full aspect-square rounded-2xl bg-slate-50 border border-slate-200/80 group-hover:border-royal-400 flex items-center justify-center text-2xl transition';
+            if (label) label.className = 'text-[11px] font-semibold text-slate-600 text-center leading-tight';
           });
-          btn.className = 'cat-btn active shrink-0 py-2 px-3 rounded-xl text-xs font-bold border-2 border-brand-600 bg-brand-50 text-brand-800 transition';
+
+          const activeBox = btn.querySelector('.cat-icon-box');
+          const activeLabel = btn.querySelector('span:last-child');
+          if (activeBox) activeBox.className = 'cat-icon-box w-full aspect-square rounded-2xl bg-royal-50 border-2 border-royal-600 flex items-center justify-center text-2xl shadow-2xs transition';
+          if (activeLabel) activeLabel.className = 'text-[11px] font-bold text-royal-700 text-center leading-tight';
         });
       });
 
@@ -1016,10 +1115,32 @@
         btn.addEventListener('click', () => {
           selectedSkillLevel = btn.getAttribute('data-level');
           document.querySelectorAll('.level-btn').forEach((b) => {
-            b.className = 'level-btn py-2 px-2 rounded-2xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-500 transition';
+            b.className = 'level-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-800 transition';
           });
-          btn.className = 'level-btn active py-2 px-2 rounded-2xl text-xs font-extrabold border-2 border-brand-600 bg-brand-50 text-brand-800 shadow-sm transition';
+          btn.className = 'level-btn active flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-royal-700 shadow-2xs transition';
         });
+      });
+    }
+
+    function switchDetailSubTab(tabKey) {
+      const panels = {
+        steps: document.getElementById('panelDetailSteps'),
+        components: document.getElementById('panelDetailComponents'),
+        safety: document.getElementById('panelDetailSafety')
+      };
+      const buttons = {
+        steps: document.getElementById('subTabSteps'),
+        components: document.getElementById('subTabComponents'),
+        safety: document.getElementById('subTabSafety')
+      };
+
+      Object.keys(panels).forEach((k) => {
+        if (panels[k]) panels[k].classList.toggle('hidden', k !== tabKey);
+        if (buttons[k]) {
+          buttons[k].className = k === tabKey
+            ? 'detail-subtab py-2 px-2 rounded-xl text-[11px] font-extrabold bg-white text-royal-700 shadow-2xs transition'
+            : 'detail-subtab py-2 px-2 rounded-xl text-[11px] font-semibold text-slate-500 hover:text-slate-800 transition';
+        }
       });
     }
 
@@ -1284,7 +1405,7 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
 
       stopLoadingAnimation();
       btn.disabled = false;
-      btn.innerHTML = '<span>📖</span><span>Pelajari & Buat Panduan Alat</span>';
+      btn.innerHTML = '<span>Pelajari Cara Menggunakan</span>';
 
       if (!parsedResult) {
         const errCard = document.getElementById('errorCard');
@@ -1327,7 +1448,6 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
     // =========================================================================
     function renderGuideDetail(data) {
       document.getElementById('resCategoryBadge').textContent = data.category;
-      document.getElementById('resConfidenceBadge').textContent = '✓ ' + data.confidenceNote;
       document.getElementById('resItemName').textContent = data.itemName;
       document.getElementById('resAltNames').textContent = data.alternativeNames ? `Alias / Tipe: ${data.alternativeNames}` : '';
       document.getElementById('resPurposeText').textContent = data.purpose;
@@ -1337,17 +1457,23 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
       if (bookmarkBtn) {
         bookmarkBtn.className = data.bookmarked
           ? 'shrink-0 w-10 h-10 rounded-2xl border-2 border-amber-400 bg-amber-100 text-amber-800 flex items-center justify-center text-base transition'
-          : 'shrink-0 w-10 h-10 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-600 flex items-center justify-center text-base transition';
+          : 'shrink-0 w-10 h-10 rounded-2xl border border-stone-200 bg-paper-50 hover:bg-amber-50 text-stone-600 flex items-center justify-center text-base transition';
       }
 
-      // Peringatan Keselamatan
-      const safetyList = document.getElementById('resSafetyList');
-      safetyList.innerHTML = '';
-      const safeties = data.safetyWarnings.length > 0 ? data.safetyWarnings : ['Pastikan membaca label daya/spesifikasi pada bodi alat sebelum digunakan.'];
-      safeties.forEach((s) => {
+      // Langkah Tutorial Bertahap
+      const stepsList = document.getElementById('resStepsList');
+      stepsList.innerHTML = '';
+      data.steps.forEach((st, index) => {
         const li = document.createElement('li');
-        li.textContent = s;
-        safetyList.appendChild(li);
+        li.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3';
+        li.innerHTML = `
+          <span class="shrink-0 w-6 h-6 rounded-lg bg-royal-600 text-white text-xs font-extrabold flex items-center justify-center mt-0.5">${index + 1}</span>
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-royal-600 block">${escapeHtml(st.phase || 'Langkah')}</span>
+            <p class="text-xs text-slate-800 mt-0.5 leading-relaxed">${escapeHtml(st.instruction || '')}</p>
+          </div>
+        `;
+        stepsList.appendChild(li);
       });
 
       // 2 Tombol Akses Referensi Video YouTube
@@ -1367,16 +1493,16 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
           a.href = ytUrl;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          a.className = 'flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 transition group';
+          a.className = 'flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white transition group';
           a.innerHTML = `
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-8 h-8 rounded-lg bg-rose-600/20 text-rose-400 flex items-center justify-center text-xs shrink-0 group-hover:bg-rose-600 group-hover:text-white transition">▶</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xs shrink-0">▶</span>
               <div class="min-w-0">
-                <p class="text-xs font-bold text-slate-100 truncate">${escapeHtml(v.title)}</p>
-                <p class="text-[10px] text-slate-400">Pencarian YouTube • ${escapeHtml(v.duration || 'Tutorial')}</p>
+                <p class="text-xs font-bold text-white truncate">${escapeHtml(v.title)}</p>
+                <p class="text-[10px] text-slate-400">YouTube • ${escapeHtml(v.duration || 'Tutorial')}</p>
               </div>
             </div>
-            <span class="shrink-0 px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-[10px] font-bold group-hover:bg-sky-500 group-hover:text-white transition">Tonton ↗</span>
+            <span class="shrink-0 px-2.5 py-1 rounded-xl bg-white/15 text-orange-300 text-[10px] font-bold group-hover:bg-accentOrange-500 group-hover:text-white transition">Tonton ↗</span>
           `;
           videoList.appendChild(a);
         });
@@ -1387,25 +1513,19 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
       compList.innerHTML = '';
       data.components.forEach((c) => {
         const div = document.createElement('div');
-        div.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs';
-        div.innerHTML = `<div class="font-bold text-slate-900">${escapeHtml(c.name || '')}</div><div class="text-slate-600 mt-0.5 leading-relaxed">${escapeHtml(c.function || '')}</div>`;
+        div.className = 'p-3 rounded-2xl bg-paper-50 border border-stone-200/80 text-xs';
+        div.innerHTML = `<div class="font-bold text-stone-900">${escapeHtml(c.name || '')}</div><div class="text-stone-600 mt-0.5 leading-relaxed">${escapeHtml(c.function || '')}</div>`;
         compList.appendChild(div);
       });
 
-      // Langkah Tutorial Bertahap (Teks Ringkas Tanpa Ilustrasi)
-      const stepsList = document.getElementById('resStepsList');
-      stepsList.innerHTML = '';
-      data.steps.forEach((st, index) => {
+      // Peringatan Keselamatan
+      const safetyList = document.getElementById('resSafetyList');
+      safetyList.innerHTML = '';
+      const safeties = data.safetyWarnings.length > 0 ? data.safetyWarnings : ['Pastikan membaca label daya/spesifikasi pada bodi alat sebelum digunakan.'];
+      safeties.forEach((s) => {
         const li = document.createElement('li');
-        li.className = 'p-3.5 rounded-2xl bg-white border border-brand-200/80 shadow-xs flex items-start gap-3';
-        li.innerHTML = `
-          <span class="shrink-0 w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-extrabold flex items-center justify-center mt-0.5">${index + 1}</span>
-          <div class="min-w-0 flex-1">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600 block">${escapeHtml(st.phase || 'Langkah')}</span>
-            <p class="text-xs text-slate-800 mt-0.5 leading-relaxed">${escapeHtml(st.instruction || '')}</p>
-          </div>
-        `;
-        stepsList.appendChild(li);
+        li.textContent = s;
+        safetyList.appendChild(li);
       });
 
       // Tips & Perawatan
@@ -1418,6 +1538,7 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
         tipsList.appendChild(li);
       });
 
+      switchDetailSubTab('steps');
       const section = document.getElementById('guideResultSection');
       section.classList.remove('hidden');
       section.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1459,8 +1580,8 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
       const container = document.getElementById('chatMessagesContainer');
       if (container && record) {
         container.innerHTML = `
-          <div class="p-3 rounded-2xl bg-brand-50 border border-brand-100 text-xs text-slate-700 leading-relaxed">
-            🤖 Saya siap menjawab pertanyaan spesifik mengenai <strong>${escapeHtml(record.itemName)}</strong>. Tanyakan fungsi tombol tertentu, kendala penggunaan, atau cara perawatannya!
+          <div class="p-3.5 rounded-2xl bg-indigoBrand-50 border border-indigoBrand-100 text-xs text-stone-700 leading-relaxed">
+            🤖 Saya siap membantu menjelaskan detail penggunaan <strong>${escapeHtml(record.itemName)}</strong>. Tanyakan fungsi tombol, kesalahan umum, atau cara merawatnya!
           </div>
         `;
       }
@@ -1474,7 +1595,7 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
     function clearChatHistory() {
       const container = document.getElementById('chatMessagesContainer');
       if (container) {
-        container.innerHTML = `<div class="p-3 rounded-2xl bg-slate-100 text-xs text-slate-600">Percakapan direset. Silakan ajukan pertanyaan baru.</div>`;
+        container.innerHTML = `<div class="p-3 rounded-2xl bg-paper-100 text-xs text-stone-600">Percakapan direset. Silakan ajukan pertanyaan baru.</div>`;
       }
     }
 
@@ -1541,7 +1662,7 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
           body: JSON.stringify({
             systemInstruction: {
               parts: [{
-                text: `Kamu adalah AI Assistant platform KnowHow. Jawab pertanyaan pengguna dengan jelas, praktis, sopan, dan selalu utamakan aspek keselamatan alat & pengguna. Jangan mengarang spesifikasi berbahaya. ${contextSummary}`
+                text: `Kamu adalah AI Tutor platform KnowHow. Jawab pertanyaan pengguna dengan jelas, praktis, sopan, dan selalu utamakan aspek keselamatan alat & pengguna. Jangan mengarang spesifikasi berbahaya. ${contextSummary}`
               }]
             },
             contents: [{ role: 'user', parts: [{ text: question }] }],
@@ -1566,10 +1687,10 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
       wrapper.id = id;
       if (sender === 'user') {
         wrapper.className = 'flex justify-end';
-        wrapper.innerHTML = `<div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-brand-600 text-white text-xs leading-relaxed shadow-xs">${escapeHtml(text)}</div>`;
+        wrapper.innerHTML = `<div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-royal-600 text-white text-xs leading-relaxed shadow-2xs">${escapeHtml(text)}</div>`;
       } else {
         wrapper.className = 'flex justify-start';
-        wrapper.innerHTML = `<div class="max-w-[90%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-slate-100 text-slate-800 text-xs leading-relaxed whitespace-pre-line">${escapeHtml(text)}</div>`;
+        wrapper.innerHTML = `<div class="max-w-[90%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-slate-50 border border-slate-200/80 text-slate-800 text-xs leading-relaxed whitespace-pre-line">${escapeHtml(text)}</div>`;
       }
       container.appendChild(wrapper);
       container.scrollTop = container.scrollHeight;
@@ -1627,7 +1748,7 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
     function clearAllGuides() {
       localStorage.removeItem(GUIDES_STORAGE_KEY);
       renderSavedList();
-      showToast('🗑️ Semua riwayat dibersihkan.');
+      showToast('🗑️ Semua koleksi dibersihkan.');
     }
 
     function loadSavedGuideToView(id) {
@@ -1661,18 +1782,18 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
 
       list.forEach((item) => {
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs flex items-center justify-between gap-3';
+        card.className = 'bg-white rounded-2xl p-3.5 border border-stone-200 shadow-2xs flex items-center justify-between gap-3';
         card.innerHTML = `
           <div class="min-w-0 flex-1 cursor-pointer" onclick="loadSavedGuideToView(${item.id})">
             <div class="flex items-center gap-1.5 flex-wrap">
               ${item.bookmarked ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">🔖 Favorit</span>' : ''}
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-700">${escapeHtml(item.category)}</span>
-              <span class="text-[10px] text-slate-400">${escapeHtml(item.timestamp || '')}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigoBrand-50 text-indigoBrand-800">${escapeHtml(item.category)}</span>
+              <span class="text-[10px] text-stone-400">${escapeHtml(item.timestamp || '')}</span>
             </div>
-            <h4 class="text-xs font-extrabold text-slate-800 truncate mt-1">${escapeHtml(item.itemName)}</h4>
-            <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(item.purpose)}</p>
+            <h4 class="text-xs font-extrabold text-stone-800 truncate mt-1">${escapeHtml(item.itemName)}</h4>
+            <p class="text-[11px] text-stone-500 truncate mt-0.5">${escapeHtml(item.purpose)}</p>
           </div>
-          <button type="button" onclick="deleteSavedGuide(${item.id})" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition text-xs font-bold" title="Hapus">
+          <button type="button" onclick="deleteSavedGuide(${item.id})" class="p-2 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition text-xs font-bold" title="Hapus">
             ✕
           </button>
         `;
@@ -1698,14 +1819,15 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
       Object.keys(views).forEach((key) => {
         if (key === tabName) {
           views[key].classList.remove('hidden');
-          tabs[key].className = 'py-2 px-2 rounded-xl text-[11px] font-bold bg-white text-brand-700 shadow-sm transition flex items-center justify-center gap-1';
+          tabs[key].className = 'py-1.5 px-2 rounded-xl text-royal-600 font-extrabold transition flex flex-col items-center justify-center gap-0.5';
         } else {
           views[key].classList.add('hidden');
-          tabs[key].className = 'py-2 px-2 rounded-xl text-[11px] font-semibold text-white/90 hover:text-white transition flex items-center justify-center gap-1';
+          tabs[key].className = 'py-1.5 px-2 rounded-xl text-slate-400 hover:text-slate-700 font-semibold transition flex flex-col items-center justify-center gap-0.5';
         }
       });
 
       if (tabName === 'saved') renderSavedList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     let toastTimeout = null;
