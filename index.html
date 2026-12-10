@@ -222,9 +222,14 @@
               <p class="text-[10px] text-royal-600">Siap diidentifikasi otomatis oleh AI</p>
             </div>
           </div>
-          <button type="button" onclick="clearUploadedImage()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-bold shrink-0">
-            Hapus
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btnReopenMultiObject" onclick="reopenMultiObjectSelector()" class="hidden px-2.5 py-1.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-[11px] font-bold shadow-2xs transition">
+              🎯 Pilih Objek
+            </button>
+            <button type="button" onclick="clearUploadedImage()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-bold">
+              Hapus
+            </button>
+          </div>
         </div>
 
         <!-- Pilihan Level Penjelasan -->
@@ -1163,6 +1168,8 @@ self.addEventListener('fetch', (event) => {
     let selectedSkillLevel = 'Pemula (Sangat Sederhana)';
     let currentImageBase64 = '';
     let currentImageMimeType = 'image/jpeg';
+    let isQueryAutoFilledFromPhoto = false;
+    let lastDetectedPhotoObjects = [];
     let activeGuideRecord = null;
     let loadingTimer = null;
 
@@ -1224,6 +1231,7 @@ self.addEventListener('fetch', (event) => {
       const input = document.getElementById('itemQueryInput');
       if (input) {
         input.value = name;
+        isQueryAutoFilledFromPhoto = false;
         input.focus();
       }
       if (!getActiveApiKey() && DEMO_GUIDES_DB[name]) {
@@ -1293,6 +1301,13 @@ self.addEventListener('fetch', (event) => {
     function setupImageUploader() {
       const cameraInput = document.getElementById('cameraInput');
       const galleryInput = document.getElementById('galleryInput');
+      const queryInput = document.getElementById('itemQueryInput');
+
+      if (queryInput) {
+        queryInput.addEventListener('input', () => {
+          isQueryAutoFilledFromPhoto = false;
+        });
+      }
 
       async function handleFile(e) {
         const file = e.target.files && e.target.files[0];
@@ -1301,13 +1316,24 @@ self.addEventListener('fetch', (event) => {
           const compressed = await compressImageToJpeg(file);
           currentImageBase64 = compressed.base64;
           currentImageMimeType = compressed.mimeType;
+          lastDetectedPhotoObjects = [];
+          document.getElementById('btnReopenMultiObject')?.classList.add('hidden');
+
+          // Bersihkan teks nama benda dari hasil foto sebelumnya agar tidak terbawa ke foto baru
+          if (queryInput && isQueryAutoFilledFromPhoto) {
+            queryInput.value = '';
+            isQueryAutoFilledFromPhoto = false;
+          }
 
           document.getElementById('imagePreview').src = compressed.dataUrl;
           document.getElementById('emptyUploadState').classList.add('hidden');
           document.getElementById('previewUploadState').classList.remove('hidden');
-          showToast('📸 Foto benda siap diidentifikasi!');
+          document.getElementById('guideResultSection')?.classList.add('hidden');
+          showToast('📸 Foto baru siap diidentifikasi!');
         } catch (err) {
           showToast('❌ ' + err.message);
+        } finally {
+          e.target.value = '';
         }
       }
 
@@ -1317,43 +1343,53 @@ self.addEventListener('fetch', (event) => {
 
     function clearUploadedImage() {
       currentImageBase64 = '';
+      lastDetectedPhotoObjects = [];
+      document.getElementById('btnReopenMultiObject')?.classList.add('hidden');
       document.getElementById('imagePreview').src = '';
       document.getElementById('previewUploadState').classList.add('hidden');
       document.getElementById('emptyUploadState').classList.remove('hidden');
       document.getElementById('cameraInput').value = '';
       document.getElementById('galleryInput').value = '';
+      if (isQueryAutoFilledFromPhoto) {
+        const queryInput = document.getElementById('itemQueryInput');
+        if (queryInput) queryInput.value = '';
+        isQueryAutoFilledFromPhoto = false;
+      }
     }
 
-    // =========================================================================
-    // 6. PEMANGGILAN GEMINI AI UNTUK IDENTIFIKASI & PANDUAN
-    // =========================================================================
     function startLoadingAnimation(customTitle = '', customDesc = '') {
-      document.getElementById('guideResultSection').classList.add('hidden');
-      document.getElementById('errorCard').classList.add('hidden');
-      document.getElementById('multiObjectModal')?.classList.add('hidden');
+      document.getElementById('guideResultSection')?.classList.add('hidden');
+      document.getElementById('errorCard')?.classList.add('hidden');
       const loadingCard = document.getElementById('loadingCard');
-      loadingCard.classList.remove('hidden');
-      loadingCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (loadingCard) {
+        loadingCard.classList.remove('hidden');
+        loadingCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
 
       const steps = customTitle
-        ? [{ title: customTitle, desc: customDesc || 'Memindai objek utama & pendukung pada foto...', pct: 55 }]
+        ? [{ title: customTitle, desc: customDesc || 'Mohon tunggu sebentar...', pct: 45 }]
         : [
-            { title: 'Mengidentifikasi identitas & merek alat...', desc: 'Menganalisis bentuk fisik, tombol, atau nama perangkat', pct: 35 },
+            { title: 'Mengidentifikasi benda & spesifikasi...', desc: 'Menganalisis bentuk fisik, tombol, atau nama perangkat', pct: 35 },
             { title: 'Memetakan komponen & panduan keselamatan...', desc: 'Menyusun daftar bagian penting dan hal yang wajib dihindari', pct: 70 },
             { title: 'Menyusun langkah tutorial sistematis...', desc: 'Menyesuaikan bahasa panduan agar mudah dipraktikkan', pct: 92 }
           ];
+
       let idx = 0;
-      document.getElementById('loadingStepTitle').textContent = steps[0].title;
-      document.getElementById('loadingStepDesc').textContent = steps[0].desc;
-      document.getElementById('loadingProgressBar').style.width = steps[0].pct + '%';
+      const titleEl = document.getElementById('loadingStepTitle');
+      const descEl = document.getElementById('loadingStepDesc');
+      const barEl = document.getElementById('loadingProgressBar');
+
+      if (titleEl) titleEl.textContent = steps[0].title;
+      if (descEl) descEl.textContent = steps[0].desc;
+      if (barEl) barEl.style.width = steps[0].pct + '%';
 
       clearInterval(loadingTimer);
       if (steps.length > 1) {
         loadingTimer = setInterval(() => {
           idx = (idx + 1) % steps.length;
-          document.getElementById('loadingStepTitle').textContent = steps[idx].title;
-          document.getElementById('loadingStepDesc').textContent = steps[idx].desc;
-          document.getElementById('loadingProgressBar').style.width = steps[idx].pct + '%';
+          if (titleEl) titleEl.textContent = steps[idx].title;
+          if (descEl) descEl.textContent = steps[idx].desc;
+          if (barEl) barEl.style.width = steps[idx].pct + '%';
         }, 1700);
       }
     }
@@ -1367,9 +1403,18 @@ self.addEventListener('fetch', (event) => {
       document.getElementById('multiObjectModal')?.classList.add('hidden');
     }
 
+    function reopenMultiObjectSelector() {
+      if (lastDetectedPhotoObjects && lastDetectedPhotoObjects.length > 1) {
+        renderMultiObjectChoices(lastDetectedPhotoObjects);
+      }
+    }
+
     function selectDetectedObjectForGuide(objectName, objectCategory) {
       const input = document.getElementById('itemQueryInput');
-      if (input) input.value = objectName;
+      if (input) {
+        input.value = objectName;
+        isQueryAutoFilledFromPhoto = true;
+      }
       closeMultiObjectSelector();
       generateKnowHowGuide(objectName, objectCategory);
     }
@@ -1430,7 +1475,7 @@ Balas HANYA dalam format JSON valid:
   ]
 }`;
 
-      const modelsToTry = ['gemini-3-flash-preview', 'gemini-2.5-flash'];
+      const modelsToTry = ['gemini-3-flash-preview', 'gemini-3.5-flash-lite'];
       for (const modelName of modelsToTry) {
         try {
           const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -1501,11 +1546,20 @@ Balas HANYA dalam format JSON valid:
       btn.disabled = true;
       btn.innerHTML = '<span>⏳</span><span>Memindai Foto & Menyusun...</span>';
 
-      // Tahap 1: Jika user mengunggah foto tanpa mengetik nama alat spesifik, cek apakah ada >1 benda di foto
-      if (currentImageBase64 && !itemQuery && !isExplicitTarget) {
+      // Tahap 1: Jika user mengunggah foto (tanpa ketik manual, atau masih memakai foto yang sama & belum memilih target baru), tampilkan pilihan objek
+      if (currentImageBase64 && (!itemQuery || isQueryAutoFilledFromPhoto) && !isExplicitTarget) {
+        if (lastDetectedPhotoObjects.length > 1) {
+          btn.disabled = false;
+          btn.innerHTML = '<span>Pelajari Cara Menggunakan</span>';
+          renderMultiObjectChoices(lastDetectedPhotoObjects);
+          return;
+        }
+
         startLoadingAnimation('Mendeteksi semua benda di dalam foto...', 'Memeriksa apakah terdapat lebih dari satu peralatan pada gambar');
         const detectedList = await detectMultipleObjectsInImage(apiKey);
         if (detectedList.length > 1) {
+          lastDetectedPhotoObjects = detectedList;
+          document.getElementById('btnReopenMultiObject')?.classList.remove('hidden');
           stopLoadingAnimation();
           btn.disabled = false;
           btn.innerHTML = '<span>Pelajari Cara Menggunakan</span>';
@@ -1564,7 +1618,7 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
         });
       }
 
-      const modelsToTry = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+      const modelsToTry = ['gemini-3-flash-preview', 'gemini-3.5-flash-lite'];
       let parsedResult = null;
       let lastError = null;
 
@@ -1853,30 +1907,41 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
         ? `Benda yang sedang dipelajari pengguna: "${activeGuideRecord.itemName}" (Kategori: ${activeGuideRecord.category}). Fungsi: ${activeGuideRecord.purpose}. Komponen: ${activeGuideRecord.components.map(c => c.name + ' (' + c.function + ')').join(', ')}.`
         : 'Pengguna belum memilih benda spesifik, jawab pertanyaan umum mengenai penggunaan benda/peralatan secara aman.';
 
-      try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{
-                text: `Kamu adalah AI Tutor platform KnowHow. Jawab pertanyaan pengguna dengan jelas, praktis, sopan, dan selalu utamakan aspek keselamatan alat & pengguna. Jangan mengarang spesifikasi berbahaya. ${contextSummary}`
-              }]
-            },
-            contents: [{ role: 'user', parts: [{ text: question }] }],
-            generationConfig: { temperature: 0.3 }
-          })
-        });
+      const chatModels = ['gemini-3-flash-preview', 'gemini-3.5-flash-lite'];
+      let replyText = '';
+      for (const modelName of chatModels) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [{
+                  text: `Kamu adalah AI Tutor platform KnowHow. Jawab pertanyaan pengguna dengan jelas, praktis, sopan, dan selalu utamakan aspek keselamatan alat & pengguna. Jangan mengarang spesifikasi berbahaya. ${contextSummary}`
+                }]
+              },
+              contents: [{ role: 'user', parts: [{ text: question }] }],
+              generationConfig: { temperature: 0.3 }
+            })
+          });
 
-        const data = await response.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Maaf, saya belum bisa memproses pertanyaan tersebut.';
-        updateChatBubble(typingId, reply);
-      } catch (err) {
-        updateChatBubble(typingId, '⚠️ Gagal terhubung ke AI. Periksa koneksi atau API Key.');
-      } finally {
-        if (btnSend) btnSend.disabled = false;
+          if (!response.ok) continue;
+          const data = await response.json();
+          const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (candidateText) {
+            replyText = candidateText;
+            break;
+          }
+        } catch (_) {}
       }
+
+      if (replyText) {
+        updateChatBubble(typingId, replyText);
+      } else {
+        updateChatBubble(typingId, '⚠️ Gagal terhubung ke AI. Periksa koneksi internet atau status API Key kamu.');
+      }
+      if (btnSend) btnSend.disabled = false;
     }
 
     function appendChatBubble(sender, text) {
