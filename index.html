@@ -701,6 +701,38 @@
       </div>
     </div>
 
+    <!-- Modal Pop-Up Pilihan Multi-Objek (Muncul jika >1 benda terdeteksi di foto) -->
+    <div id="multiObjectModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4 max-h-[88vh] flex flex-col">
+        <div class="flex items-start justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-royal-100 text-royal-700 flex items-center justify-center text-base shrink-0">🎯</span>
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-royal-600 block">Lebih dari 1 Benda Terdeteksi</span>
+              <h3 class="text-sm font-extrabold text-slate-900 leading-snug">Pilih benda yang ingin dipelajari</h3>
+            </div>
+          </div>
+          <button type="button" onclick="closeMultiObjectSelector()" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1" aria-label="Tutup">✕</button>
+        </div>
+
+        <!-- Thumbnail Foto yang Dipindai -->
+        <div id="multiObjectPreviewWrapper" class="hidden rounded-2xl bg-slate-100 border border-slate-200/80 p-2 flex items-center justify-center shrink-0">
+          <img id="multiObjectPreviewImg" src="" alt="Foto Terpindai" class="max-h-32 w-auto object-contain rounded-xl" />
+        </div>
+
+        <p class="text-[11px] text-slate-500 leading-relaxed shrink-0">
+          AI menemukan beberapa peralatan di dalam foto. Ketuk salah satu benda di bawah ini untuk membuat panduannya:
+        </p>
+
+        <!-- Daftar Pilihan Benda (Scrollable jika banyak) -->
+        <div id="detectedObjectsList" class="space-y-2 overflow-y-auto pr-0.5 flex-1"></div>
+
+        <button type="button" onclick="closeMultiObjectSelector()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition shrink-0">
+          Batal
+        </button>
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -1295,35 +1327,140 @@ self.addEventListener('fetch', (event) => {
     // =========================================================================
     // 6. PEMANGGILAN GEMINI AI UNTUK IDENTIFIKASI & PANDUAN
     // =========================================================================
-    function startLoadingAnimation() {
+    function startLoadingAnimation(customTitle = '', customDesc = '') {
       document.getElementById('guideResultSection').classList.add('hidden');
       document.getElementById('errorCard').classList.add('hidden');
+      document.getElementById('multiObjectModal')?.classList.add('hidden');
       const loadingCard = document.getElementById('loadingCard');
       loadingCard.classList.remove('hidden');
       loadingCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-      const steps = [
-        { title: 'Mengidentifikasi identitas & merek alat...', desc: 'Menganalisis bentuk fisik, tombol, atau nama perangkat', pct: 35 },
-        { title: 'Memetakan komponen & panduan keselamatan...', desc: 'Menyusun daftar bagian penting dan hal yang wajib dihindari', pct: 70 },
-        { title: 'Menyusun langkah tutorial sistematis...', desc: 'Menyesuaikan bahasa panduan agar mudah dipraktikkan', pct: 92 }
-      ];
+      const steps = customTitle
+        ? [{ title: customTitle, desc: customDesc || 'Memindai objek utama & pendukung pada foto...', pct: 55 }]
+        : [
+            { title: 'Mengidentifikasi identitas & merek alat...', desc: 'Menganalisis bentuk fisik, tombol, atau nama perangkat', pct: 35 },
+            { title: 'Memetakan komponen & panduan keselamatan...', desc: 'Menyusun daftar bagian penting dan hal yang wajib dihindari', pct: 70 },
+            { title: 'Menyusun langkah tutorial sistematis...', desc: 'Menyesuaikan bahasa panduan agar mudah dipraktikkan', pct: 92 }
+          ];
       let idx = 0;
       document.getElementById('loadingStepTitle').textContent = steps[0].title;
       document.getElementById('loadingStepDesc').textContent = steps[0].desc;
       document.getElementById('loadingProgressBar').style.width = steps[0].pct + '%';
 
       clearInterval(loadingTimer);
-      loadingTimer = setInterval(() => {
-        idx = (idx + 1) % steps.length;
-        document.getElementById('loadingStepTitle').textContent = steps[idx].title;
-        document.getElementById('loadingStepDesc').textContent = steps[idx].desc;
-        document.getElementById('loadingProgressBar').style.width = steps[idx].pct + '%';
-      }, 1700);
+      if (steps.length > 1) {
+        loadingTimer = setInterval(() => {
+          idx = (idx + 1) % steps.length;
+          document.getElementById('loadingStepTitle').textContent = steps[idx].title;
+          document.getElementById('loadingStepDesc').textContent = steps[idx].desc;
+          document.getElementById('loadingProgressBar').style.width = steps[idx].pct + '%';
+        }, 1700);
+      }
     }
 
     function stopLoadingAnimation() {
       clearInterval(loadingTimer);
       document.getElementById('loadingCard').classList.add('hidden');
+    }
+
+    function closeMultiObjectSelector() {
+      document.getElementById('multiObjectModal')?.classList.add('hidden');
+    }
+
+    function selectDetectedObjectForGuide(objectName, objectCategory) {
+      const input = document.getElementById('itemQueryInput');
+      if (input) input.value = objectName;
+      closeMultiObjectSelector();
+      generateKnowHowGuide(objectName, objectCategory);
+    }
+
+    function renderMultiObjectChoices(objects) {
+      const modal = document.getElementById('multiObjectModal');
+      const listEl = document.getElementById('detectedObjectsList');
+      const previewWrapper = document.getElementById('multiObjectPreviewWrapper');
+      const previewImg = document.getElementById('multiObjectPreviewImg');
+      const mainPreviewSrc = document.getElementById('imagePreview')?.src || '';
+      if (!modal || !listEl) return;
+
+      if (previewWrapper && previewImg) {
+        if (currentImageBase64 && mainPreviewSrc) {
+          previewImg.src = mainPreviewSrc;
+          previewWrapper.classList.remove('hidden');
+        } else {
+          previewWrapper.classList.add('hidden');
+        }
+      }
+
+      listEl.innerHTML = '';
+      objects.forEach((obj, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full p-3.5 rounded-2xl bg-slate-50 hover:bg-royal-50 border border-slate-200 hover:border-royal-500 text-left transition flex items-center justify-between gap-3 group';
+        btn.onclick = () => selectDetectedObjectForGuide(obj.name, obj.category || selectedCategory);
+        btn.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-royal-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <p class="text-xs font-extrabold text-slate-900 group-hover:text-royal-800 truncate">${escapeHtml(obj.name || '')}</p>
+                ${obj.category ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-white border border-slate-200 text-slate-600">${escapeHtml(obj.category)}</span>` : ''}
+              </div>
+              <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(obj.positionHint || 'Terdeteksi pada gambar')}</p>
+            </div>
+          </div>
+          <span class="shrink-0 text-xs font-extrabold text-royal-600 group-hover:translate-x-0.5 transition">Pilih →</span>
+        `;
+        listEl.appendChild(btn);
+      });
+
+      modal.classList.remove('hidden');
+    }
+
+    async function detectMultipleObjectsInImage(apiKey) {
+      const detectPrompt = `Periksa foto ini dengan cermat dan daftarkan SEMUA benda/peralatan yang dapat dipelajari cara penggunaannya (termasuk perangkat utama maupun penyangga/aksesori yang terlihat jelas, misalnya jika ada Laptop di atas Stand Laptop, daftarkan keduanya secara terpisah).
+Abaikan latar belakang umum seperti dinding, meja polos, atau lantai.
+Balas HANYA dalam format JSON valid:
+{
+  "objects": [
+    {
+      "name": "Nama spesifik benda (contoh: Laptop / Notebook, Stand Laptop / Dudukan Laptop)",
+      "category": "Kategori singkat (Elektronik / Perkakas / Rumah Tangga / Kantor / dll)",
+      "positionHint": "Keterangan singkat posisi/ciri di foto (misal: Perangkat utama di bagian atas, Penyangga di bagian bawah)"
+    }
+  ]
+}`;
+
+      const modelsToTry = ['gemini-3-flash-preview', 'gemini-2.5-flash'];
+      for (const modelName of modelsToTry) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                role: 'user',
+                parts: [
+                  { text: detectPrompt },
+                  { inlineData: { mimeType: currentImageMimeType, data: currentImageBase64 } }
+                ]
+              }],
+              generationConfig: {
+                temperature: 0.15,
+                responseMimeType: 'application/json'
+              }
+            })
+          });
+          if (!response.ok) continue;
+          const data = await response.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const parsed = extractJsonObject(rawText);
+          if (parsed && Array.isArray(parsed.objects) && parsed.objects.length > 0) {
+            return parsed.objects;
+          }
+        } catch (_) {}
+      }
+      return [];
     }
 
     function extractJsonObject(rawText) {
@@ -1337,8 +1474,11 @@ self.addEventListener('fetch', (event) => {
       return JSON.parse(cleaned);
     }
 
-    async function generateKnowHowGuide() {
-      const itemQuery = (document.getElementById('itemQueryInput')?.value || '').trim();
+    async function generateKnowHowGuide(forcedTargetName = '', forcedCategory = '') {
+      const rawInputQuery = (document.getElementById('itemQueryInput')?.value || '').trim();
+      const itemQuery = (typeof forcedTargetName === 'string' && forcedTargetName.trim()) ? forcedTargetName.trim() : rawInputQuery;
+      const activeCat = (typeof forcedCategory === 'string' && forcedCategory.trim()) ? forcedCategory.trim() : selectedCategory;
+      const isExplicitTarget = typeof forcedTargetName === 'string' && forcedTargetName.trim().length > 0;
       const apiKey = getActiveApiKey();
 
       if (!apiKey) {
@@ -1359,12 +1499,27 @@ self.addEventListener('fetch', (event) => {
 
       const btn = document.getElementById('btnGenerateGuide');
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳</span><span>Menyusun Panduan...</span>';
+      btn.innerHTML = '<span>⏳</span><span>Memindai Foto & Menyusun...</span>';
+
+      // Tahap 1: Jika user mengunggah foto tanpa mengetik nama alat spesifik, cek apakah ada >1 benda di foto
+      if (currentImageBase64 && !itemQuery && !isExplicitTarget) {
+        startLoadingAnimation('Mendeteksi semua benda di dalam foto...', 'Memeriksa apakah terdapat lebih dari satu peralatan pada gambar');
+        const detectedList = await detectMultipleObjectsInImage(apiKey);
+        if (detectedList.length > 1) {
+          stopLoadingAnimation();
+          btn.disabled = false;
+          btn.innerHTML = '<span>Pelajari Cara Menggunakan</span>';
+          renderMultiObjectChoices(detectedList);
+          showToast(`🎯 Ditemukan ${detectedList.length} benda! Pilih salah satu.`);
+          return;
+        }
+      }
+
       startLoadingAnimation();
 
       const systemInstruction = `Kamu adalah Instruktur Teknis & Pakar Peralatan untuk platform KnowHow ("Know What It Is. Learn How to Use It.").
 Tugasmu mengidentifikasi benda/peralatan dari teks nama dan/atau foto, lalu menyusun panduan penggunaan yang akurat, aman, dan sistematis dalam Bahasa Indonesia.
-PENTING: Jangan mengarang spesifikasi teknis berbahaya.
+PENTING: Jangan mengarang spesifikasi teknis berbahaya. Jika pengguna telah menentukan nama benda target (misalnya "Laptop" meskipun berada di atas "Stand Laptop"), FOKUSKAN analisis HANYA pada benda target tersebut.
 Balas HANYA dengan format JSON valid berikut tanpa teks lain:
 {
   "itemName": "Nama resmi benda/peralatan",
@@ -1394,8 +1549,8 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
       const userParts = [
         {
           text: `Identifikasi benda/peralatan ini dan buat panduan penggunaannya:
-- Kata kunci / Nama dari pengguna: ${itemQuery ? `"${itemQuery}"` : 'Tidak diisi (identifikasi murni dari foto)'}
-- Kategori dipilih: ${selectedCategory}
+- Benda Target Utama: ${itemQuery ? `"${itemQuery}" (Fokuskan panduan pada benda ini)` : 'Tidak diisi (identifikasi benda paling utama dari foto)'}
+- Kategori dipilih: ${activeCat}
 - Level penjelasan yang diminta: ${selectedSkillLevel}`
         }
       ];
@@ -1465,7 +1620,7 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
         bookmarked: false,
         itemName: itemNameFinal,
         alternativeNames: parsedResult.alternativeNames || '',
-        category: parsedResult.category || selectedCategory,
+        category: parsedResult.category || activeCat,
         confidenceNote: parsedResult.confidenceNote || 'Teridentifikasi',
         purpose: parsedResult.purpose || '',
         howItWorks: parsedResult.howItWorks || '',
@@ -1957,7 +2112,7 @@ Balas HANYA dengan format JSON valid berikut tanpa teks lain:
       document.getElementById('tabGuide')?.addEventListener('click', () => switchTab('guide'));
       document.getElementById('tabAssistant')?.addEventListener('click', () => switchTab('assistant'));
       document.getElementById('tabSaved')?.addEventListener('click', () => switchTab('saved'));
-      document.getElementById('btnGenerateGuide')?.addEventListener('click', generateKnowHowGuide);
+      document.getElementById('btnGenerateGuide')?.addEventListener('click', () => generateKnowHowGuide());
       document.getElementById('chatForm')?.addEventListener('submit', handleChatSubmit);
 
       if ('serviceWorker' in navigator) {
